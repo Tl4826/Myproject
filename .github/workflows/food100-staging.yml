@@ -52,5 +52,7 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: Install web dependencies
         run: npm --prefix web ci
+      - name: Verify nutrition coverage for all Food100 labels
+        run: npm --prefix web run test:nutrition
       - name: Build Vite
         run: npm --prefix web run build
