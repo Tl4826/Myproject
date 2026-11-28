@@ -99,6 +99,7 @@ Production GET checks on 26 November returned HTTP 200 and route-specific titles
 - Food100 training instructions and dataset sources: [ml/TRAIN_100.md](ml/TRAIN_100.md).
 - Exported model information and exact checksum: [ml/models_food100/README.md](ml/models_food100/README.md).
 - Real-world photo evaluation procedure: [ml/REAL_PHOTO_EVALUATION.md](ml/REAL_PHOTO_EVALUATION.md).
+- Colab runner notebook: [ml/colab_real_photo_evaluation.ipynb](ml/colab_real_photo_evaluation.ipynb).
 - Food100 evaluation limits and independent photo-test procedure: [ml/FOOD100_EVALUATION.md](ml/FOOD100_EVALUATION.md).
 - Nutrition estimates and source limitations for all 100 labels: [docs/NUTRITION_DATA.md](docs/NUTRITION_DATA.md).
 - The saved Colab run reports held-out test accuracy **83.8287%**, macro-F1 **0.83899**, across **22,540 images and 100 classes** ([recorded metrics](ml/models_food100/evaluation/test_metrics.json)). The ONNX artifact downloaded from Drive matched the documented SHA-256. These metrics were not independently recomputed in this update.
