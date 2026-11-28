@@ -10,6 +10,7 @@ Edit SOURCE_FOLDERS to add each known folder and its exact Food50/Food100 label.
 """
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -22,6 +23,18 @@ SOURCE_FOLDERS = {
     "comtam": ("1hCMH7OQfRjzWQW-ptFpduVoHAQm1lG8R", "Com tam"),
     "phobo": ("1o7KDCyg0CXmXX04wWf5_PlqqXGNfvQ0f", "Pho"),
     "buncha": ("16JjBYyjMx_sNVLd3-4g8xyk8iXF1m1PG", None),
+    "bunthitnuong": (
+        os.environ.get("NUTRIVN_DRIVE_BUNTHITNUONG_FOLDER_ID", "").strip() or None,
+        "Bun thit nuong",
+    ),
+    "banhbeo": (
+        os.environ.get("NUTRIVN_DRIVE_BANHBEO_FOLDER_ID", "").strip() or None,
+        "Banh beo",
+    ),
+    "banhkhot": (
+        os.environ.get("NUTRIVN_DRIVE_BANHKHOT_FOLDER_ID", "").strip() or None,
+        "Banh khot",
+    ),
 }
 IMAGE_MIMES = {"image/jpeg", "image/png", "image/webp", "image/bmp"}
 ROOT = Path(__file__).resolve().parent
@@ -50,6 +63,13 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
     classes = load_classes(args.model_dir)
+    source_folders = {
+        name: (folder_id, label)
+        for name, (folder_id, label) in SOURCE_FOLDERS.items()
+        if folder_id
+    }
+    if not source_folders:
+        raise SystemExit("No Drive folders configured. Set the NUTRIVN_DRIVE_*_FOLDER_ID variables.")
 
     try:
         from google.colab import auth
@@ -78,7 +98,7 @@ def main(argv=None):
                 "evaluation unless all model classes have independently labeled photos."
             ),
         }
-        for source, (folder_id, target_label) in SOURCE_FOLDERS.items():
+        for source, (folder_id, target_label) in source_folders.items():
             count = 0
             page_token = None
             if target_label is not None and target_label not in classes:
