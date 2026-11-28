@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-    USE_DEMO, API_URL, UPLOAD_FIELD, FACEBOOK_APP_ID, NUTRITION, FOOD_CLASSES, load, dayKey,
+    USE_DEMO, API_URL, UPLOAD_FIELD, FACEBOOK_APP_ID, NUTRITION, FOOD_CLASSES, NUTRITION_DATASET_INFO, load, dayKey,
     getUser, mealByHour, toThumb, suggestGoal, GOAL_LABEL, suggestDishes, computePlan,
     workoutToday, bmiInfo, INITIAL_MEALS,
     idOf, userId, ukey, uload, migrateLegacy,
@@ -693,6 +693,7 @@ export function AppProvider({ children }) {
             carbs: n ? n[3] : null,
             fat: n ? n[4] : null,
             hasNutrition: Boolean(n),
+            nutritionStatus: n ? NUTRITION_DATASET_INFO.status : 'missing',
             conf: candidate ? Math.round(Number(candidate.do_tin_cay) * 100) : null,
             sure: candidate ? Number(candidate.do_tin_cay) >= 0.5 : false,
             manuallySelected: label !== scanOriginalPrediction
@@ -785,6 +786,7 @@ export function AppProvider({ children }) {
                 carbs: n ? n[3] : null,
                 fat: n ? n[4] : null,
                 hasNutrition: Boolean(n),
+                nutritionStatus: n ? NUTRITION_DATASET_INFO.status : 'missing',
                 thumb,
                 conf: Math.round((Number(d.do_tin_cay) || 0) * 100),
                 sure: Boolean(d.chac_chan),
