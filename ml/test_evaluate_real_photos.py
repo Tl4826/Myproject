@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from evaluate_real_photos import load_classes, summarize_rows
+from evaluate_real_photos import find_duplicate_images, load_classes, summarize_rows
 
 
 class RealPhotoEvaluationTests(unittest.TestCase):
@@ -21,6 +21,21 @@ class RealPhotoEvaluationTests(unittest.TestCase):
             path.write_text(json.dumps(["Pho"] * 50), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "unique"):
                 load_classes(path)
+
+
+    def test_detects_exact_duplicate_images(self):
+        with tempfile.TemporaryDirectory() as temp:
+            first = Path(temp) / "first.jpg"
+            second = Path(temp) / "second.jpg"
+            third = Path(temp) / "third.jpg"
+            first.write_bytes(b"same image bytes")
+            second.write_bytes(b"same image bytes")
+            third.write_bytes(b"different image bytes")
+            duplicates = find_duplicate_images([
+                (first, "Pho"), (second, "Com tam"), (third, "Banh beo")
+            ])
+            self.assertEqual(len(duplicates), 1)
+            self.assertEqual(duplicates[0], (str(second), str(first)))
 
     def test_reports_image_weighted_and_balanced_accuracy(self):
         classes = ["Pho", "Com tam", "Bun bo Hue"]
