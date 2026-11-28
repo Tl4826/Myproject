@@ -56,6 +56,8 @@ balanced_top1_accuracy giúp tránh để lớp có nhiều ảnh lấn át lớ
 
 ## Chạy trực tiếp từ Google Colab với Google Drive
 
+Có thể mở notebook [ml/colab_real_photo_evaluation.ipynb](colab_real_photo_evaluation.ipynb) trực tiếp trong Google Colab để chạy theo từng bước.
+
 **Quan trọng:** xác thực Google Colab yêu cầu IPython kernel. Không chạy script bằng !python nếu cần hộp thoại xác thực Drive. Trong ô code Colab, sau khi clone repo và cài dependencies, chạy:
 
     import os
