@@ -39,6 +39,10 @@ jobs:
         env:
           MODEL_DIR: ml/models_food100
         run: python -m unittest discover -s ml/service -p 'test_ambiguity_warning.py' -v
+      - name: Test deployment smoke-test class-count validation
+        run: python -m unittest discover -s ml/service -p 'test_smoke_test.py' -v
+      - name: Test independent real-photo evaluation metrics
+        run: python -m unittest discover -s ml -p 'test_evaluate_real_photos.py' -v
 
   web:
     runs-on: ubuntu-latest
