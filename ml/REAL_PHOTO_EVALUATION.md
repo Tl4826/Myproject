@@ -15,7 +15,7 @@ Thư mục own_photos hiện có các thư mục ảnh được đặt tên theo
 | Banh khot | 15 |
 | **Tổng** | **124** |
 
-Thư mục buncha không được gán sang Bun thit nuong vì đó là hai nhãn khác nhau; các ảnh không khớp nhãn model bị loại khỏi đánh giá. Tập hiện tại bao phủ 5/100 lớp, vì vậy chỉ có thể báo cáo kết quả theo 5 lớp này, không phải độ chính xác tổng thể Food100.
+Thư mục buncha không được gán sang Bun thit nuong vì đó là hai nhãn khác nhau; các ảnh không khớp nhãn model bị loại khỏi đánh giá. Tập hiện tại bao phủ 5/100 lớp, vì vậy chỉ có thể báo cáo kết quả theo 5 lớp này, không phải độ chính xác tổng thể Food100. Kiểm tra file cục bộ cho thấy 124/124 ảnh mở được và không có file trùng byte; đây là kiểm tra tính toàn vẹn dữ liệu, chưa phải kết quả dự đoán của model.
 
 ## Chuẩn bị ảnh thủ công
 
@@ -51,6 +51,7 @@ Kết quả:
 - summary.json: Top-1/Top-3 theo ảnh, balanced Top-1/Top-3 (trung bình theo lớp), số lớp có ảnh, lớp còn thiếu và các cặp dễ nhầm.
 - predictions.csv: từng ảnh, nhãn thật, nhãn dự đoán, điểm softmax và Top 3.
 - Ảnh lỗi được ghi vào skipped_files; ảnh không được sao chép vào báo cáo.
+- Các file ảnh trùng SHA-256 bị từ chối trước khi chạy inference để tránh đếm lặp làm sai lệch metric.
 
 balanced_top1_accuracy giúp tránh để lớp có nhiều ảnh lấn át lớp ít ảnh. Chỉ báo cáo balanced score trên các lớp thực sự có ảnh, đồng thời luôn ghi rõ class_coverage và missing_classes.
 
