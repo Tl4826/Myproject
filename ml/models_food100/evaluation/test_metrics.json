@@ -1,0 +1,8 @@
+{
+  "classes": 100,
+  "best_epoch": 9,
+  "best_val_macro_f1": 0.7998815817027374,
+  "test_accuracy": 0.8382874889086069,
+  "test_macro_f1": 0.8389887690869187,
+  "test_images": 22540
+}
