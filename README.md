@@ -101,8 +101,8 @@ Production GET checks on 26 November returned HTTP 200 and route-specific titles
 - Real-world photo evaluation procedure: [ml/REAL_PHOTO_EVALUATION.md](ml/REAL_PHOTO_EVALUATION.md).
 - Food100 evaluation limits and independent photo-test procedure: [ml/FOOD100_EVALUATION.md](ml/FOOD100_EVALUATION.md).
 - Nutrition estimates and source limitations for all 100 labels: [docs/NUTRITION_DATA.md](docs/NUTRITION_DATA.md).
-- The training workflow reported a held-out test accuracy around **83.83%** (22,540 test images; macro-F1 around **0.839**). This comes from the recorded Colab run, **not a new verification performed by this README update**. Include the original saved metrics/artifacts when presenting it as an assessed result.
-- The held-out dataset score is not an independent phone-photo evaluation. The current Drive runner maps only Com tam and Pho, so it does not yet provide a full 100-class real-photo result.
+- The saved Colab run reports held-out test accuracy **83.8287%**, macro-F1 **0.83899**, across **22,540 images and 100 classes** ([recorded metrics](ml/models_food100/evaluation/test_metrics.json)). The ONNX artifact downloaded from Drive matched the documented SHA-256. These metrics were not independently recomputed in this update.
+- The current Drive photo set contains 124 images across 5/100 classes (Com tam, Pho, Bun thit nuong, Banh beo, Banh khot). It is useful for per-class real-photo checks but is not a full 100-class evaluation.
 - API softmax scores are not calibrated probabilities, and the closed-set model has no unknown-food detector; users should confirm the dish, especially for low scores or unsupported foods.
 
 ## Team responsibilities (original plan)
