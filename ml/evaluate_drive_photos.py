@@ -1,12 +1,13 @@
-"""Colab runner: evaluate labeled images from NutriVN own_photos on Google Drive.
+"""Colab runner: evaluate labeled images from the user's own_photos Drive folder.
 
-Run in Google Colab after cloning the repository:
-    %cd /content/Myproject
+In a Colab cell after cloning the repository and installing requirements:
+    import os
+    os.environ["NUTRIVN_DRIVE_OWN_PHOTOS_FOLDER_ID"] = "<own_photos folder ID>"
     %run ml/evaluate_drive_photos.py
 
-Google authentication requires your interactive approval in Colab.
-Only downloads images into a temporary directory in Colab; Drive is read-only.
-Edit SOURCE_FOLDERS to add each known folder and its exact Food50/Food100 label.
+Google authentication requires interactive approval in Colab.
+Drive is read-only; images are downloaded to a temporary Colab directory and removed afterward.
+Only explicitly recognized folder names are evaluated.
 """
 import argparse
 import json
@@ -16,25 +17,15 @@ import sys
 import tempfile
 from pathlib import Path
 
-# Verified folder IDs from the connected Drive.
-# Add every additional folder here using its exact model label from classes.json.
-# Use None only when a folder does not correspond to a supported model label.
-SOURCE_FOLDERS = {
-    "comtam": ("1hCMH7OQfRjzWQW-ptFpduVoHAQm1lG8R", "Com tam"),
-    "phobo": ("1o7KDCyg0CXmXX04wWf5_PlqqXGNfvQ0f", "Pho"),
-    "buncha": ("16JjBYyjMx_sNVLd3-4g8xyk8iXF1m1PG", None),
-    "bunthitnuong": (
-        os.environ.get("NUTRIVN_DRIVE_BUNTHITNUONG_FOLDER_ID", "").strip() or None,
-        "Bun thit nuong",
-    ),
-    "banhbeo": (
-        os.environ.get("NUTRIVN_DRIVE_BANHBEO_FOLDER_ID", "").strip() or None,
-        "Banh beo",
-    ),
-    "banhkhot": (
-        os.environ.get("NUTRIVN_DRIVE_BANHKHOT_FOLDER_ID", "").strip() or None,
-        "Banh khot",
-    ),
+# Folder names are mapped to exact Food100 labels. None means intentionally excluded.
+FOLDER_LABELS = {
+    "comtam": "Com tam",
+    "phobo": "Pho",
+    "bunthitnuong": "Bun thit nuong",
+    "banhbeo": "Banh beo",
+    "banhkhot": "Banh khot",
+    "buncha": None,
+    "food_ai": None,
 }
 IMAGE_MIMES = {"image/jpeg", "image/png", "image/webp", "image/bmp"}
 ROOT = Path(__file__).resolve().parent
@@ -48,9 +39,36 @@ def load_classes(model_dir):
         classes = data["classes"]
     else:
         raise ValueError("Unsupported classes.json format for Drive evaluation")
-    if len(classes) not in (50, 100) or len(classes) != len(set(classes)):
+    if (
+        len(classes) not in (50, 100)
+        or not all(isinstance(label, str) and label.strip() for label in classes)
+        or len(classes) != len(set(classes))
+    ):
         raise ValueError("Expected 50 or 100 unique model labels")
     return classes
+
+
+def discover_source_folders(service, root_folder_id):
+    discovered = {}
+    page_token = None
+    while True:
+        page = service.files().list(
+            q=(
+                f"'{root_folder_id}' in parents and trashed = false "
+                "and mimeType = 'application/vnd.google-apps.folder'"
+            ),
+            fields="nextPageToken,files(id,name,mimeType)",
+            pageSize=1000,
+            pageToken=page_token,
+        ).execute()
+        for folder in page.get("files", []):
+            name = folder.get("name", "")
+            if name in FOLDER_LABELS:
+                discovered[name] = (folder["id"], FOLDER_LABELS[name])
+        page_token = page.get("nextPageToken")
+        if not page_token:
+            break
+    return discovered
 
 
 def main(argv=None):
@@ -61,15 +79,17 @@ def main(argv=None):
         default=ROOT / ("models_food100" if (ROOT / "models_food100").exists() else "models"),
         help="Directory containing classes.json and the ONNX model or verified shards",
     )
+    parser.add_argument(
+        "--own-photos-folder-id",
+        default=os.environ.get("NUTRIVN_DRIVE_OWN_PHOTOS_FOLDER_ID", "").strip(),
+        help="Google Drive folder ID for own_photos; may also be set in the environment",
+    )
     args = parser.parse_args(argv)
+    if not args.own_photos_folder_id:
+        raise SystemExit(
+            "Set NUTRIVN_DRIVE_OWN_PHOTOS_FOLDER_ID to the ID of your own_photos Drive folder."
+        )
     classes = load_classes(args.model_dir)
-    source_folders = {
-        name: (folder_id, label)
-        for name, (folder_id, label) in SOURCE_FOLDERS.items()
-        if folder_id
-    }
-    if not source_folders:
-        raise SystemExit("No Drive folders configured. Set the NUTRIVN_DRIVE_*_FOLDER_ID variables.")
 
     try:
         from google.colab import auth
@@ -86,6 +106,10 @@ def main(argv=None):
         scopes=["https://www.googleapis.com/auth/drive.readonly"]
     )
     service = build("drive", "v3", credentials=credentials, cache_discovery=False)
+    source_folders = discover_source_folders(service, args.own_photos_folder_id)
+    if not source_folders:
+        raise SystemExit("No recognized food folders found inside own_photos.")
+
     with tempfile.TemporaryDirectory(prefix="nutrivn-drive-") as temp:
         photos = Path(temp) / "photos"
         manifest = {
@@ -94,7 +118,7 @@ def main(argv=None):
             "excluded_without_model_label": {},
             "download_errors": [],
             "scope_note": (
-                "Only explicitly mapped folders are evaluated. This is not a full-model "
+                "Only explicitly recognized folders are evaluated. This is not a full-model "
                 "evaluation unless all model classes have independently labeled photos."
             ),
         }
@@ -138,7 +162,6 @@ def main(argv=None):
                         destination.unlink(missing_ok=True)
                         manifest["download_errors"].append({
                             "source": source,
-                            "file": file["name"],
                             "error": str(exc),
                         })
                 page_token = page.get("nextPageToken")
