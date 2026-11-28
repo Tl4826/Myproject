@@ -2,7 +2,22 @@
 
 Công cụ ml/evaluate_real_photos.py đánh giá model ONNX bằng ảnh **được gắn nhãn thủ công và độc lập**. Không dùng lại ảnh huấn luyện/validation/test để báo cáo chất lượng ngoài thực tế.
 
-## Chuẩn bị ảnh
+## Ảnh kiểm thử đang có trong Google Drive
+
+Thư mục own_photos hiện có các thư mục ảnh được đặt tên theo món. Bản kiểm tra Drive ngày 29/11/2026 ghi nhận:
+
+| Nhãn Food100 | Số ảnh trong Drive |
+|---|---:|
+| Com tam | 43 |
+| Pho | 33 |
+| Bun thit nuong | 17 |
+| Banh beo | 16 |
+| Banh khot | 15 |
+| **Tổng** | **124** |
+
+Thư mục buncha không được gán sang Bun thit nuong vì đó là hai nhãn khác nhau; các ảnh không khớp nhãn model bị loại khỏi đánh giá. Tập hiện tại bao phủ 5/100 lớp, vì vậy chỉ có thể báo cáo kết quả theo 5 lớp này, không phải độ chính xác tổng thể Food100.
+
+## Chuẩn bị ảnh thủ công
 
 Tạo thư mục riêng **ngoài Git** (không commit ảnh cá nhân). Mỗi thư mục con phải trùng chính xác một nhãn trong classes.json của model đang đánh giá:
 
@@ -15,7 +30,7 @@ Tạo thư mục riêng **ngoài Git** (không commit ảnh cá nhân). Mỗi th
       Pho/
         001.jpg
 
-- Food100: dùng ml/models_food100/classes.json; thu thập ảnh cho đủ 100 nhãn. Nên bắt đầu với 5–10 ảnh độc lập mỗi nhãn (khoảng 500–1.000 ảnh).
+- Food100: dùng ml/models_food100/classes.json; đánh giá đầy đủ cần ảnh cho đủ 100 nhãn. Nên bắt đầu với 5–10 ảnh độc lập mỗi nhãn (khoảng 500–1.000 ảnh).
 - Food50 fallback: dùng ml/models/classes.json; cần ảnh cho đủ 50 nhãn.
 - Dùng ảnh được phép sử dụng, ưu tiên ảnh chụp điện thoại với nhiều góc, ánh sáng và nền khác nhau. Tránh ảnh trùng lặp, ảnh lấy từ tập train/test và ảnh chứa thông tin cá nhân.
 - Nếu chỉ có ảnh của một vài món, công cụ vẫn báo cáo theo các lớp đã có ảnh nhưng **không được gọi đó là độ chính xác đầy đủ của model 50/100 lớp**.
@@ -43,10 +58,14 @@ balanced_top1_accuracy giúp tránh để lớp có nhiều ảnh lấn át lớ
 
 **Quan trọng:** xác thực Google Colab yêu cầu IPython kernel. Không chạy script bằng !python nếu cần hộp thoại xác thực Drive. Trong ô code Colab, sau khi clone repo và cài dependencies, chạy:
 
+    import os
+    os.environ["NUTRIVN_DRIVE_OWN_PHOTOS_FOLDER_ID"] = "<ID của thư mục own_photos>"
     %cd /content/Myproject
     %run ml/evaluate_drive_photos.py
 
-Runner chỉ đọc Drive và tải ảnh tạm vào Colab; không xóa hoặc sửa file Drive. Danh sách SOURCE_FOLDERS trong ml/evaluate_drive_photos.py hiện chỉ ánh xạ các thư mục đã biết (Com tam, Pho); thư mục buncha đang không được tính vì chưa có nhãn tương ứng đã xác minh trong model. Muốn đánh giá thêm món, cần bổ sung folder ID và **nhãn chính xác có trong classes.json**. Số lớp thực tế được in ra; chỉ đủ 100 lớp mới có thể xem là đánh giá bao phủ Food100.
+Runner chỉ đọc Drive và tải ảnh tạm vào Colab; không xóa hoặc sửa file Drive. Runner tự dò các thư mục có tên đã biết (comtam, phobo, bunthitnuong, banhbeo, banhkhot) và ánh xạ sang nhãn Food100 tương ứng. Thư mục buncha được nhận diện nhưng không đưa vào vì không phải nhãn model. ID thư mục own_photos không được lưu trong repository; chỉ đặt trong biến môi trường của phiên Colab.
+
+Khi chạy, script sẽ in số ảnh tải được và số lớp có dữ liệu. Với dữ liệu hiện có, dự kiến chỉ 5/100 lớp được đánh giá; kết quả là đánh giá ngoài tập train/test cho các lớp đó, không phải full Food100 accuracy.
 
 ## Giới hạn khi diễn giải
 
