@@ -164,4 +164,7 @@ async def predict(file: UploadFile = File(...)):
         "chac_chan": bool(top1_prob >= MIN_CONF and not ambiguous),
         "top3": [{"mon": CLASSES[i], "do_tin_cay": round(float(p[i]), 3)} for i in top],
         "has_nutrition_data": False,
+        "score_type": "uncalibrated_softmax",
+        "score_is_calibrated": False,
+        "unknown_class_detection": False,
     }
