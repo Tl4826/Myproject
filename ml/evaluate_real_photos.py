@@ -12,6 +12,7 @@ Photos are processed locally and are never uploaded or copied into the report.
 """
 import argparse
 import csv
+import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
@@ -82,6 +83,19 @@ def preprocess(path, class_count):
         image = image.resize((224, 224), Image.Resampling.BILINEAR)
     pixels = np.asarray(image, dtype=np.float32) / 255.0
     return ((pixels - MEAN) / STD).transpose(2, 0, 1)[None]
+
+
+def find_duplicate_images(items):
+    """Return exact duplicate image paths so repeated files cannot inflate accuracy."""
+    seen = {}
+    duplicates = []
+    for path, _label in items:
+        digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+        if digest in seen:
+            duplicates.append((str(path), str(seen[digest])))
+        else:
+            seen[digest] = path
+    return duplicates
 
 
 def summarize_rows(rows, classes, failures=None):
@@ -167,6 +181,12 @@ def evaluate(photos, out, model_dir):
     )
     if not items:
         raise ValueError("No labeled images found. Use photos/<exact class label>/image.jpg")
+    duplicates = find_duplicate_images(items)
+    if duplicates:
+        sample = "; ".join(f"{current} duplicates {original}" for current, original in duplicates[:5])
+        raise ValueError(
+            f"Found {len(duplicates)} exact duplicate image files; remove duplicates before evaluation: {sample}"
+        )
 
     model_file = model_dir / "food_classifier.onnx"
     if not model_file.exists() and (model_dir / "parts").is_dir():
