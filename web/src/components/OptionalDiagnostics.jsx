@@ -19,7 +19,13 @@ export default function OptionalDiagnostics() {
   const [storageMessage,setStorageMessage] = useState('');
   useEffect(() => {
     try {
-      setChoice(localStorage.getItem(choiceKey));
+      const savedChoice = localStorage.getItem(choiceKey);
+      setChoice(savedChoice);
+      if (savedChoice === 'yes') {
+        setStorageMessage('Lựa chọn đã được lưu: bạn cho phép đo lường trên các trang công khai.');
+      } else if (savedChoice === 'no') {
+        setStorageMessage('Lựa chọn đã được lưu: đo lường đã được tắt.');
+      }
     } catch {
       setChoice(null);
       setStorageMessage('Trình duyệt đang chặn quyền lưu lựa chọn đo lường. NutriVN sẽ không gửi dữ liệu đo lường.');
