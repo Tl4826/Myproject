@@ -43,6 +43,8 @@ jobs:
         run: python -m unittest discover -s ml/service -p 'test_smoke_test.py' -v
       - name: Test independent real-photo evaluation metrics
         run: python -m unittest discover -s ml -p 'test_evaluate_real_photos.py' -v
+      - name: Test Drive folder discovery and Food100 label mapping
+        run: python -m unittest discover -s ml -p 'test_evaluate_drive_photos.py' -v
 
   web:
     runs-on: ubuntu-latest
