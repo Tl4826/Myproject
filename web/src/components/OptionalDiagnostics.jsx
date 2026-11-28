@@ -16,8 +16,14 @@ export default function OptionalDiagnostics() {
   const pathname = usePathname();
   const [choice,setChoice] = useState(null);
   const [ready,setReady] = useState(false);
+  const [storageMessage,setStorageMessage] = useState('');
   useEffect(() => {
-    try { setChoice(localStorage.getItem(choiceKey)); } catch {}
+    try {
+      setChoice(localStorage.getItem(choiceKey));
+    } catch {
+      setChoice(null);
+      setStorageMessage('Trình duyệt đang chặn quyền lưu lựa chọn đo lường. NutriVN sẽ không gửi dữ liệu đo lường.');
+    }
     setReady(true);
   }, []);
   const allowed = ready && choice === 'yes' && publicRoutes.has(pathname);
@@ -68,11 +74,21 @@ export default function OptionalDiagnostics() {
   if (!ready || !publicRoutes.has(pathname) || (!validGA && !DSN)) return null;
   function save(value) {
     if (validGA && value !== 'yes') window['ga-disable-'+GA] = true;
-    try { localStorage.setItem(choiceKey,value); } catch {}
-    setChoice(value);
+    try {
+      localStorage.setItem(choiceKey,value);
+      if (localStorage.getItem(choiceKey) !== value) throw new Error('consent_storage_verification_failed');
+      setChoice(value);
+      setStorageMessage(value === 'yes'
+        ? 'Đã lưu lựa chọn: bạn cho phép đo lường trên các trang công khai.'
+        : 'Đã lưu lựa chọn: đo lường đã được tắt.');
+    } catch {
+      setChoice(null);
+      setStorageMessage('Không thể lưu lựa chọn trong trình duyệt. NutriVN sẽ không gửi dữ liệu đo lường; hãy kiểm tra quyền lưu dữ liệu của trang web.');
+    }
   }
   return <aside aria-label="Tùy chọn đo lường" className="mx-auto max-w-2xl px-4 py-3 text-sm text-slate-600">
     <p>Đo lường tùy chọn trên các trang công khai (trang chủ, giới thiệu, liên hệ): lượt xem và mã lỗi kỹ thuật, không gửi ảnh, hồ sơ hoặc nhật ký.</p>
+    {storageMessage && <p role="status" aria-live="polite" className="mt-2">{storageMessage}</p>}
     <div className="flex flex-wrap gap-3 mt-2">
       <button type="button" aria-pressed={choice==='yes'} onClick={()=>save('yes')} className="underline">Cho phép</button>
       <button type="button" aria-pressed={choice==='no'} onClick={()=>save('no')} className="underline">Từ chối / tắt</button>
