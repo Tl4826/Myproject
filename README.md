@@ -99,6 +99,8 @@ Production GET checks on 26 November returned HTTP 200 and route-specific titles
 - Food100 training instructions and dataset sources: [ml/TRAIN_100.md](ml/TRAIN_100.md).
 - Exported model information and exact checksum: [ml/models_food100/README.md](ml/models_food100/README.md).
 - Real-world photo evaluation procedure: [ml/REAL_PHOTO_EVALUATION.md](ml/REAL_PHOTO_EVALUATION.md).
+- Food100 evaluation limits and independent photo-test procedure: [ml/FOOD100_EVALUATION.md](ml/FOOD100_EVALUATION.md).
+- Nutrition estimates and source limitations for all 100 labels: [docs/NUTRITION_DATA.md](docs/NUTRITION_DATA.md).
 - The training workflow reported a held-out test accuracy around **83.83%** (22,540 test images; macro-F1 around **0.839**). This comes from the recorded Colab run, **not a new verification performed by this README update**. Include the original saved metrics/artifacts when presenting it as an assessed result.
 - Accuracy on held-out dataset images does not guarantee accuracy on new phone photos; ask users to confirm uncertain predictions.
 
