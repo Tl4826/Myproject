@@ -24,3 +24,27 @@ The saved Colab artifact is preserved at [evaluation/test_metrics.json](evaluati
 - Test images: 22,540
 
 Provenance: copied from the user's Google Drive `Myproject_food100/test_metrics.json` on 29 November 2026. The corresponding ONNX file in that Drive folder was downloaded and its SHA-256 matched the artifact hash above. These metrics are recorded training-run results; this update did not retrain the model or independently recompute the held-out metrics. They are not a real-phone-photo evaluation.
+
+## Recorded error analysis from the same Colab folder
+
+The saved `per_class_report.json` and `confusion_matrix.npy` were inspected from the same `Myproject_food100` Drive folder. Lowest class F1 scores in that report:
+
+| Class | F1 | Test support |
+|---|---:|---:|
+| apple_pie | 0.596 | 250 |
+| ravioli | 0.662 | 250 |
+| chocolate_mousse | 0.665 | 250 |
+| Banh duc | 0.669 | 133 |
+| Banh canh | 0.678 | 193 |
+
+Largest off-diagonal confusion counts in the saved matrix:
+
+| Actual | Predicted | Errors |
+|---|---|---:|
+| chocolate_mousse | chocolate_cake | 39 |
+| ravioli | gnocchi | 32 |
+| baby_back_ribs | steak | 17 |
+| Banh canh | Hu tieu | 16 |
+| Bun rieu | Bun bo Hue | 16 |
+
+These are dataset-test errors from the recorded run, not real-phone-photo results. They identify useful priorities for the next training iteration: collect varied hard examples for visually similar pairs, inspect label consistency, and then re-evaluate on a separate phone-photo set. No retraining or weight changes are included in this PR.
