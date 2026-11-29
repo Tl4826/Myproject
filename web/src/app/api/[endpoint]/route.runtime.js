@@ -53,6 +53,17 @@ async function gateway(req, context) {
             if (cookie && cookie.startsWith('nutrivn_session=')) out.append('set-cookie',cookie);
         }
         return new Response(response.body,{status:response.status,headers:out});
-    } catch { return reply(503,'Dịch vụ tạm thời không khả dụng'); }
+    } catch (err) {
+        // Record bounded diagnostics, never the request URL, cookie, body or raw error.
+        const message = String(err?.message || '');
+        const kind = /redirect/i.test(message) ? 'redirect'
+            : /cache/i.test(message) ? 'cache'
+            : /timeout|abort/i.test(message) || err?.name === 'TimeoutError' ? 'timeout'
+            : /network|fetch|connect|socket|dns/i.test(message) ? 'network'
+            : /stream|body/i.test(message) ? 'stream'
+            : 'other';
+        console.error('nutrivn_gateway_upstream_failure', {endpoint, method:req.method, kind});
+        return reply(503,'Dịch vụ tạm thời không khả dụng');
+    }
 }
 export {gateway as GET,gateway as POST,gateway as PATCH,gateway as DELETE};
