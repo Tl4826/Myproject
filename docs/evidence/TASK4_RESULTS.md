@@ -106,3 +106,24 @@ PR #98 head `f7ed2e7` passed [Task 4 CI](https://github.com/Tl4826/Myproject/act
 | /home | Desktop | 100 / 100 / 100 / 100 |
 
 GA4 NutriVN Web query for 28–29 Nov (host exactly myproject.tl04082006.workers.dev, event page_view) returned no rows. Reporting delay or absent build configuration is possible; this is not proof of tracking failure. Fresh hosted Lighthouse and Sentry reception are unverified. Configure team-owned public GA ID and Sentry DSN at build time if absent, preserve default-off consent and public-route restrictions, and capture fresh numeric-only authenticated Lighthouse and redacted dashboard evidence. Never expose credentials or private records. Historical Vercel measurements remain historical.
+
+## Cloudflare production verification — 29 November 2026
+
+[Sanitized numeric evidence](cloudflare-final-verification-2026-11-29.json) from the stable Cloudflare Worker, measured at 16:14–16:19 ICT with Chromium 156 and Lighthouse 13.6.0. The browser used the test environment's trusted egress proxy keys. Landing audits used an anonymous browser, and private audits used a synthetic authenticated session after deletion of its test meal. Each result was checked for its final URL and form factor. Published evidence contains scores, metric timings and audit IDs.
+
+| Route | Device | Performance | Accessibility | Best Practices | SEO |
+|---|---|---:|---:|---:|---:|
+| `/` | Mobile | 86 | 100 | 96 | 100 |
+| `/` | Desktop | 100 | 98 | 96 | 100 |
+| `/home` | Mobile | 100 | 100 | 100 | 100 |
+| `/home` | Desktop | 100 | 100 | 100 | 100 |
+| `/diary` | Mobile | 98 | 100 | 100 | 100 |
+| `/diary` | Desktop | 100 | 100 | 100 | 100 |
+| `/baocao` | Mobile | 100 | 100 | 100 | 100 |
+| `/baocao` | Desktop | 100 | 100 | 100 | 100 |
+
+Mobile landing LCP measured 3.95 s. Lighthouse estimated 450 ms of savings from unused JavaScript. The application loaded Google's sign-in script on every route even though only the authentication form uses it. The assessment PR limits the script to login and registration when Google sign-in is configured. Desktop Lighthouse also flagged the missing main landmark, which the PR adds. The table measures the live release before that branch change. CI audits a local mock API. A production improvement measurement requires deployment of the reviewed change.
+
+The clean browser observed zero GA4 and Sentry requests and no consent control on the landing page. The authenticated route visits also yielded zero requests. This confirms the observed default-off state. A positive opt-in and a private-route transition after opt-in could not be exercised on this build. Earlier mock exclusions and historical GA4/Sentry receipts remain linked above.
+
+Cloudflare dashboard verification and provider receipt are pending. A Worker project maintainer should check the **build** variables `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_SENTRY_DSN` for production and rebuild if configuration is missing or invalid. With an explicitly opted-in synthetic browser, a GA4 property viewer should check Realtime for a public `page_view` from the Worker hostname and a Sentry project viewer should confirm a synthetic public-route diagnostic in the production environment. Record timestamps and redacted receipts. Server-side diagnostic configuration for the separate Render auth service belongs in its runtime settings.
