@@ -4,11 +4,18 @@ on:
     branches: [main]
     paths:
       - 'web/src/app/api/**'
+      - 'web/src/app/(protected)/**'
+      - 'web/src/components/AuthForm.jsx'
+      - 'web/src/components/MealDiaryItem.jsx'
+      - 'web/src/components/OnboardModal.jsx'
       - 'web/src/context/AppContext.jsx'
+      - 'web/src/lib/data.js'
+      - 'web/src/lib/runtime-backend.mjs'
       - 'web/next.config.mjs'
       - 'web/package.json'
       - 'web/package-lock.json'
-      - 'web/scripts/test-runtime-read.mjs'
+      - 'web/scripts/dev-mock-api.mjs'
+      - 'web/scripts/test-runtime-*.mjs'
       - '.github/workflows/next-runtime-reads.yml'
   workflow_dispatch:
 permissions:
@@ -28,10 +35,13 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      - run: node --test scripts/test-runtime-config.mjs
       - name: Verify existing production static export
         run: NEXT_STATIC_EXPORT=1 npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
       - name: Build optional runtime
-        run: rm -rf .next out && NUTRIVN_RUNTIME_READS=1 LOCAL_API_PROXY=http://127.0.0.1:3001 npm run build
+        run: rm -rf .next out && NUTRIVN_RUNTIME_READS=1 LOCAL_API_PROXY=http://127.0.0.1:3001 NEXT_PUBLIC_API_URL=/api npm run build
       - name: Start isolated mock and Next server
         run: |
           node scripts/dev-mock-api.mjs > /tmp/nv-mock.log 2>&1 &
@@ -43,3 +53,4 @@ jobs:
           cat /tmp/nv-mock.log /tmp/nv-next.log
           exit 1
       - run: node scripts/test-runtime-read.mjs
+      - run: node scripts/test-runtime-browser.mjs

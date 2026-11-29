@@ -6,6 +6,7 @@ import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 const PORT = Number(process.env.MOCK_API_PORT || 3001);
 const HOST = '127.0.0.1';
 const COOKIE = 'nutrivn_session';
+const sessionPaths = new Set(['/api/email-auth', '/api/social-auth', '/api/diary']);
 
 const accounts = new Map(); // email -> { id, email, name, salt, hash }
 const sessions = new Map(); // token -> { user, expiresAt }
@@ -93,6 +94,11 @@ const server = http.createServer(async (req, res) => {
   const pathname = url.pathname;
 
   try {
+    const origin = req.headers.origin;
+    const host = req.headers['x-forwarded-host'] || req.headers.host;
+    if (sessionPaths.has(pathname) && origin && new URL(origin).host !== host) {
+      return sendJson(res, 403, { error: 'Origin not allowed' });
+    }
     if (pathname === '/api/health' && req.method === 'GET') {
       return sendJson(res, 200, { ok: true, mode: 'local-dev-mock' });
     }
