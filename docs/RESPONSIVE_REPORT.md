@@ -66,3 +66,33 @@
 | Mobile (375px) | Tablet (768px) | Desktop (1440px) |
 | :---: | :---: | :---: |
 | ![Landing Mobile 375px](./responsive/landing-375.png) | ![Landing Tablet 768px](./responsive/landing-768.png) | ![Landing Desktop 1440px](./responsive/landing-1440.png) |
+
+---
+
+## 3. Kiểm thử lại sau nâng cấp Next.js 16.4.6 Runtime & bổ sung `/login`, `/dangki` (29/11/2026)
+
+- **Môi trường:** Next.js `16.4.6` App Router (`NUTRIVN_RUNTIME_READS=1`, `next build` + `next start` với local mock API; đây là kết quả kiểm thử cục bộ trên build runtime mới nhất, tách biệt với kiểm thử chấp nhận trên host Cloudflare Workers).
+- **Kết quả tổng hợp:** **24/24 ca Đạt (`0px` tràn ngang)** trên cả 8 route (`/`, `/about`, `/contact`, `/login`, `/dangki`, `/home`, `/diary`, `/baocao`) ở 3 kích thước `375×812`, `768×1024`, `1440×900`.
+- **Kiểm tra bổ sung cho giao diện Đăng nhập, Đăng ký, Nhật ký & Báo cáo:**
+  - `/login` & `/dangki`: các thẻ `<label htmlFor>` hiển thị rõ trên mobile/tablet/desktop; nút *"Quên mật khẩu?"* mở khung hướng dẫn kèm nút sang `/contact` không gây tràn ngang ở `375px`; không hiển thị nút OAuth lỗi khi chưa cấu hình.
+  - `/diary`: hiển thị đầy đủ món ăn vừa lưu từ luồng quét AI (macro, chọn bữa, xoá món), `0px` tràn ngang ở cả 3 kích thước.
+  - `/baocao`: hiển thị đúng trung bình calo (`TB: 540 kcal/ngày`) và biểu đồ 7 ngày, `0px` tràn ngang ở cả 3 kích thước.
+
+| # | Trang (Route) | Kích thước | Kết quả thực tế (`scrollWidth / innerWidth`) | Tiêu đề trang (`document.title`) | Trạng thái |
+| :-: | :--- | :---: | :---: | :--- | :---: |
+| 19 | Đăng nhập (`/login`) | 375px | `375 / 375` (0px tràn) | `Đăng nhập \| NutriVN` | ✅ Đạt |
+| 20 | Đăng nhập (`/login`) | 768px | `768 / 768` (0px tràn) | `Đăng nhập \| NutriVN` | ✅ Đạt |
+| 21 | Đăng nhập (`/login`) | 1440px | `1440 / 1440` (0px tràn) | `Đăng nhập \| NutriVN` | ✅ Đạt |
+| 22 | Đăng ký (`/dangki`) | 375px | `375 / 375` (0px tràn) | `Đăng ký tài khoản \| NutriVN` | ✅ Đạt |
+| 23 | Đăng ký (`/dangki`) | 768px | `768 / 768` (0px tràn) | `Đăng ký tài khoản \| NutriVN` | ✅ Đạt |
+| 24 | Đăng ký (`/dangki`) | 1440px | `1440 / 1440` (0px tràn) | `Đăng ký tài khoản \| NutriVN` | ✅ Đạt |
+
+### 3.1. Trang Đăng nhập (`/login`) — Cập nhật 29/11/2026
+| Mobile (375px) | Tablet (768px) | Desktop (1440px) |
+| :---: | :---: | :---: |
+| ![Login Mobile 375px](./responsive/login-375.png) | ![Login Tablet 768px](./responsive/login-768.png) | ![Login Desktop 1440px](./responsive/login-1440.png) |
+
+### 3.2. Trang Đăng ký (`/dangki`) — Cập nhật 29/11/2026
+| Mobile (375px) | Tablet (768px) | Desktop (1440px) |
+| :---: | :---: | :---: |
+| ![Register Mobile 375px](./responsive/dangki-375.png) | ![Register Tablet 768px](./responsive/dangki-768.png) | ![Register Desktop 1440px](./responsive/dangki-1440.png) |
