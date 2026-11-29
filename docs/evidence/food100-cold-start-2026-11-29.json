@@ -133,5 +133,16 @@
     "robotsSource": "Uvicorn",
     "uploadCount": 0,
     "classification": "warm; idle verification stopped before photo selection"
+  },
+  "interruptedNaturalIdleCheck": {
+    "productionCommit": "93dbab1294e7c294c1d662581d59b6ec2886b282",
+    "renderShutdownAtUtc": "2026-11-29T13:32:14.283Z",
+    "renderStartupCompleteAtUtc": "2026-11-29T13:32:33.615Z",
+    "firstObservedRootRequestAtUtc": "2026-11-29T13:32:36.793Z",
+    "robotsProbeAtUtc": "2026-11-29T13:33:01.697Z",
+    "robotsStatus": 404,
+    "robotsSource": "Uvicorn",
+    "uploadCount": 0,
+    "classification": "ordinary idle transition observed in logs; external requests had already woken the service before the QA probe"
   }
 }
