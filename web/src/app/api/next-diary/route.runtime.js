@@ -12,9 +12,10 @@ export async function GET(req) {
     const { readOrigin } = runtimeBackend();
     if (!readOrigin) return reply(503,{error:'Dịch vụ chưa được cấu hình'});
     try {
+        const timeoutMs = process.env.NUTRIVN_HOSTING === 'cloudflare' ? 90000 : 8000;
         const response = await fetch(readOrigin+'/api/diary',{
             method:'GET', headers:{cookie:'nutrivn_session='+token},
-            cache:'no-store', redirect:'manual', signal:AbortSignal.timeout(8000)
+            cache:'no-store', redirect:'manual', signal:AbortSignal.timeout(timeoutMs)
         });
         // Non-2xx responses (including redirects) are rejected below; no cookies follow redirects.
         if (response.status === 401 || response.status === 403) return reply(401,{error:'Cần đăng nhập'});

@@ -183,7 +183,7 @@ const server = http.createServer(async (req, res) => {
         );
       }
       if (req.method === 'POST') {
-        return sendJson(res, 503, { error: 'Google/Facebook login cần cấu hình OAuth trên Vercel' });
+        return sendJson(res, 503, { error: 'Google/Facebook login cần cấu hình OAuth trên máy chủ' });
       }
       return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'POST, GET, DELETE' });
     }
