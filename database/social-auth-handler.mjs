@@ -94,7 +94,7 @@ export async function getAuthenticatedUser(req, sql) {
 export default async function handler(req, res) {
     const startedAt = Date.now();
     res.setHeader('Cache-Control', 'no-store');
-    if (!isReady()) return json(res, 503, { error: 'Chưa cấu hình database và OAuth trên Vercel' });
+    if (!isReady()) return json(res, 503, { error: 'Chưa cấu hình database và OAuth trên máy chủ' });
     if (!['POST', 'GET', 'DELETE'].includes(req.method)) {
         res.setHeader('Allow', 'POST, GET, DELETE');
         return json(res, 405, { error: 'Method not allowed' });
@@ -111,7 +111,7 @@ export default async function handler(req, res) {
             const provider = req.body?.provider, credential = req.body?.credential;
             if ((provider === 'google' && !process.env.GOOGLE_CLIENT_ID) ||
                 (provider === 'facebook' && (!process.env.FACEBOOK_APP_ID || !process.env.FACEBOOK_APP_SECRET)))
-                return json(res, 503, { error: 'Chưa cấu hình nhà cung cấp đăng nhập trên Vercel' });
+                return json(res, 503, { error: 'Chưa cấu hình nhà cung cấp đăng nhập trên máy chủ' });
             if (!['google', 'facebook'].includes(provider) || typeof credential !== 'string' ||
                 !credential || credential.length > MAX_TOKEN_LENGTH) {
                 return json(res, 400, { error: 'Thông tin đăng nhập không hợp lệ' });

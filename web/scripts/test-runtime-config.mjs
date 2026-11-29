@@ -29,3 +29,9 @@ test('isolated staging uses one explicitly configured HTTPS origin for reads and
         }), {});
     }
 });
+
+test('cloudflare hosting uses the fixed Render auth/diary origin', () => {
+    assert.deepEqual(runtimeBackend({ NUTRIVN_HOSTING: 'cloudflare' }), {
+        readOrigin: 'https://nutrivn-auth-api.onrender.com',
+    });
+});
