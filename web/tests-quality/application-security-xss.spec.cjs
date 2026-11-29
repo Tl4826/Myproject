@@ -1,23 +1,41 @@
 
 const { test, expect } = require('@playwright/test');
+const { mockAuth } = require('../tests-v2/mock-auth.cjs');
 
 const PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aS5kAAAAASUVORK5CYII=',
   'base64'
 );
 
+const PREDICT_PATTERN = '**/predict';
+
+// ====================================================
+// SECURITY TEST SETUP
+// ====================================================
+
 test.beforeEach(async ({ page }) => {
-  // Cô lập API lưu dữ liệu, tránh ảnh hưởng Neon.
-  await page.route('**/api/**', route =>
+  // Isolate authentication and diary data.
+  // Does not access production Neon database.
+  await mockAuth(page);
+
+  // Do not contact the real AI prediction API.
+  await page.route(PREDICT_PATTERN, route =>
     route.fulfill({
-      status: 401,
+      status: 503,
       contentType: 'application/json',
-      body: '{"error":"QA isolated"}'
+      body: '{"error":"QA mock required"}'
     })
   );
 });
 
-async function login(page, email) {
+// ====================================================
+// HELPERS
+// ====================================================
+
+// Allow tests to keep the onboarding modal open.
+async function login(page, email, options = {}) {
+  const { skipOnboarding = true } = options;
+
   await page.goto('/login');
 
   await page.getByPlaceholder('Email').fill(email);
@@ -30,17 +48,44 @@ async function login(page, email) {
 
   await expect(page).toHaveURL(/\/home$/);
 
-  const skip = page.getByRole('button', {
-    name: 'Để sau'
-  });
+  // Only close onboarding when the test does not need it.
+  if (skipOnboarding) {
+    const skip = page.getByRole('button', {
+      name: 'Để sau'
+    });
 
-  if (await skip.isVisible()) {
-    await skip.click();
+    if (await skip.isVisible()) {
+      await skip.click();
+    }
   }
 }
 
+async function readDiary(page) {
+  const result = await page.evaluate(async () => {
+    const response = await fetch('/api/diary', {
+      method: 'GET',
+      credentials: 'same-origin'
+    });
+
+    return {
+      status: response.status,
+      data: await response.json()
+    };
+  });
+
+  expect(result.status).toBe(200);
+
+  expect(
+    Array.isArray(result.data.meals)
+  ).toBe(true);
+
+  return result.data.meals;
+}
+
 async function saveDish(page, name) {
-  await page.route('**/predict', route =>
+  await page.unroute(PREDICT_PATTERN);
+
+  await page.route(PREDICT_PATTERN, route =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -49,7 +94,10 @@ async function saveDish(page, name) {
         do_tin_cay: 0.92,
         chac_chan: true,
         top3: [
-          { mon: name, do_tin_cay: 0.92 }
+          {
+            mon: name,
+            do_tin_cay: 0.92
+          }
         ]
       })
     })
@@ -65,118 +113,160 @@ async function saveDish(page, name) {
     buffer: PNG
   });
 
-  // Payload không thuộc bảng dinh dưỡng chuẩn.
   await page.getByRole('button', {
     name: 'LƯU TÊN MÓN VÀO NHẬT KÝ',
     exact: true
   }).click();
 
   await expect(page).toHaveURL(/\/diary$/);
-  console.log('QA DEBUG - Expected dish:', name);
 
-console.log(
-  'QA DEBUG - Diary text:',
-  await page.locator('body').innerText()
-);
+  // Verify the untrusted payload actually reaches
+  // the stateful Diary API.
+  const meals = await readDiary(page);
 
-console.log(
-  'QA DEBUG - Stored meal keys:',
-  await page.evaluate(() =>
-    Object.keys(localStorage).filter(k =>
-      /meal|diary/i.test(k)
-    )
-  )
-);
+  expect(
+    meals.some(meal => meal.name === name),
+    'Payload không được lưu vào Diary API'
+  ).toBe(true);
 }
 
+// ====================================================
+// SEC-019: XSS in meal name
+// ====================================================
 
-test('NV2-SEC-019 | XSS trong tên món ăn', async ({ page }) => {
-  const payload = '<img src=x onerror="window.qaXss=1">';
+test(
+  'NV2-SEC-019 | XSS trong tên món ăn',
+  async ({ page }) => {
+    const payload =
+      '<img src=x onerror="window.qaXss=1">';
 
-  await login(page, 'qa-xss-diary@example.com');
-  await saveDish(page, payload);
+    // Set marker before introducing untrusted data.
+    await page.goto('/login');
 
-  // Xác nhận nội dung thử nghiệm tới được nhật ký.
-  await expect(
-    page.getByText(payload, { exact: true })
-  ).toBeVisible();
+    await page.evaluate(() => {
+      delete window.qaXss;
+    });
 
-  // Không được biến chuỗi thành thẻ HTML có onerror.
-  await expect(
-    page.locator('img[onerror]')
-  ).toHaveCount(0);
+    await login(page, 'qa-xss-diary@example.com');
 
-  // Không được thực thi JavaScript từ tên món ăn.
-  expect(
-    await page.evaluate(() => window.qaXss)
-  ).toBeUndefined();
-});
+    await saveDish(page, payload);
 
+    // Payload must be displayed as text.
+    await expect(
+      page.getByText(payload, { exact: true })
+    ).toBeVisible();
 
-test('NV2-SEC-020 | XSS trong thông tin hồ sơ', async ({ page }) => {
-  const payload =
-    '<img src=x onerror="window.__qaProfileXss=1">';
+    // It must not become an executable HTML element.
+    await expect(
+      page.locator('img[onerror]')
+    ).toHaveCount(0);
 
-  const email = 'qa-xss-profile@example.com';
+    // Its script must not execute.
+    expect(
+      await page.evaluate(() => window.qaXss)
+    ).toBeUndefined();
+  }
+);
 
-  await page.goto('/login');
+// ====================================================
+// SEC-020: XSS in profile information
+// ====================================================
 
-  await page.getByPlaceholder('Email').fill(email);
-  await page.getByPlaceholder('Mật khẩu').fill('Test123456');
+test(
+  'NV2-SEC-020 | XSS trong thông tin hồ sơ',
+  async ({ page }) => {
+    const payload =
+      '<img src=x onerror="window.__qaProfileXss=1">';
 
-  await page.getByRole('button', {
-    name: 'Đăng nhập',
-    exact: true
-  }).click();
+    const email = 'qa-xss-profile@example.com';
 
-  const form = page.locator('form').filter({
-    has: page.getByRole('heading', {
-      name: 'Chào mừng đến NutriVN!'
-    })
-  });
+    // Keep OnboardModal open for profile testing.
+    await login(page, email, {
+      skipOnboarding: false
+    });
 
-  await expect(form).toBeVisible();
+    const form = page.locator('form').filter({
+      has: page.getByRole('heading', {
+        name: 'Chào mừng đến NutriVN!'
+      })
+    });
 
-  await form.getByPlaceholder('Nguyễn Văn A').fill(payload);
-  await form.getByPlaceholder('20', { exact: true }).fill('23');
-  await form.getByPlaceholder('170', { exact: true }).fill('170');
-  await form.getByPlaceholder('65', { exact: true }).fill('65');
+    await expect(form).toBeVisible();
 
-  await form.getByRole('button', {
-    name: 'LƯU & BẮT ĐẦU'
-  }).click();
+    // Inject XSS payload into the name field.
+    await form.getByPlaceholder('Nguyễn Văn A')
+      .fill(payload);
 
-  await expect(form).toHaveCount(0);
+    await form.getByPlaceholder('20', {
+      exact: true
+    }).fill('23');
 
-  // Xác minh payload đã đi qua luồng lưu hồ sơ.
-  const saved = await page.evaluate(email => {
-    const raw = localStorage.getItem('nv_profile:' + email);
-    return raw ? JSON.parse(raw) : null;
-  }, email);
+    await form.getByPlaceholder('170', {
+      exact: true
+    }).fill('170');
 
-  expect(saved).not.toBeNull();
-  expect(saved.name).toBe(payload);
+    await form.getByPlaceholder('65', {
+      exact: true
+    }).fill('65');
 
-  expect(
-    await page.evaluate(() => window.__qaProfileXss)
-  ).toBeUndefined();
+    // Save profile using the real frontend form.
+    await form.getByRole('button', {
+      name: 'LƯU & BẮT ĐẦU'
+    }).click();
 
-  await expect(page.locator('img[onerror]')).toHaveCount(0);
-});
+    await expect(form).toHaveCount(0);
 
-test('NV2-SEC-021 | HTML Injection trong tên món ăn', async ({ page }) => {
-  const payload =
-  '<strong data-qa-injection="true">QAHTMLMARKER</strong>';
+    // Verify the submitted profile data was stored.
+    // Keep this assertion to detect broken test setup.
+    const saved = await page.evaluate(email => {
+      const raw = localStorage.getItem(
+        'nv_profile:' + email
+      );
 
-  await login(page, 'qa-html-diary@example.com');
-  await saveDish(page, payload);
+      return raw ? JSON.parse(raw) : null;
+    }, email);
 
-  // HTML phải tồn tại dưới dạng text, không phải phần tử.
-  await expect(
-    page.getByText(payload, { exact: true })
-  ).toBeVisible();
+    expect(
+      saved,
+      'Không tìm thấy hồ sơ sau khi lưu'
+    ).not.toBeNull();
 
-  await expect(
-    page.locator('[data-qa-injection="true"]')
-  ).toHaveCount(0);
-});
+    expect(saved.name).toBe(payload);
+
+    // The injected JavaScript must not execute.
+    expect(
+      await page.evaluate(() => window.__qaProfileXss)
+    ).toBeUndefined();
+
+    // The payload must not become an HTML element.
+    await expect(
+      page.locator('img[onerror]')
+    ).toHaveCount(0);
+  }
+);
+
+// ====================================================
+// SEC-021: HTML injection in meal name
+// ====================================================
+
+test(
+  'NV2-SEC-021 | HTML Injection trong tên món ăn',
+  async ({ page }) => {
+    const payload =
+      '<strong data-qa-injection="true">QAHTMLMARKER</strong>';
+
+    await login(page, 'qa-html-diary@example.com');
+
+    await saveDish(page, payload);
+
+    // HTML must be displayed as plain text.
+    await expect(
+      page.getByText(payload, { exact: true })
+    ).toBeVisible();
+
+    // The injected HTML tag must not exist in the DOM.
+    await expect(
+      page.locator('[data-qa-injection="true"]')
+    ).toHaveCount(0);
+  }
+);
