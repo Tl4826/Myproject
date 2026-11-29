@@ -29,3 +29,16 @@ jobs:
         run: npm --prefix web run lint
       - name: Build frontend
         run: npm --prefix web run build
+      - name: Install Chromium for public UI regression
+        run: cd web && npx playwright install --with-deps chromium
+      - name: Remi responsive and contrast regression
+        run: cd web && npx playwright test --config=playwright.v2.config.cjs remi-responsive.spec.cjs
+      - name: Upload responsive evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: remi-responsive-evidence
+          path: |
+            web/test-results-v2
+            web/playwright-report-v2
+          if-no-files-found: warn
