@@ -102,17 +102,17 @@ def validate_prediction_response(status, payload, classes):
         raise AssertionError("First candidate must match the prediction and score")
 
 
-def main(base_url, expected_classes=None):
+def main(base_url, expected_classes=None, api_prefix='/api'):
     from PIL import Image
 
     base_url = base_url.rstrip("/")
-    status, payload = request(base_url + "/api/health")
+    status, payload = request(base_url + api_prefix + "/health")
     health = validate_health_response(status, payload, expected_classes)
     classes = health["classes"]
     print(f"PASS: health and {len(classes)} unique labels")
 
     body, mime = multipart_image(b"this is not an image", "fake.png")
-    status, _ = request(base_url + "/api/predict", body, mime)
+    status, _ = request(base_url + api_prefix + "/predict", body, mime)
     if status != 400:
         raise AssertionError(f"Invalid image should return HTTP 400, got {status}")
     print("PASS: invalid image rejected (400)")
@@ -120,7 +120,7 @@ def main(base_url, expected_classes=None):
     buf = io.BytesIO()
     Image.new("RGB", (224, 224), (120, 170, 80)).save(buf, format="PNG")
     body, mime = multipart_image(buf.getvalue())
-    status, payload = request(base_url + "/api/predict", body, mime)
+    status, payload = request(base_url + api_prefix + "/predict", body, mime)
     validate_prediction_response(status, payload, classes)
     print("PASS: image inference and Top 3 response shape")
     print("Note: synthetic image checks API behavior, not classification accuracy.")
@@ -136,5 +136,6 @@ if __name__ == "__main__":
         default=None,
         help="Optionally require a specific model variant (50 or 100 classes)",
     )
+    parser.add_argument('--api-prefix', choices=['/api', ''], default='/api', help='Use empty prefix for the standalone Render AI service')
     args = parser.parse_args()
-    main(args.base_url, args.expected_classes)
+    main(args.base_url, args.expected_classes, args.api_prefix)
