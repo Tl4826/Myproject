@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" role="img" aria-labelledby="title description">
+  <title id="title">NutriVN — Wireframe đăng nhập và đăng ký</title>
+  <desc id="description">Bố cục desktop và điện thoại của hai biểu mẫu. Đăng ký có thêm trường họ tên. Đăng nhập có tùy chọn ghi nhớ và liên kết trợ giúp mật khẩu.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #1f2937; }
+    .heading { font-size: 21px; font-weight: 700; }
+    .label { font-size: 14px; }
+    .field { fill: #f8fafc; stroke: #94a3b8; }
+    .button { fill: #334155; }
+    .button-label { fill: #fff; font-size: 14px; font-weight: 700; }
+  </style>
+  <defs>
+    <g id="desktop">
+      <rect width="654" height="348" rx="14" fill="#e2e8f0" stroke="#94a3b8"/>
+      <rect x="18" y="37" width="160" height="295" rx="10" fill="#cbd5e1"/>
+      <rect x="476" y="37" width="160" height="295" rx="10" fill="#cbd5e1"/>
+      <text x="18" y="24" class="label">← Trang chủ</text>
+    </g>
+    <g id="phone">
+      <rect width="290" height="348" rx="18" fill="#e2e8f0" stroke="#94a3b8"/>
+      <text x="22" y="24" class="label">← Trang chủ</text>
+    </g>
+    <g id="form">
+      <rect width="264" height="289" rx="16" fill="#fff" stroke="#64748b"/>
+    </g>
+    <g id="email-password">
+      <rect class="field" width="224" height="32" rx="5"/>
+      <text x="11" y="21" class="label">Email</text>
+      <rect class="field" y="43" width="224" height="32" rx="5"/>
+      <text x="11" y="64" class="label">Mật khẩu</text>
+      <text x="211" y="64" text-anchor="end" class="label">Hiện</text>
+    </g>
+    <g id="login">
+      <use href="#form"/>
+      <text x="132" y="32" text-anchor="middle" class="heading">Đăng nhập</text>
+      <use href="#email-password" x="20" y="51"/>
+      <rect x="20" y="142" width="13" height="13" rx="2" class="field"/>
+      <text x="40" y="154" class="label">Ghi nhớ</text>
+      <text x="244" y="154" text-anchor="end" class="label">Quên mật khẩu?</text>
+      <rect x="20" y="174" width="224" height="33" rx="6" class="button"/>
+      <text x="132" y="196" text-anchor="middle" class="button-label">Đăng nhập</text>
+      <text x="132" y="230" text-anchor="middle" class="label">Google / Facebook*</text>
+      <text x="132" y="269" text-anchor="middle" class="label">Chưa có tài khoản? Đăng ký</text>
+    </g>
+    <g id="register">
+      <use href="#form"/>
+      <text x="132" y="32" text-anchor="middle" class="heading">Đăng ký</text>
+      <rect x="20" y="51" class="field" width="224" height="32" rx="5"/>
+      <text x="31" y="72" class="label">Họ và tên</text>
+      <use href="#email-password" x="20" y="94"/>
+      <rect x="20" y="185" width="224" height="33" rx="6" class="button"/>
+      <text x="132" y="207" text-anchor="middle" class="button-label">Tạo tài khoản</text>
+      <text x="132" y="240" text-anchor="middle" class="label">Google / Facebook*</text>
+      <text x="132" y="269" text-anchor="middle" class="label">Đã có tài khoản? Đăng nhập</text>
+    </g>
+  </defs>
+  <rect width="1100" height="900" fill="#f8fafc"/>
+  <text x="36" y="44" class="heading">NutriVN | Wireframe bổ sung sau chấm thử</text>
+  <text x="36" y="80" class="label">Đăng nhập · Desktop</text>
+  <text x="740" y="80" class="label">Đăng nhập · Điện thoại</text>
+  <use href="#desktop" x="36" y="94"/>
+  <use href="#phone" x="740" y="94"/>
+  <use href="#login" x="231" y="131"/>
+  <use href="#login" x="753" y="131"/>
+  <text x="36" y="488" class="label">Đăng ký · Desktop</text>
+  <text x="740" y="488" class="label">Đăng ký · Điện thoại</text>
+  <use href="#desktop" x="36" y="502"/>
+  <use href="#phone" x="740" y="502"/>
+  <use href="#register" x="231" y="539"/>
+  <use href="#register" x="753" y="539"/>
+  <text x="36" y="879" class="label">* Các nút Google và Facebook hiển thị khi môi trường cấu hình nhà cung cấp tương ứng.</text>
+</svg>

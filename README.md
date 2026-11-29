@@ -18,7 +18,7 @@ Evidence addresses the trial assessment of commit 5aa63d4. This is not a claim o
 
 | Rubric | Evidence and remaining limits |
 |---|---|
-| 1(b), 2(a): wireframes | [Six route wireframes and screenshot crosswalk](docs/WIREFRAMES.md); retrospective, not original planning evidence. |
+| 1(b), 2(a): wireframes | Eight retrospective route wireframes, including desktop and mobile layouts for sign-in and registration. [Wireframes and UI comparison](docs/WIREFRAMES.md). |
 | 1(c): plan and milestones | [Project plan and milestone record](docs/PROJECT_PLAN.md); original deadlines/meeting evidence must not be invented. |
 | 1(d–e): Git workflow | [Issues](https://github.com/Tl4826/Myproject/issues), [PR history](https://github.com/Tl4826/Myproject/pulls?q=is%3Apr+is%3Amerged); historical contribution gaps cannot be retroactively erased. |
 | 2: UI and responsive | [Responsive report](docs/RESPONSIVE_REPORT.md); [production acceptance workflow](https://github.com/Tl4826/Myproject/actions/runs/46116160281). |
