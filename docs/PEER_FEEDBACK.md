@@ -63,7 +63,7 @@ Chạy kiểm thử trực tiếp trên bản build production Next.js (`next bu
 - Đổi nền input auth thành màu slate-900 đục và placeholder slate-300 để tránh phụ thuộc màu gradient phía sau.
 - Thêm 10 ca Playwright vào `web/tests-v2/remi-responsive.spec.cjs`: 8 ca header (320, 375, 390, 768px × 2 trạng thái phiên giả lập), 2 ca contrast (login/đăng ký, tối thiểu 4.5:1). Các ca kiểm tra bounding boxes, không tràn ngang, menu bằng bàn phím, liên kết footer và tạo ảnh thực tế tại thư mục test-results-v2.
 - Chạy tại thư mục `web`: `npm ci`, `npx playwright install chromium`, `npx playwright test --config=playwright.v2.config.cjs remi-responsive.spec.cjs`.
-- Trạng thái lần chạy bổ sung: xem GitHub Actions của PR follow-up; chưa ghi nhận PASS cho đến khi chạy thật. Ảnh sau sửa do Playwright sinh khi chạy; ảnh trước sửa tham chiếu góp ý #100, không dùng ảnh giả lập làm minh chứng production.
+- **Kết quả thực tế (29/11/2026, commit `a4a09c7`): 10/10 PASS** (16.8 giây). Cả 8 ca header và 2 ca contrast đạt ngưỡng 4.5:1 đều pass, với API/phiên giả lập. Lần chạy trước 8/10 do lỗi regex đọc màu CSS; đã sửa và chạy lại. [GitHub Actions run 46250903183](https://github.com/Tl4826/Myproject/actions/runs/46250903183) · [Playwright screenshots and report](https://github.com/Tl4826/Myproject/actions/runs/46250903183/artifacts/15306251898). Cả 5 workflow PR #102 đều success; PR đã merge vào main tại `d8cd295`. Đây là kiểm thử Chromium trên Next.js trong CI, không phải xác nhận giao diện production sau deploy.
 
 ---
 
