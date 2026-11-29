@@ -32,7 +32,7 @@ jobs:
           NEXT_PUBLIC_GA_ID: ''
           NEXT_PUBLIC_SENTRY_DSN: ''
       - name: Install audit tools (CI only)
-        run: npm install --no-save --package-lock=false lighthouse@12 puppeteer@24
+        run: npm install --no-save --package-lock=false lighthouse@13.6.0 puppeteer-core@25.19.0
       - name: Start local mock API and production Next server
         run: |
           node scripts/dev-mock-api.mjs > /tmp/nv-mock.log 2>&1 &
@@ -43,7 +43,8 @@ jobs:
           done
           cat /tmp/nv-mock.log /tmp/nv-next.log
           exit 1
-      - run: node scripts/lighthouse-audit.mjs
+      - name: Audit with the runner’s Chrome
+        run: CHROME_PATH="$(command -v google-chrome)" node scripts/lighthouse-audit.mjs
       - name: Upload actual audit evidence
         if: always()
         uses: actions/upload-artifact@v4
