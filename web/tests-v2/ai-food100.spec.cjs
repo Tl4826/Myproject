@@ -121,7 +121,13 @@ test('NV2-AI-009 | Cảnh báo khi AI có độ tin cậy thấp', async ({ page
   }));
 
   await upload(page);
-  await expect(page.getByText(/Độ tin cậy thấp/)).toBeVisible();
+  await expect(page.getByText(/Điểm AI thấp/)).toBeVisible();
+  const save = page.getByRole('button', { name: 'LƯU ƯỚC TÍNH VÀO NHẬT KÝ' });
+  await expect(save).toBeDisabled();
+  await page.getByRole('button', { name: 'Xác nhận đúng món' }).click();
+  await expect(save).toBeEnabled();
+  await page.getByRole('button', { name: 'Không phải món ăn / bỏ kết quả' }).click();
+  await expect(page.getByText('Chưa có ảnh được quét')).toBeVisible();
 });
 
 test('NV2-AI-010 | Món thiếu dữ liệu dinh dưỡng', async ({ page }) => {
