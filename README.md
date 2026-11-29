@@ -130,14 +130,16 @@ Production GET checks on 26 November returned HTTP 200 and route-specific titles
 - The pilot ONNX Runtime run used 124 unique photos from five classes. Top-1 was **115/124 (92.74%)**, and Top-3 was **121/124 (97.58%)**. The local ASGI inference route returned HTTP 200 for all 124 photos. [Aggregate report](ml/models_food100/evaluation/real_photo_summary_onnx_2026-11-29.json).
 - API softmax scores are not calibrated probabilities, and the closed-set model has no unknown-food detector; users should confirm the dish, especially for low scores or unsupported foods.
 
-## Team responsibilities (original plan)
+## Đóng góp của thành viên
 
-| Member | Responsibility |
-|---|---|
-| Thanh | Food classification model, model service, inference/deployment |
-| Huy | Frontend, UI/UX and nutrition lookup |
-| Tuấn Anh | Node backend and database work; authentication, ERD and PostgreSQL schema (PR #18, #46); later integration and QA in PR #54 |
-| Hồng | Reporting, wireframes, planning, issues, self-reports |
+Bảng dẫn đến commit, PR và kết quả kiểm thử để đối chiếu phần việc của từng thành viên.
+
+| Thành viên | Phần việc đã thực hiện | Bằng chứng trên GitHub |
+|---|---|---|
+| Lê Hoàng Thanh | Mô hình Food100, dịch vụ nhận diện, số liệu đánh giá và kiểm tra triển khai. | [Food100 và dữ liệu dinh dưỡng #86](https://github.com/Tl4826/Myproject/pull/86) · [Kiểm tra Sentry #85](https://github.com/Tl4826/Myproject/pull/85) · [Đánh giá ảnh thật và hoàn thiện luồng quét #94 (draft)](https://github.com/Tl4826/Myproject/pull/94) |
+| Võ Quốc Huy | Chuyển giao diện sang Next.js, xử lý phản hồi UI/UX và chặn lưu trùng món. | [Chuyển route sang Next.js](https://github.com/Tl4826/Myproject/commit/e0fe039) · [Sửa luồng xác thực theo góp ý #44](https://github.com/Tl4826/Myproject/pull/44) · [Sửa lỗi lưu trùng và kiểm thử lại #81](https://github.com/Tl4826/Myproject/pull/81) |
+| Mai Tuấn Anh | Backend và xác thực, sơ đồ ERD, cập nhật tài liệu lược đồ PostgreSQL. | [Backend #18](https://github.com/Tl4826/Myproject/pull/18) · [Commit ERD và lược đồ](https://github.com/Tl4826/Myproject/commit/bd7ea82) · [Cập nhật ERD hồ sơ và lộ trình #82 (đang review)](https://github.com/Tl4826/Myproject/pull/82) |
+| Trần Văn Hồng | Bộ Playwright, tổng hợp kết quả QA và phát hiện lỗi lưu trùng REL-004. | [Bộ 60 ca kiểm thử](https://github.com/Tl4826/Myproject/commit/e9859d3) · [Bộ 28 ca kiểm thử chất lượng](https://github.com/Tl4826/Myproject/commit/bb20fbf) · [Báo cáo 100 ca và REL-004 #61 (đang review)](https://github.com/Tl4826/Myproject/pull/61) |
 
 ## Caveats and academic integrity
 
