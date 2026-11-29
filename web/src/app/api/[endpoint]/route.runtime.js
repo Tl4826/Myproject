@@ -1,3 +1,5 @@
+import { setTimeout as wait } from 'node:timers/promises';
+
 // Same-origin gateway for Cloudflare; only fixed trusted upstreams are reachable.
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -5,6 +7,31 @@ const authOrigin = 'https://nutrivn-auth-api.onrender.com';
 const aiOrigin = 'https://nutrivn-food100.onrender.com';
 const methods = { 'email-auth':['POST'], 'social-auth':['GET','POST','DELETE'], diary:['GET','POST','PATCH','DELETE'], health:['GET'], predict:['POST'] };
 const reply = (status, error) => Response.json({error}, {status, headers:{'Cache-Control':'private, no-store'}});
+const aiRetryDelays = [0, 2000, 4000, 8000, 12000, 12000, 12000, 12000, 12000];
+const transientAiStatuses = new Set([502, 503, 504]);
+
+async function fetchFood100(target, options) {
+    // Render Free can return a 502 immediately while it starts the service.
+    // The multipart body is already buffered, and prediction never writes diary data.
+    for (const delay of aiRetryDelays) {
+        if (delay) {
+            await wait(delay, undefined, {signal:options.signal});
+            if (options.method === 'POST') {
+                const health = await fetch(new URL('/health', target), {
+                    method:'GET', redirect:options.redirect, cache:options.cache, signal:options.signal
+                });
+                const ready = health.ok && health.headers.get('content-type')?.includes('application/json');
+                await health.body?.cancel();
+                if (!ready) continue;
+            }
+        }
+        const response = await fetch(target, options);
+        if (!transientAiStatuses.has(response.status)) return response;
+        await response.body?.cancel();
+    }
+    return reply(503, 'Dịch vụ nhận diện đang khởi động. Vui lòng thử lại.');
+}
+
 async function gateway(req, context) {
     if (process.env.NUTRIVN_HOSTING !== 'cloudflare') return reply(404,'Not found');
     const { endpoint } = await context.params;
@@ -46,7 +73,8 @@ async function gateway(req, context) {
             body=new Uint8Array(size);let offset=0;
             for (const chunk of chunks) {body.set(chunk,offset);offset+=chunk.byteLength;}
         }
-        const response = await fetch(target,{method:req.method,headers,body,redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(90000)});
+        const options = {method:req.method,headers,body,redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(90000)};
+        const response = ai ? await fetchFood100(target, options) : await fetch(target, options);
         // Workers supports manual redirects, not error mode. Never follow or forward a redirect.
         if (response.status >= 300 && response.status < 400) {
             throw new Error('Unexpected upstream redirect');
