@@ -2,6 +2,10 @@
 
 > VNUK course project: image-based food recognition, a nutrition-estimate interface, a daily meal diary, and an experimental AI model service.
 
+## Video giới thiệu website
+
+- [Xem video giới thiệu NutriVN (2 phút 35 giây)](NutriVN-demo.mp4)
+
 ## Final submission evidence (29 November 2026)
 
 - **Repository:** https://github.com/Tl4826/Myproject
