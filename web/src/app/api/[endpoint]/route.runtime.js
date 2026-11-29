@@ -46,7 +46,11 @@ async function gateway(req, context) {
             body=new Uint8Array(size);let offset=0;
             for (const chunk of chunks) {body.set(chunk,offset);offset+=chunk.byteLength;}
         }
-        const response = await fetch(target,{method:req.method,headers,body,redirect:'error',cache:'no-store',signal:AbortSignal.timeout(90000)});
+        const response = await fetch(target,{method:req.method,headers,body,redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(90000)});
+        // Workers supports manual redirects, not error mode. Never follow or forward a redirect.
+        if (response.status >= 300 && response.status < 400) {
+            throw new Error('Unexpected upstream redirect');
+        }
         const out = new Headers({'Cache-Control':'private, no-store','Content-Type':response.headers.get('content-type') || 'application/json','Vary':'Cookie'});
         if (!ai) {
             const cookie=response.headers.get('set-cookie');
