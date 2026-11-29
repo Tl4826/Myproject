@@ -25,9 +25,7 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: Install frontend
         run: npm --prefix web ci
-      - name: Audit and lint frontend
-        run: |
-          npm --prefix web audit --audit-level=moderate
-          npm --prefix web run lint
+      - name: Lint frontend
+        run: npm --prefix web run lint
       - name: Build frontend
         run: npm --prefix web run build

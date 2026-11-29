@@ -74,4 +74,18 @@ All 19 logged verification checks passed: health (100 classes), two authenticate
 
 User-provided Sentry screenshot dated 28 November 2026 shows [MYPROJECT-2 / diagnostic_test](https://nutrivn.sentry.io/issues/7868692522/?environment=preview&project=4512497296474112), environment preview, one event, zero users, event ID prefix 7a5b5508, matching the earlier diagnostic receipt. This establishes dashboard reception of the earlier synthetic server diagnostic; it does not establish all privacy settings or the newer #66 context fields. Preserve the cropped screenshot alongside the submission evidence (not uploaded to this repository in this commit).
 
-Original production scan measurement and earlier diagnostic receipt gaps are now addressed. Keep #32 open pending the additional #66 public-route GA4/private-route exclusion and new diagnostic-context dashboard verification; team wireframe review remains tracked separately in #62.
+## Final verification — 29 November 2026
+
+[Issue #32](https://github.com/Tl4826/Myproject/issues/32) and [issue #66](https://github.com/Tl4826/Myproject/issues/66) are closed. The team recorded GA4 Realtime events for `/`, `/about`, and `/contact`. The intercepted browser tests confirmed that the authenticated `/home`, `/diary`, and `/baocao` routes emitted no GA4 or Sentry requests. Sentry received the separate preview diagnostic for `/about`. The dashboard evidence and the intercepted tests cover different parts of the telemetry flow. [Closure evidence](https://github.com/Tl4826/Myproject/issues/66#issuecomment-7246628548) · [Consent and private-route artifact](https://github.com/Tl4826/Myproject/actions/runs/46182759631/artifacts/15278600839)
+
+The following Lighthouse scores come from a Next.js build of `587aaeb` against the local mock API in CI. Scores are Performance / Accessibility / Best Practices / SEO. The same job passed the telemetry payload tests. [Job log](https://github.com/Tl4826/Myproject/actions/runs/46228849413/job/141239897518) · [HTML/JSON artifacts](https://github.com/Tl4826/Myproject/actions/runs/46228849413/artifacts/15297511611)
+
+| Route | Device | Scores |
+|---|---|---|
+| `/` | Mobile | 89 / 100 / 96 / 100 |
+| `/home` | Mobile | 100 / 100 / 100 / 100 |
+| `/diary` | Mobile | 100 / 100 / 100 / 100 |
+| `/baocao` | Mobile | 99 / 100 / 100 / 100 |
+| `/home` | Desktop | 100 / 100 / 100 / 100 |
+
+Team review of the wireframes is tracked in [#62](https://github.com/Tl4826/Myproject/issues/62) and [#95](https://github.com/Tl4826/Myproject/issues/95).

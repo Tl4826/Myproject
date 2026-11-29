@@ -15,3 +15,9 @@ Use `Tl4826/Myproject` and the repository root as the Vercel Root Directory. The
 4. Check `/`, `/about`, `/contact`, `/login`, `/home`, `/diary` and `/baocao` on a narrow and wide viewport.
 
 The opt-in Next.js server route requires a runtime build of `web/` with an explicitly configured backend. The root Vercel setup serves a static export. See [Next.js runtime reads](NEXT_RUNTIME_READS.md).
+
+## Prepare and verify a release
+
+Run `npm ci` and `npm audit --audit-level=moderate` in both the repository root and `web/`. The [production AI smoke and dependency audit workflow](../.github/workflows/production-smoke-security.yml) saves the audit JSON for each committed lockfile. Its manual run also checks both public domains for Food100 health, invalid-image handling and multipart inference with a synthetic image.
+
+Record the active production deployment ID for each project before a release. For a preview, verify the candidate commit, public routes and authenticated flows above. After promotion, run the manual smoke workflow against both public domains. Use a labeled food photo for the recognition demo and the evaluation report for accuracy figures.
