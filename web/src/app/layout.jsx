@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import './globals.css';
 import Providers from './providers.jsx';
 
@@ -29,7 +28,6 @@ export default function RootLayout({ children }) {
             </head>
             <body className="bg-slate-50 text-slate-900">
                 <Providers>{children}</Providers>
-                <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" />
             </body>
         </html>
     );

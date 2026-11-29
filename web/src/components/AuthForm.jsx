@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Script from 'next/script';
 import { GOOGLE_CLIENT_ID, FACEBOOK_APP_ID, tilt, glassInput } from '../lib/data.js';
 import FruitScene from './FruitScene.jsx';
 import { useApp } from '../context/AppContext.jsx';
@@ -63,6 +64,7 @@ export default function AuthForm({ mode }) {
 
     return (
         <div onMouseMove={tilt} className="fade fixed inset-0 z-50 overflow-y-auto overflow-x-hidden bg-gradient-to-br from-emerald-900 via-emerald-700 to-teal-500">
+            {hasGoogle && <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" />}
             <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
                 <div className="absolute -top-24 -left-24 w-80 h-80 bg-lime-300/40 rounded-full blur-3xl"></div>
                 <div className="absolute bottom-0 -right-24 w-96 h-96 bg-teal-300/40 rounded-full blur-3xl"></div>
