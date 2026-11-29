@@ -35,6 +35,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: psql -v ON_ERROR_STOP=1 -f database/schema.sql
+      - name: Verify fresh install includes email credentials
+        run: psql -v ON_ERROR_STOP=1 -c 'SELECT user_id, normalized_email, password_hash FROM email_credentials LIMIT 0'
+      - name: Verify upgrading a social-only provider constraint
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          ALTER TABLE social_users DROP CONSTRAINT social_users_provider_check;
+          ALTER TABLE social_users ADD CONSTRAINT social_users_provider_check CHECK (provider IN ('google', 'facebook'));
+          SQL
+          psql -v ON_ERROR_STOP=1 -f database/schema.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          BEGIN;
+          WITH account AS (
+              INSERT INTO social_users (provider, provider_user_id)
+              VALUES ('email', 'schema-qa@example.invalid')
+              RETURNING id
+          )
+          INSERT INTO email_credentials (user_id, normalized_email, password_hash)
+          SELECT id, 'schema-qa@example.invalid', 'synthetic-test-fixture' FROM account;
+          ROLLBACK;
+          SQL
       - run: psql -v ON_ERROR_STOP=1 -f database/migrations/002_account_metadata.sql
       - run: psql -v ON_ERROR_STOP=1 -f database/migrations/002_account_metadata.sql
       - run: psql -v ON_ERROR_STOP=1 -f database/migrations/test_002.sql

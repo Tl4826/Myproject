@@ -3,7 +3,7 @@
 **Database:** `nutrivn` · **Branch:** `main` · **Schema:** `public`  
 **Schema verified:** 26/11/2026 by reading Neon metadata (no user records queried).
 
-ERD contributed by Tuấn Anh; diagram carried over unchanged from commit `bd7ea82`. This document supplements the diagram with column types, nullability, defaults and constraints from the live database.
+ERD contributed by Tuấn Anh and expanded in [PR #82](https://github.com/Tl4826/Myproject/pull/82) to show profiles and plans. The [complete seven-table ERD](ACCOUNT_SCHEMA_PROPOSAL.md) also shows saved reports. This document supplements the diagram with column types, nullability, defaults and constraints from the live database.
 
 ![NutriVN database ERD](./NutriVN_ERD_v2.png)
 
@@ -78,7 +78,7 @@ Every child row references exactly one user. All three foreign keys use ON DELET
 
 ## 3. Scope and privacy
 
-The verified public schema contains four tables, 25 columns and 16 named primary-key, foreign-key, unique and check constraints. There are no separate Food, BMI, Reports or AI Predictions tables in this schema. The ERD represents stored database entities, not every application feature.
+The four baseline tables described above contain 25 columns and 16 named primary-key, foreign-key, unique and check constraints. The extension below adds the profile, plan and saved-report tables. The ERD represents stored database entities, not every application feature.
 
 This document includes schema metadata only: no real user rows, passwords, session tokens, connection strings or other secrets. No database migration or application code change is required for this documentation.
 
@@ -87,35 +87,14 @@ This document includes schema metadata only: no real user rows, passwords, sessi
 
 The additive migration [002_account_metadata.sql](../database/migrations/002_account_metadata.sql) was applied on Neon after PostgreSQL CI passed. Live catalog now contains seven tables: the original four and `user_profiles`, `user_plans`, `user_saved_reports`. The new tables have RLS enabled and 14 PK/FK/UNIQUE/CHECK constraints in total. See the [updated ERD and scope](ACCOUNT_SCHEMA_PROPOSAL.md). These are metadata tables only; existing local profiles, plan details and reports have not been uploaded. No real user rows were read during verification.
 
+### Metadata tables
 
-### user_profiles
+Each table references `social_users(id)` with `ON DELETE CASCADE`. Migration 002 enables row-level security on all three tables and revokes public access.
 
-Stores the user's profile. Relationship: 1 : 0..1 with social_users.
+| Table | Fields | Keys and constraints |
+|---|---|---|
+| `user_profiles` | `user_id`, `display_name`, `locale`, `timezone`, `updated_at` | `user_id` is the PK and FK. Display name, locale and timezone are limited to 120, 20 and 80 characters. |
+| `user_plans` | `id`, `user_id`, `title`, `start_on`, `end_on`, `created_at` | UUID PK and owner FK. The trimmed title is 1–120 characters, and the end date is on or after the start date. |
+| `user_saved_reports` | `id`, `user_id`, `period_start`, `period_end`, `days_recorded`, `created_at` | UUID PK and owner FK. The owner and reporting period form a unique key. The end date is on or after the start date, and the recorded-day count is within the period's length. |
 
-| Column | PostgreSQL type | Nullable | Default / key |
-|---|---|---|---|
-| user_id | UUID | No | PK, FK → social_users.id (ON DELETE CASCADE) |
-| email | TEXT | Yes | — |
-| name | TEXT | Yes | — |
-| age | INTEGER | Yes | — |
-| gender | TEXT | Yes | — |
-| height | NUMERIC(6,2) | Yes | — |
-| weight | NUMERIC(6,2) | Yes | — |
-| bmi | NUMERIC(5,2) | Yes | — |
-| activity | NUMERIC(4,2) | Yes | — |
-| goal | TEXT | Yes | — |
-| created_at | TIMESTAMPTZ | No | now() |
-| updated_at | TIMESTAMPTZ | No | now() |
-
-### user_plans
-
-Stores user plans. Relationship: 1 : 0..N with social_users. Defined in migration 002.
-
-| Column | PostgreSQL type | Nullable | Default / key |
-|---|---|---|---|
-| id | UUID | No | PK, gen_random_uuid() |
-| user_id | UUID | No | FK → social_users.id (ON DELETE CASCADE) |
-| title | TEXT | No | 1 to 120 characters |
-| start_on | DATE | No | — |
-| end_on | DATE | No | CHECK end_on >= start_on |
-| created_at | TIMESTAMPTZ | No | now() |
+For a fresh database, apply [the base PostgreSQL schema](../database/schema.sql) first, then [migration 002](../database/migrations/002_account_metadata.sql). Email authentication uses `email_credentials` and the provider constraint in the base schema.
