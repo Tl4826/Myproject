@@ -71,7 +71,40 @@ def validate_health_response(status, payload, expected_classes=None):
     return health
 
 
+def validate_prediction_response(status, payload, classes):
+    if status != 200:
+        raise AssertionError(f"Prediction failed: HTTP {status}")
+    try:
+        result = json.loads(payload)
+    except (TypeError, ValueError) as exc:
+        raise AssertionError("Prediction endpoint did not return valid JSON") from exc
+    if not isinstance(result, dict) or result.get("mon") not in classes:
+        raise AssertionError("Unknown predicted class")
+
+    top3 = result.get("top3")
+    if not isinstance(top3, list) or len(top3) != 3:
+        raise AssertionError("Prediction response must include exactly three candidates")
+
+    labels, scores = [], []
+    for candidate in top3:
+        if not isinstance(candidate, dict) or candidate.get("mon") not in classes:
+            raise AssertionError("Unknown candidate label")
+        score = candidate.get("do_tin_cay")
+        if type(score) not in (int, float) or not 0 <= score <= 1:
+            raise AssertionError("Invalid candidate score")
+        labels.append(candidate["mon"])
+        scores.append(score)
+
+    if len(set(labels)) != 3 or scores != sorted(scores, reverse=True):
+        raise AssertionError("Candidates must be distinct and sorted by descending score")
+    score = result.get("do_tin_cay")
+    if labels[0] != result["mon"] or type(score) not in (int, float) or scores[0] != score:
+        raise AssertionError("First candidate must match the prediction and score")
+
+
 def main(base_url, expected_classes=None):
+    from PIL import Image
+
     base_url = base_url.rstrip("/")
     status, payload = request(base_url + "/api/health")
     health = validate_health_response(status, payload, expected_classes)
@@ -80,30 +113,15 @@ def main(base_url, expected_classes=None):
 
     body, mime = multipart_image(b"this is not an image", "fake.png")
     status, _ = request(base_url + "/api/predict", body, mime)
-    assert status == 400, f"Invalid image should return HTTP 400, got {status}"
+    if status != 400:
+        raise AssertionError(f"Invalid image should return HTTP 400, got {status}")
     print("PASS: invalid image rejected (400)")
-
-    try:
-        from PIL import Image
-    except ImportError:
-        print("SKIP: image prediction (install Pillow: pip install pillow)")
-        return
 
     buf = io.BytesIO()
     Image.new("RGB", (224, 224), (120, 170, 80)).save(buf, format="PNG")
     body, mime = multipart_image(buf.getvalue())
     status, payload = request(base_url + "/api/predict", body, mime)
-    try:
-        result = json.loads(payload)
-    except (TypeError, ValueError) as exc:
-        raise AssertionError("Prediction endpoint did not return valid JSON") from exc
-    assert status == 200, f"Prediction failed: {status}: {result}"
-    assert result.get("mon") in classes, "Unknown predicted class"
-    assert 0 <= result.get("do_tin_cay", -1) <= 1, "Invalid model score"
-    top3 = result.get("top3", [])
-    assert len(top3) == 3, f"Expected top3, got {top3}"
-    assert all(item.get("mon") in classes for item in top3), "Unknown top3 label"
-    assert top3[0]["mon"] == result["mon"], "Top1 does not match prediction"
+    validate_prediction_response(status, payload, classes)
     print("PASS: image inference and Top 3 response shape")
     print("Note: synthetic image checks API behavior, not classification accuracy.")
 

@@ -12,9 +12,9 @@ Photos are processed locally and are never uploaded or copied into the report.
 """
 import argparse
 import csv
-import hashlib
 import json
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -24,6 +24,8 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
+from ml.assemble_food100 import assemble_model, digest_file
+
 MODEL_DIR = ROOT / ("models_food100" if (ROOT / "models_food100").exists() else "models")
 MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
@@ -90,7 +92,7 @@ def find_duplicate_images(items):
     seen = {}
     duplicates = []
     for path, _label in items:
-        digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+        digest = digest_file(path)
         if digest in seen:
             duplicates.append((str(path), str(seen[digest])))
         else:
@@ -109,26 +111,26 @@ def summarize_rows(rows, classes, failures=None):
         if not row["top1_correct"]:
             confusion[(row["actual"], row["predicted"])] += 1
 
-    class_results = [
-        {
+    class_results = []
+    for label in classes:
+        class_rows = per_class[label]
+        if not class_rows:
+            continue
+        images = len(class_rows)
+        top1_correct = sum(item["top1_correct"] for item in class_rows)
+        top3_correct = sum(item["top3_correct"] for item in class_rows)
+        class_results.append({
             "class": label,
-            "images": len(per_class[label]),
-            "top1_accuracy": round(
-                sum(item["top1_correct"] for item in per_class[label])
-                / len(per_class[label]),
-                4,
-            ),
-            "top3_accuracy": round(
-                sum(item["top3_correct"] for item in per_class[label])
-                / len(per_class[label]),
-                4,
-            ),
-        }
-        for label in classes
-        if per_class[label]
-    ]
-    macro_top1 = sum(item["top1_accuracy"] for item in class_results) / len(class_results)
-    macro_top3 = sum(item["top3_accuracy"] for item in class_results) / len(class_results)
+            "images": images,
+            "top1_correct": top1_correct,
+            "top3_correct": top3_correct,
+            "top1_accuracy": round(top1_correct / images, 4),
+            "top3_accuracy": round(top3_correct / images, 4),
+        })
+    top1_correct = sum(item["top1_correct"] for item in class_results)
+    top3_correct = sum(item["top3_correct"] for item in class_results)
+    macro_top1 = sum(item["top1_correct"] / item["images"] for item in class_results) / len(class_results)
+    macro_top3 = sum(item["top3_correct"] / item["images"] for item in class_results) / len(class_results)
     missing_classes = [label for label in classes if not per_class[label]]
     return {
         "model_class_count": len(classes),
@@ -136,12 +138,10 @@ def summarize_rows(rows, classes, failures=None):
         "images_skipped": len(failures),
         "classes_evaluated": len(class_results),
         "class_coverage": round(len(class_results) / len(classes), 4),
-        "top1_accuracy": round(
-            sum(row["top1_correct"] for row in rows) / len(rows), 4
-        ),
-        "top3_accuracy": round(
-            sum(row["top3_correct"] for row in rows) / len(rows), 4
-        ),
+        "top1_correct": top1_correct,
+        "top3_correct": top3_correct,
+        "top1_accuracy": round(top1_correct / len(rows), 4),
+        "top3_accuracy": round(top3_correct / len(rows), 4),
         "balanced_top1_accuracy": round(macro_top1, 4),
         "balanced_top3_accuracy": round(macro_top3, 4),
         "missing_classes": missing_classes,
@@ -160,7 +160,7 @@ def summarize_rows(rows, classes, failures=None):
     }
 
 
-def evaluate(photos, out, model_dir):
+def evaluate(photos, out, model_dir, *, aggregate_only=False):
     model_dir = Path(model_dir)
     classes = load_classes(model_dir / "classes.json")
     if not photos.is_dir():
@@ -183,22 +183,26 @@ def evaluate(photos, out, model_dir):
         raise ValueError("No labeled images found. Use photos/<exact class label>/image.jpg")
     duplicates = find_duplicate_images(items)
     if duplicates:
-        sample = "; ".join(f"{current} duplicates {original}" for current, original in duplicates[:5])
-        raise ValueError(
-            f"Found {len(duplicates)} exact duplicate image files; remove duplicates before evaluation: {sample}"
-        )
+        message = f"Found {len(duplicates)} exact duplicate image files; remove duplicates before evaluation"
+        if not aggregate_only:
+            sample = "; ".join(f"{current} duplicates {original}" for current, original in duplicates[:5])
+            message += f": {sample}"
+        raise ValueError(message)
 
     model_file = model_dir / "food_classifier.onnx"
     if not model_file.exists() and (model_dir / "parts").is_dir():
-        from ml.assemble_food100 import assemble_model
         model_file = assemble_model(
             model_dir,
-            Path(__import__("tempfile").gettempdir())
-            / "nutrivn-food100"
-            / "food_classifier.onnx",
+            Path(tempfile.gettempdir()) / "nutrivn-food100" / "food_classifier.onnx",
         )
     if not model_file.is_file():
         raise FileNotFoundError(f"ONNX model not found: {model_file}")
+    model_sha256 = digest_file(model_file)
+    checksum_file = model_dir / "model.sha256"
+    if checksum_file.is_file():
+        expected = checksum_file.read_text(encoding="ascii").split()
+        if not expected or expected[0] != model_sha256:
+            raise ValueError("ONNX model does not match model.sha256")
 
     session = ort.InferenceSession(str(model_file), providers=["CPUExecutionProvider"])
     input_name = session.get_inputs()[0].name
@@ -232,12 +236,18 @@ def evaluate(photos, out, model_dir):
     if not rows:
         raise ValueError("No images could be evaluated")
     out.mkdir(parents=True, exist_ok=True)
-    with (out / "predictions.csv").open("w", newline="", encoding="utf-8-sig") as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-
     summary = summarize_rows(rows, classes, failures)
+    summary["model_sha256"] = model_sha256
+    summary["runtime"] = {"name": "ONNX Runtime", "version": ort.__version__, "provider": "CPUExecutionProvider"}
+    report_names = ["summary.json"]
+    if aggregate_only:
+        summary.pop("skipped_files")
+    else:
+        with (out / "predictions.csv").open("w", newline="", encoding="utf-8-sig") as file:
+            writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+        report_names.append("predictions.csv")
     (out / "summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
     )
@@ -251,7 +261,7 @@ def evaluate(photos, out, model_dir):
         f"Top-3: {summary['top3_accuracy']:.1%}; "
         f"balanced Top-1: {summary['balanced_top1_accuracy']:.1%}"
     )
-    print(f"Reports: {out / 'summary.json'} and {out / 'predictions.csv'}")
+    print("Reports: " + ", ".join(str(out / name) for name in report_names))
     if summary["missing_classes"]:
         print(
             f"Warning: {len(summary['missing_classes'])} of {len(classes)} classes "
@@ -264,9 +274,10 @@ if __name__ == "__main__":
     parser.add_argument("--photos", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("evaluation-results"))
     parser.add_argument("--model-dir", type=Path, default=MODEL_DIR)
+    parser.add_argument("--aggregate-only", action="store_true", help="Write summary.json without per-image reports")
     args = parser.parse_args()
     try:
-        evaluate(args.photos, args.out, args.model_dir)
-    except (OSError, ValueError, ort.OnnxRuntimeError) as exc:
+        evaluate(args.photos, args.out, args.model_dir, aggregate_only=args.aggregate_only)
+    except (OSError, ValueError) as exc:
         print(f"Evaluation failed: {exc}", file=sys.stderr)
         sys.exit(1)

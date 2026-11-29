@@ -8,7 +8,7 @@
 - **Submission / production branch:** [`main`](https://github.com/Tl4826/Myproject/tree/main), confirmed by the project owner on 26 November 2026. GitHub's default branch is now `main`, verified through the repository API. The old `feature/web-vite` branch is preserved.
 - **Production:** https://nutrivn-myproject.vercel.app (GA4/Sentry configured); https://nutrivn-main.vercel.app (second deployment). Both deploy `main`.
 - **AI:** 100-class ONNX classifier (30 Vietnamese + 70 Food-101 classes), served by FastAPI, with a 50-class fallback.
-- **Web:** Next.js 14 App Router, React 18, Tailwind CSS; camera/upload, top-3 prediction review, diary, reports, About and Contact.
+- **Web:** Next.js App Router, React and Tailwind CSS support camera/upload, top-3 prediction review, diary, reports, About and Contact. Production metrics in this section describe the assessed release.
 - **Backend:** Vercel Node endpoints for email/social authentication and account-scoped diary; Neon PostgreSQL schema in `database/schema.sql`. Email credentials are checked server-side. New diary entries for verified email and social accounts use the server API; legacy email meals and some profile/report data remain device-local.
 - **Limitations:** Merged [PR #86](https://github.com/Tl4826/Myproject/pull/86) adds reference nutrition estimates for all 100 labels. These are recipe/serving estimates, not measurements from an image or laboratory data.
 
@@ -23,17 +23,19 @@ Evidence addresses the trial assessment of commit 5aa63d4. This is not a claim o
 | 1(d–e): Git workflow | [Issues](https://github.com/Tl4826/Myproject/issues), [PR history](https://github.com/Tl4826/Myproject/pulls?q=is%3Apr+is%3Amerged); historical contribution gaps cannot be retroactively erased. |
 | 2: UI and responsive | [Responsive report](docs/RESPONSIVE_REPORT.md); [production acceptance workflow](https://github.com/Tl4826/Myproject/actions/runs/46116160281). |
 | 3(a–b): PostgreSQL | [Schema/ERD](docs/database-schema.md), seven tables documented after migration, existing production account-scoped diary CRUD; profile/plan/report details are not all persisted by the UI. |
-| 3(c): Next.js dynamic data | [Runtime experiment](docs/NEXT_RUNTIME_READS.md), merged [PR #71](https://github.com/Tl4826/Myproject/pull/71), [Issue #70](https://github.com/Tl4826/Myproject/issues/70). Existing production is still static export with external Node/Python APIs. Runtime route tested in CI but not yet verified on a separate runtime deployment. |
+| 3(c): Next.js dynamic data | The opt-in handler has HTTP and Chromium checks with two accounts using a local mock API. [PR #91](https://github.com/Tl4826/Myproject/pull/91) records a passing [CI run against the Neon-backed API](https://github.com/Tl4826/Myproject/actions/runs/46216367869) with Next.js running in the CI runner. Production serves the static export. Separate runtime deployment is tracked in [#70](https://github.com/Tl4826/Myproject/issues/70). |
 | 4(a): Lighthouse | [Production acceptance results](docs/evidence/TASK4_RESULTS.md#production-acceptance-recheck-and-sentry-dashboard--28-november-2026): authenticated /home mobile 90/100/96/100, desktop 100/100/100/100, in Performance/Accessibility/Best Practices/SEO order. |
 | 4(b): tracking/logging | [Final issue evidence](https://github.com/Tl4826/Myproject/issues/66#issuecomment-7246628548): closed issue, live public GA4 coverage, preview Sentry dashboard receipt and deterministic private-route exclusion [CI](https://github.com/Tl4826/Myproject/actions/runs/46182759631). Private routes are deliberately not tracked. |
-| 5: peer feedback | [Received feedback and fixes](docs/PEER_FEEDBACK.md), [follow-up #64](https://github.com/Tl4826/Myproject/issues/64). Remi review submission is not verified: issue creation was denied by GitHub integration (403). |
-| AI/deployment | [Merged PR #86](https://github.com/Tl4826/Myproject/pull/86), production commit e7456f9 READY on both sites, [model and coverage CI](https://github.com/Tl4826/Myproject/actions/runs/46202841666), [production inference smoke jobs](https://github.com/Tl4826/Myproject/actions/runs/46215546248) both passed. The latter run overall failed on its dependency audit; [#87](https://github.com/Tl4826/Myproject/issues/87) remains unresolved. Synthetic PNG inference is not real-food accuracy. |
+| 5: peer feedback | CaRảnh replied to NutriVN's review. The team has a draft to submit to Remi. [CaRảnh review and reply](https://github.com/letuanlocc/basic_web/issues/83) · [Remi draft](docs/feedback/REMI_OUTGOING_REVIEW.md) · [Received feedback and fixes](docs/PEER_FEEDBACK.md). |
+| AI/deployment | [Model and coverage CI](https://github.com/Tl4826/Myproject/actions/runs/46202841666) and both [production inference smoke jobs](https://github.com/Tl4826/Myproject/actions/runs/46215546248) passed on the assessed release. The latter workflow found dependency advisories in that release. The [review branch](https://github.com/Tl4826/Myproject/pull/94) upgrades Next.js to 16.4.6 and passes the audit with zero reported vulnerabilities. Synthetic PNGs check the inference path. |
 
-**Demo:** use a dedicated test account; show the wireframes, scan a permitted food photo, select the correct dish, show estimated nutrition, save to diary, refresh and show report derived from server data. Present the actual test evidence above. Do not claim direct Next.js production runtime, successful dependency remediation, or independent evaluation of 124 Drive photos until verified.
+**Demo:** use a dedicated test account, scan a permitted food photo, select or confirm the correct dish, save it, refresh the diary and open the report. Show the wireframes and evidence for the commit being demonstrated. Use the [Food100 evaluation report](ml/FOOD100_EVALUATION.md) for the five-class pilot results.
 
 ## Run the project locally
 
-Prerequisites: Python 3.11, Node.js 20+, and enough disk space for ONNX Runtime and the ONNX files. Run commands from the **repository root** unless stated otherwise.
+Use Python 3.11 and Node.js 22 or newer. Run commands from the repository root unless stated otherwise.
+
+To try login, scanning, diary and reports with synthetic data, run `npm --prefix web ci` and `npm --prefix web run dev:local`, then register a test account on `http://localhost:3000`. The mock keeps accounts and meals in memory for the duration of the process.
 
 ### 1. AI inference API
 
@@ -54,11 +56,12 @@ On first startup the API can reconstruct the 100-class model from checksum-verif
 ```bash
 cd web
 npm ci
-# Copy .env.example to .env.development.local and set NEXT_PUBLIC_API_URL=http://localhost:8000
-npm run dev
+# Configure only the image inference URL in .env.development.local.
+printf 'NEXT_PUBLIC_API_URL=http://localhost:8000\n' > .env.development.local
+npm run dev:local
 ```
 
-Open the URL printed by Next.js (normally http://localhost:3000). Start the real FastAPI service separately for AI inference. The optional `npm run dev:local` uses a local mock API for development and synthetic UI testing; it does not verify real credentials or production PostgreSQL.
+Open the URL printed by Next.js (normally http://localhost:3000). The browser sends images to the separately running FastAPI service and uses the mock for accounts and diary. Use a Vercel preview with the team's configured database to verify the full server integration.
 
 For a full backend deployment, configure the team-owned Neon database and authentication settings in Vercel, apply the schema through the team's database process, and keep secrets out of Git. Do not use real personal data for grading tests.
 
@@ -69,15 +72,17 @@ python ml/assemble_food100.py
 python ml/check_model_100.py
 python -m unittest discover -s ml/service -p 'test_food100_api.py' -v
 npm --prefix web ci
-npm --prefix web run build
+npm --prefix web run lint
+npm --prefix web run test:nutrition
+NEXT_STATIC_EXPORT=1 npm --prefix web run build
 ```
 
-These are test commands, not a claim that they have been executed successfully in this update. A teacher should run the local tests and verify a real-food photo end-to-end. Blank/non-food images are not meaningful evidence of recognition accuracy.
+The API tests check the ONNX artifact and inference response format. Use a labeled food photo to demonstrate recognition end to end.
 
 ## Project architecture
 
 ```text
-Browser (Next.js 14 / React)
+Browser (Next.js / React)
   | photo upload -> /api/predict -> FastAPI -> ONNX Runtime
   | email/social auth -> Node API -> Neon PostgreSQL
   | email/social diary -> /api/diary -> account-scoped PostgreSQL
@@ -106,7 +111,7 @@ Browser (Next.js 14 / React)
 | Google/Facebook authentication | Server API present; provider configuration and live sign-in must be verified |
 | PostgreSQL | Neon PostgreSQL [schema and ERD](docs/database-schema.md); the documented 28 Nov migration expanded the schema to seven tables; production authenticated diary CRUD passed in workflow 45799243828 |
 | Diary and reports | New diary entries use account-scoped API for email/social accounts; [two-browser mock regression](https://github.com/Tl4826/Myproject/actions/runs/45816701285) and [production sync, edit/delete and report regression](https://github.com/Tl4826/Myproject/actions/runs/45823545267) passed. Legacy meals and saved profile/report state remain device-local |
-| About/Contact | Public routes present; form delivery is not claimed without evidence |
+| About/Contact | Public routes present. Contact can copy a draft for the visitor to send through a listed channel. |
 | Responsive | [Report and screenshots](docs/RESPONSIVE_REPORT.md) record 18/18 cases at 375/768/1440px (team test) |
 | Lighthouse | [CI artifacts after fixes](https://github.com/Tl4826/Myproject/actions/runs/45816700702) and [production evidence](docs/evidence/TASK4_RESULTS.md) for landing, scan, diary and reports |
 | GA4 / Sentry | Configured on nutrivn-myproject; consent regression, GA4/Sentry dashboard screenshots and server diagnostic ingestion evidence retained in [Task 4 results](docs/evidence/TASK4_RESULTS.md) |
@@ -121,18 +126,20 @@ Production GET checks on 26 November returned HTTP 200 and route-specific titles
 - Colab runner notebook: [ml/colab_real_photo_evaluation.ipynb](ml/colab_real_photo_evaluation.ipynb).
 - Food100 evaluation limits and independent photo-test procedure: [ml/FOOD100_EVALUATION.md](ml/FOOD100_EVALUATION.md).
 - Nutrition estimates and source limitations for all 100 labels: [docs/NUTRITION_DATA.md](docs/NUTRITION_DATA.md).
-- The saved Colab run reports held-out test accuracy **83.8287%**, macro-F1 **0.83899**, across **22,540 images and 100 classes** ([recorded metrics](ml/models_food100/evaluation/test_metrics.json)). The ONNX artifact downloaded from Drive matched the documented SHA-256. These metrics were not independently recomputed in this update.
-- The current Drive photo set contains 124 images across 5/100 classes (Com tam, Pho, Bun thit nuong, Banh beo, Banh khot). It is useful for per-class real-photo checks but is not a full 100-class evaluation.
+- Recomputing the saved Colab confusion matrix gives held-out accuracy **83.8287%** (18,895/22,540) and macro-F1 **0.83899** across 100 classes. [Recorded metrics](ml/models_food100/evaluation/test_metrics.json) · [Evaluation notes](ml/FOOD100_EVALUATION.md).
+- The pilot ONNX Runtime run used 124 unique photos from five classes. Top-1 was **115/124 (92.74%)**, and Top-3 was **121/124 (97.58%)**. The local ASGI inference route returned HTTP 200 for all 124 photos. [Aggregate report](ml/models_food100/evaluation/real_photo_summary_onnx_2026-11-29.json).
 - API softmax scores are not calibrated probabilities, and the closed-set model has no unknown-food detector; users should confirm the dish, especially for low scores or unsupported foods.
 
-## Team responsibilities (original plan)
+## Đóng góp của thành viên
 
-| Member | Responsibility |
-|---|---|
-| Thanh | Food classification model, model service, inference/deployment |
-| Huy | Frontend, UI/UX and nutrition lookup |
-| Tuấn Anh | Node backend and database work; authentication, ERD and PostgreSQL schema (PR #18, #46); later integration and QA in PR #54 |
-| Hồng | Reporting, wireframes, planning, issues, self-reports |
+Bảng dẫn đến commit, PR và kết quả kiểm thử để đối chiếu phần việc của từng thành viên.
+
+| Thành viên | Phần việc đã thực hiện | Bằng chứng trên GitHub |
+|---|---|---|
+| Lê Hoàng Thanh | Mô hình Food100, dịch vụ nhận diện, số liệu đánh giá và kiểm tra triển khai. | [Food100 và dữ liệu dinh dưỡng #86](https://github.com/Tl4826/Myproject/pull/86) · [Kiểm tra Sentry #85](https://github.com/Tl4826/Myproject/pull/85) · [Đánh giá ảnh thật và hoàn thiện luồng quét #94 (draft)](https://github.com/Tl4826/Myproject/pull/94) |
+| Võ Quốc Huy | Chuyển giao diện sang Next.js, xử lý phản hồi UI/UX và chặn lưu trùng món. | [Chuyển route sang Next.js](https://github.com/Tl4826/Myproject/commit/e0fe039) · [Sửa luồng xác thực theo góp ý #44](https://github.com/Tl4826/Myproject/pull/44) · [Sửa lỗi lưu trùng và kiểm thử lại #81](https://github.com/Tl4826/Myproject/pull/81) |
+| Mai Tuấn Anh | Backend và xác thực, sơ đồ ERD, cập nhật tài liệu lược đồ PostgreSQL. | [Backend #18](https://github.com/Tl4826/Myproject/pull/18) · [Commit ERD và lược đồ](https://github.com/Tl4826/Myproject/commit/bd7ea82) · [Cập nhật ERD hồ sơ và lộ trình #82 (đang review)](https://github.com/Tl4826/Myproject/pull/82) |
+| Trần Văn Hồng | Bộ Playwright, tổng hợp kết quả QA và phát hiện lỗi lưu trùng REL-004. | [Bộ 60 ca kiểm thử](https://github.com/Tl4826/Myproject/commit/e9859d3) · [Bộ 28 ca kiểm thử chất lượng](https://github.com/Tl4826/Myproject/commit/bb20fbf) · [Báo cáo 100 ca và REL-004 #61 (đang review)](https://github.com/Tl4826/Myproject/pull/61) |
 
 ## Caveats and academic integrity
 

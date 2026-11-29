@@ -84,6 +84,10 @@ def main(argv=None):
         default=os.environ.get("NUTRIVN_DRIVE_OWN_PHOTOS_FOLDER_ID", "").strip(),
         help="Google Drive folder ID for own_photos; may also be set in the environment",
     )
+    parser.add_argument(
+        "--aggregate-only", action="store_true",
+        help="Write counts and aggregate metrics without per-image reports",
+    )
     args = parser.parse_args(argv)
     if not args.own_photos_folder_id:
         raise SystemExit(
@@ -160,10 +164,11 @@ def main(argv=None):
                         count += 1
                     except Exception as exc:
                         destination.unlink(missing_ok=True)
-                        manifest["download_errors"].append({
-                            "source": source,
-                            "error": str(exc),
-                        })
+                        manifest["download_errors"].append(
+                            {"source": source} if args.aggregate_only else {
+                                "source": source, "error": str(exc),
+                            }
+                        )
                 page_token = page.get("nextPageToken")
                 if not page_token:
                     break
@@ -172,7 +177,8 @@ def main(argv=None):
                 "images_downloaded": count,
             }
 
-        output = ROOT.parent / "evaluation-results" / "own_photos"
+        report_folder = "own_photos_aggregate" if args.aggregate_only else "own_photos"
+        output = ROOT.parent / "evaluation-results" / report_folder
         output.mkdir(parents=True, exist_ok=True)
         (output / "drive_manifest.json").write_text(
             json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -197,7 +203,7 @@ def main(argv=None):
                 str(output),
                 "--model-dir",
                 str(args.model_dir),
-            ],
+            ] + (["--aggregate-only"] if args.aggregate_only else []),
             check=True,
         )
         print("Reports saved to:", output)

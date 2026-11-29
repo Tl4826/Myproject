@@ -34,6 +34,7 @@ export function AppProvider({ children }) {
     }, [router]);
     const [heroScanState, setHeroScanState] = useState('idle');
     const [heroScannedDish, setHeroScannedDish] = useState(null);
+    const activeScanRef = useRef(null);
     const [isSavingMeal, setIsSavingMeal] = useState(false);
     const savingMealRef = useRef(false);
     const [scanErr, setScanErr] = useState('');
@@ -367,16 +368,21 @@ export function AppProvider({ children }) {
         setTimeout(() => setIsWeeklySaved(false), 3000);
     };
 
-    // Chuyển dữ liệu theo tài khoản đăng nhập
-    const switchUser = id => {
-        setUid(id);
-
-        setHeroScanState('idle');
+    const resetScan = (state = 'idle') => {
+        activeScanRef.current?.abort();
+        activeScanRef.current = null;
+        setHeroScanState(state);
         setHeroScannedDish(null);
         setScanCandidates([]);
         setScanOriginalPrediction(null);
         setScanCorrectionSaved(false);
         setScanErr('');
+    };
+
+    // Chuyển dữ liệu theo tài khoản đăng nhập
+    const switchUser = id => {
+        setUid(id);
+        resetScan();
 
         setEditPlan(false);
         setPlanErr('');
@@ -436,12 +442,7 @@ export function AppProvider({ children }) {
         const cloudMeals = await fetchSocialDiary();
         const nid = idOf(user);
         setUid(nid);
-        setHeroScanState('idle');
-        setHeroScannedDish(null);
-        setScanCandidates([]);
-        setScanOriginalPrediction(null);
-        setScanCorrectionSaved(false);
-        setScanErr('');
+        resetScan();
         setEditPlan(false);
         setPlanErr('');
         setObErr('');
@@ -682,9 +683,10 @@ export function AppProvider({ children }) {
     };
 
     const chooseScannedDish = (label) => {
+        if (heroScannedDish?.label === label) return;
         const n = NUTRITION[label];
         const candidate = scanCandidates.find(item => item.mon === label);
-        setHeroScannedDish(prev => prev ? ({
+        setHeroScannedDish(prev => !prev || prev.label === label ? prev : ({
             ...prev,
             label,
             name: n ? n[0] : label.replace(/_/g, ' '),
@@ -695,10 +697,14 @@ export function AppProvider({ children }) {
             hasNutrition: Boolean(n),
             nutritionStatus: n ? NUTRITION_DATASET_INFO.status : 'missing',
             conf: candidate ? Math.round(Number(candidate.do_tin_cay) * 100) : null,
-            sure: candidate ? Number(candidate.do_tin_cay) >= 0.5 : false,
+            confirmed: false,
             manuallySelected: label !== scanOriginalPrediction
-        }) : null);
+        }));
         setScanCorrectionSaved(false);
+    };
+
+    const confirmScannedDish = () => {
+        setHeroScannedDish(prev => prev ? { ...prev, confirmed: true } : prev);
     };
 
     const saveScanCorrection = () => {
@@ -755,20 +761,23 @@ export function AppProvider({ children }) {
         if (!f) return;
         navigate('/home');
         if (!f.type.startsWith('image/') || f.size > 8e6) { setScanErr('Chỉ nhận file ảnh dưới 8MB'); return; }
-        setScanErr(''); setHeroScanState('scanning');
-        setScanCandidates([]); setScanOriginalPrediction(null); setScanCorrectionSaved(false);
-        const thumb = await toThumb(f);
+        resetScan('scanning');
+        const scan = new AbortController();
+        activeScanRef.current = scan;
         try {
+            const thumb = await toThumb(f);
+            if (scan.signal.aborted) return;
             let d;
             if (USE_DEMO) {
                 await new Promise(r => setTimeout(r, 1200));
                 d = { mon: 'phobo', do_tin_cay: 0.92, chac_chan: true };
             } else {
                 const fd = new FormData(); fd.append(UPLOAD_FIELD, f);
-                const response = await fetch(API_URL + '/predict', { method: 'POST', body: fd });
+                const response = await fetch(API_URL + '/predict', { method: 'POST', body: fd, signal: scan.signal });
                 if (!response.ok) throw new Error('HTTP ' + response.status);
                 d = await response.json();
             }
+            if (scan.signal.aborted) return;
             if (typeof d?.mon !== 'string' || !d.mon) throw new Error('API trả về tên món không hợp lệ');
             const candidates = (Array.isArray(d.top3) ? d.top3 : [])
                 .filter(x => x && typeof x.mon === 'string' && Number.isFinite(Number(x.do_tin_cay)))
@@ -778,6 +787,7 @@ export function AppProvider({ children }) {
             setScanCandidates(candidates);
             setScanOriginalPrediction(d.mon);
             const n = NUTRITION[d.mon];
+            const needsConfirmation = d.can_xac_nhan === true || d.chac_chan !== true;
             setHeroScannedDish({
                 label: d.mon,
                 name: n ? n[0] : d.mon.replace(/_/g, ' '),
@@ -789,13 +799,17 @@ export function AppProvider({ children }) {
                 nutritionStatus: n ? NUTRITION_DATASET_INFO.status : 'missing',
                 thumb,
                 conf: Math.round((Number(d.do_tin_cay) || 0) * 100),
-                sure: Boolean(d.chac_chan),
+                confirmationReason: needsConfirmation ? d.ly_do_xac_nhan || 'low_confidence' : null,
+                confirmed: false,
                 manuallySelected: false
             });
             setHeroScanState('result');
         } catch (err) {
+            if (scan.signal.aborted) return;
             setScanErr('Không thể nhận diện ảnh: ' + err.message + '. Kiểm tra API tại ' + API_URL + '.');
             setHeroScanState('idle');
+        } finally {
+            if (activeScanRef.current === scan) activeScanRef.current = null;
         }
     };
 
@@ -881,8 +895,8 @@ export function AppProvider({ children }) {
     };
 
     const value = {
-        navigate, heroScanState, setHeroScanState, heroScannedDish, scanErr, todayMeals, sum,
-        scanCandidates, scanCorrections, scanCorrectionSaved, chooseScannedDish,
+        navigate, heroScanState, heroScannedDish, resetScan, scanErr, todayMeals, sum,
+        scanCandidates, scanCorrections, scanCorrectionSaved, chooseScannedDish, confirmScannedDish,
         saveScanCorrection, exportScanCorrections, clearScanCorrections,
         totalCal, targetCal, remainingCal, progress, calorieStatus, showPw, setShowPw, toast,
         notify, rememberMe, setRememberMe, authName, setAuthName, authPassword, setAuthPassword, isLoggedIn, authChecking, userEmail,

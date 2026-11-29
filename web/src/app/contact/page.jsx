@@ -6,7 +6,7 @@ import ContactForm from '../../components/ContactForm.jsx';
 export const metadata = {
     title: 'Liên hệ',
     description:
-        'Liên hệ đội ngũ NutriVN để góp ý tính năng, báo lỗi hệ thống hoặc đề xuất món ăn Việt mới qua form trực tuyến, Zalo, Facebook và GitHub.',
+        'Soạn góp ý, báo lỗi hệ thống hoặc đề xuất món ăn Việt mới và gửi cho đội ngũ NutriVN qua các kênh liên hệ.',
 };
 
 const CHANNELS = [
@@ -55,7 +55,7 @@ export default function ContactPage() {
                             Chúng tôi luôn sẵn sàng lắng nghe bạn
                         </h1>
                         <p className="text-sm text-emerald-50/95 max-w-2xl">
-                            Có câu hỏi về dữ liệu dinh dưỡng, muốn đề xuất món ăn Việt mới hay góp ý cải thiện giao diện? Hãy gửi tin nhắn trực tiếp hoặc kết nối qua các kênh bên dưới.
+                            Bạn có thể góp ý về giao diện, đề xuất món mới hoặc báo lỗi qua các kênh liên hệ bên dưới.
                         </p>
                     </div>
                 </section>

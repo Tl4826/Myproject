@@ -1,0 +1,66 @@
+name: Production AI smoke and dependency audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/production-smoke-security.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'web/package.json'
+      - 'web/package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  production-ai:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ['https://nutrivn-myproject.vercel.app', 'https://nutrivn-main.vercel.app']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Check deployed Food100 health and inference
+        env:
+          BASE_URL: ${{ matrix.site }}
+        run: python ml/service/smoke_test.py "$BASE_URL" --expected-classes 100
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - directory: '.'
+            name: api
+          - directory: web
+            name: web
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ${{ matrix.directory }}/package-lock.json
+      - run: npm ci --no-audit
+      - run: npm audit --audit-level=moderate --json > npm-audit.json
+      - name: Store dependency audit for the checked-out commit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit-${{ matrix.name }}
+          path: ${{ matrix.directory }}/npm-audit.json
+          if-no-files-found: warn

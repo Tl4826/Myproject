@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { MEAL_TYPES } from '../../../lib/data.js';
 import MealDiaryItem from '../../../components/MealDiaryItem.jsx';
 import { useApp } from '../../../context/AppContext.jsx';
@@ -65,9 +66,9 @@ export default function DiaryPage() {
                     {todayMeals.length === 0 && (
                         <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center">
                             <p className="text-[11px] font-black text-slate-600">Chưa có món nào hôm nay</p>
-                            <p className="mt-1 text-[10px] text-slate-500">
-                                Bấm vào <span className="font-bold text-emerald-600">Quét món ăn</span> để bắt đầu ghi nhật ký.
-                            </p>
+                            <Link href="/home#quet-mon-an" className="mt-2 inline-flex min-h-11 items-center rounded-xl bg-emerald-700 px-4 text-xs font-bold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                                Quét món đầu tiên
+                            </Link>
                         </div>
                     )}
                     {MEAL_TYPES.map(([k, label]) => {
