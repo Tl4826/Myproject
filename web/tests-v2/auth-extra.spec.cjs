@@ -69,9 +69,13 @@ test('NV2-AUTH-011 | Đăng ký từ chối mật khẩu dưới 6 ký tự', as
 test('NV2-AUTH-012 | Phím Escape quay về trang giới thiệu', async ({ page }) => {
   await page.goto('/login');
 
+  // Wait for the login form to respond to an interaction before testing a key handler.
+  const toggle = page.getByRole('button', { name: 'Hiện/ẩn mật khẩu' });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');
 
- await expect(page).toHaveURL(new RegExp(`^${test.info().project.use.baseURL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?$`));
+  await expect(page).toHaveURL('/');
 });
 
 // SESSION
