@@ -1,13 +1,24 @@
-# NutriVN free-hosting migration
+# NutriVN — Cloudflare + Render + Neon
 
-Target: Cloudflare Workers (Next.js runtime), Render Free (Food100), existing Neon PostgreSQL. No paid service is authorized. All final code must be in main.
+Target: Cloudflare Workers (Next.js runtime), Render Free (Food100 and Node auth/diary), existing Neon PostgreSQL. No paid upgrade authorized. Production source: main.
 
-## Step 1 — Render AI
-Import this repository as a Blueprint in Render, select main, and confirm Free before creating the service. render.yaml points at deploy/cloudflare/food100.Dockerfile and uses /health for health checks. Verify the returned HTTPS URL with GET /health (class_count=100) and POST /predict (multipart field file, synthetic image). Record commit, URL, latency, cold-start and peak memory. Free service may sleep; do not claim it is ready until tests pass.
+## Current configuration
 
-## Step 2 — remaining API and frontend
-This Blueprint deploys only inference, not auth or diary. The existing Node auth and diary handlers require DATABASE_URL and compatible Node crypto. Port them to a separately tested runtime or a shared Render container, with a trusted same-origin proxy and cookie/CSRF validation. Do not expose Neon credentials or service tokens in client variables or source control.
-PR #94 has the upgraded Next.js dependencies and runtime work; it must be reviewed, conflicts resolved and merged into main before selecting a compatible OpenNext adapter and committing its package and lockfile changes. PR #96 contains migration configuration. Use Cloudflare Worker myproject, root web, main, and the OpenNext build and deploy commands only after dependency verification. Configure NUTRIVN_RUNTIME_READS=1 and NEXT_PUBLIC_API_URL=/api at build time. A complete gateway must provide the existing auth, diary and prediction API paths and runtime read access without Vercel.
+- PR #94 merged into main at 8bc4d77; Vercel Git integration disconnected. The old hosting is retained until acceptance.
+- AI: https://nutrivn-food100.onrender.com (GET /health, POST /predict). Dockerfile: deploy/cloudflare/food100.Dockerfile.
+- Auth and diary: https://nutrivn-auth-api.onrender.com (GET /health, /api/email-auth, /api/social-auth, /api/diary). Entry: deploy/render-auth.mjs. DATABASE_URL is a Render runtime secret; never commit or expose it.
+- Cloudflare Worker: myproject, repository Tl4826/Myproject, branch main, root web. Configuration: web/wrangler.jsonc, web/open-next.config.ts. Runtime gateway: web/src/app/api/[endpoint]/route.runtime.js.
+- Cloudflare build command: `npm install --no-save --package-lock=false @opennextjs/cloudflare@latest wrangler@latest && NUTRIVN_HOSTING=cloudflare NUTRIVN_RUNTIME_READS=1 npx opennextjs-cloudflare build`. Deploy: `npx opennextjs-cloudflare deploy`. This is an interim installation method; pin compatible adapter versions and commit a verified lockfile for reproducible builds.
+- Browser API base: /api. Keep NEXT_STATIC_EXPORT unset for Cloudflare. Do not use the local mock in production.
+- Free Render services can sleep. Check cold start and timeouts. Do not upgrade automatically.
 
-## Step 3 — acceptance / rollback
-Test isolated Neon data, two synthetic users, login, scan, save, diary/report refresh, account isolation, signout, /home Lighthouse and consent-aware GA4/Sentry. Validate hosted runtime, not only mocks. Keep the existing Vercel deployments as rollback until the replacement has passed. Then update grading URLs and remove Vercel configuration/projects with owner authorization. Do not delete production data.
+## Acceptance (not yet verified by this document)
+
+1. Check Cloudflare deployment commit and live URL correspond to main, not an older migration branch.
+2. Run Actions workflow "Production AI smoke and dependency audit" on main. This checks standalone Render inference and dependency audit, not deployed Cloudflare UI.
+3. Run Actions workflow "Next runtime real Neon acceptance" manually on main. It starts a local Next server against Render's existing Neon-backed auth API, creates two synthetic accounts, verifies account isolation/no-store and removes the test diary row and sessions. Synthetic account records may remain. Do not run automatically on every PR. This does not prove deployed Workers runtime.
+4. Test Cloudflare /home, /api/health, actual image inference, login, save and reload diary/report, logout, and anonymous rejection. Use test accounts only. Record real results and deployment URL/commit.
+5. Verify profile, plan and report schema/persistence against rubric. Capture Lighthouse /home and consent-aware GA4/Sentry evidence from the new host without user data.
+6. Only after acceptance, update grading URLs and retire the old Vercel projects. Do not delete Neon data. OAuth provider configuration and dependency lockfile must still be verified.
+
+PR #96 draft configuration is superseded by the actual Worker configuration already on main. PR #91 acceptance workflow and #89 smoke test were adapted for the new hosting rather than merging outdated Vercel targets.
