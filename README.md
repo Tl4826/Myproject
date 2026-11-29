@@ -14,6 +14,10 @@
 
 ## Grading evidence index — 29 November 2026
 
+**QA handoff:** Hồng's original [100-case report](web/QA_REPORTS/FINAL_QA_TEST_REPORT_100_CASES.md), [REL-004](web/QA_REPORTS/BUG_NV2_REL_004.md) and [DATA-005](web/QA_REPORTS/BUG_NV2_DATA_005.md) have been preserved from [PR #61](https://github.com/Tl4826/Myproject/pull/61). Original execution: 98 passed, 2 failed; one frontend reliability fix was retested against mock API, one OOS proposal remains pending. These are historical test results, not Cloudflare acceptance.
+
+**New host checks:** [read-only acceptance workflow](https://github.com/Tl4826/Myproject/actions/workflows/cloudflare-readonly-acceptance.yml) and [manual Neon acceptance](https://github.com/Tl4826/Myproject/actions/workflows/next-runtime-neon.yml). Check their actual run results before describing them as passed.
+
 Evidence addresses the trial assessment of commit 5aa63d4. This is not a claim of an awarded grade.
 
 | Rubric | Evidence and remaining limits |
