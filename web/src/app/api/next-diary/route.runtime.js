@@ -14,8 +14,9 @@ export async function GET(req) {
     try {
         const response = await fetch(readOrigin+'/api/diary',{
             method:'GET', headers:{cookie:'nutrivn_session='+token},
-            cache:'no-store', redirect:'error', signal:AbortSignal.timeout(8000)
+            cache:'no-store', redirect:'manual', signal:AbortSignal.timeout(8000)
         });
+        // Non-2xx responses (including redirects) are rejected below; no cookies follow redirects.
         if (response.status === 401 || response.status === 403) return reply(401,{error:'Cần đăng nhập'});
         if (!response.ok) return reply(503,{error:'Nhật ký tạm thời không khả dụng'});
         const data = await response.json();
