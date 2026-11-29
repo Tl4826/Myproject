@@ -1,0 +1,340 @@
+{
+  "origin": "https://myproject.tl04082006.workers.dev",
+  "started": "2026-11-29T09:14:41.954Z",
+  "checks": {
+    "registrationAndSessionCookie": true,
+    "invalidCredentials": true,
+    "loginAndRememberedCookie": true,
+    "twoAccountIsolation": true,
+    "diarySyncCreateReadUpdate": true,
+    "browserReloadSession": true,
+    "diaryDeleteSync": true,
+    "logoutRevocation": true,
+    "cleanup": true
+  },
+  "audits": [
+    {
+      "route": "/",
+      "device": "mobile",
+      "version": "13.6.0",
+      "fetchTime": "2026-11-29T09:16:45.865Z",
+      "scores": [
+        86,
+        100,
+        96,
+        100
+      ],
+      "metrics": {
+        "first-contentful-paint": 830.0979999999998,
+        "largest-contentful-paint": 3946.1440000000002,
+        "total-blocking-time": 138,
+        "cumulative-layout-shift": 0,
+        "server-response-time": 77
+      },
+      "findings": [
+        {
+          "id": "unused-javascript",
+          "savingsMs": 450
+        }
+      ],
+      "failedAudits": [
+        "largest-contentful-paint",
+        "total-blocking-time",
+        "max-potential-fid",
+        "errors-in-console",
+        "interactive",
+        "mainthread-work-breakdown",
+        "unused-javascript",
+        "legacy-javascript-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "version": "13.6.0",
+      "fetchTime": "2026-11-29T09:17:41.653Z",
+      "scores": [
+        100,
+        98,
+        96,
+        100
+      ],
+      "metrics": {
+        "first-contentful-paint": 261.875,
+        "largest-contentful-paint": 316.375,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "server-response-time": 55
+      },
+      "findings": [],
+      "failedAudits": [
+        "errors-in-console",
+        "landmark-one-main",
+        "legacy-javascript-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "route": "/home",
+      "device": "mobile",
+      "version": "13.6.0",
+      "fetchTime": "2026-11-29T09:15:15.287Z",
+      "scores": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "metrics": {
+        "first-contentful-paint": 837.0877,
+        "largest-contentful-paint": 1140.5877,
+        "total-blocking-time": 74,
+        "cumulative-layout-shift": 0,
+        "server-response-time": 59
+      },
+      "findings": [],
+      "failedAudits": [
+        "total-blocking-time",
+        "max-potential-fid",
+        "legacy-javascript-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "route": "/home",
+      "device": "desktop",
+      "version": "13.6.0",
+      "fetchTime": "2026-11-29T09:15:23.416Z",
+      "scores": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "metrics": {
+        "first-contentful-paint": 314.9885,
+        "largest-contentful-paint": 356.9885,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0.00016657771320374747,
+        "server-response-time": 59
+      },
+      "findings": [],
+      "failedAudits": [
+        "legacy-javascript-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "route": "/diary",
+      "device": "mobile",
+      "version": "13.6.0",
+      "fetchTime": "2026-11-29T09:15:31.219Z",
+      "scores": [
+        98,
+        100,
+        100,
+        100
+      ],
+      "metrics": {
+        "first-contentful-paint": 825.1627,
+        "largest-contentful-paint": 1138.1626999999999,
+        "total-blocking-time": 160.9999999999999,
+        "cumulative-layout-shift": 0,
+        "server-response-time": 60
+      },
+      "findings": [],
+      "failedAudits": [
+        "total-blocking-time",
+        "max-potential-fid",
+        "legacy-javascript-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "route": "/diary",
+      "device": "desktop",
+      "version": "13.6.0",
+      "fetchTime": "2026-11-29T09:15:38.541Z",
+      "scores": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "metrics": {
+        "first-contentful-paint": 278.80510000000004,
+        "largest-contentful-paint": 339.80510000000004,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "server-response-time": 79
+      },
+      "findings": [],
+      "failedAudits": [
+        "legacy-javascript-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "route": "/baocao",
+      "device": "mobile",
+      "version": "13.6.0",
+      "fetchTime": "2026-11-29T09:15:45.921Z",
+      "scores": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "metrics": {
+        "first-contentful-paint": 816.2351,
+        "largest-contentful-paint": 967.2351,
+        "total-blocking-time": 51.49999999999994,
+        "cumulative-layout-shift": 0,
+        "server-response-time": 79
+      },
+      "findings": [],
+      "failedAudits": [
+        "max-potential-fid",
+        "legacy-javascript-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "route": "/baocao",
+      "device": "desktop",
+      "version": "13.6.0",
+      "fetchTime": "2026-11-29T09:15:53.671Z",
+      "scores": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "metrics": {
+        "first-contentful-paint": 299.6972,
+        "largest-contentful-paint": 353.8642265197754,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "server-response-time": 100
+      },
+      "findings": [],
+      "failedAudits": [
+        "legacy-javascript-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    }
+  ],
+  "telemetry": {
+    "defaultOff": {
+      "ga": 0,
+      "sentry": 0
+    },
+    "consentVisible": false,
+    "privateRouteRequests": {
+      "ga": 0,
+      "sentry": 0
+    }
+  },
+  "lighthouseContext": "Chromium 156, Lighthouse 13.6.0, Cloudflare HTTPS via the workspace egress proxy. Chromium was configured to accept the workspace proxy certificate keys. Anonymous landing and authenticated protected routes were measured separately.",
+  "assessmentBranchBase": "06e118f2c9c4824b0c98da8465f9d9ee36da3d7f",
+  "productionSource": "Public Worker URL observed. Exact deployed commit was not independently read from the Cloudflare dashboard.",
+  "food100": {
+    "photoSource": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=640",
+    "photoSha256": "edbb9c955d204f4fbf57e938988d8d5cf0c1bdb9f54b12f2d65f2d83940e65db",
+    "checks": [
+      {
+        "url": "https://myproject.tl04082006.workers.dev/api/health",
+        "check": "health",
+        "status": 200,
+        "seconds": 0.222936,
+        "labelCount": 100
+      },
+      {
+        "url": "https://myproject.tl04082006.workers.dev/api/predict",
+        "check": "real food photo",
+        "status": 200,
+        "seconds": 1.493811,
+        "top3": [
+          {
+            "mon": "Mi quang",
+            "do_tin_cay": 0.242
+          },
+          {
+            "mon": "Bun thit nuong",
+            "do_tin_cay": 0.176
+          },
+          {
+            "mon": "bibimbap",
+            "do_tin_cay": 0.076
+          }
+        ],
+        "requiresConfirmation": true
+      },
+      {
+        "url": "https://myproject.tl04082006.workers.dev/api/predict",
+        "check": "invalid image",
+        "status": 400,
+        "seconds": 0.983992
+      },
+      {
+        "url": "https://nutrivn-food100.onrender.com/health",
+        "check": "health",
+        "status": 200,
+        "seconds": 0.394348,
+        "labelCount": 100
+      },
+      {
+        "url": "https://nutrivn-food100.onrender.com/predict",
+        "check": "real food photo",
+        "status": 200,
+        "seconds": 1.271217,
+        "top3": [
+          {
+            "mon": "Mi quang",
+            "do_tin_cay": 0.242
+          },
+          {
+            "mon": "Bun thit nuong",
+            "do_tin_cay": 0.176
+          },
+          {
+            "mon": "bibimbap",
+            "do_tin_cay": 0.076
+          }
+        ],
+        "requiresConfirmation": true
+      }
+    ],
+    "coldStartObserved": false
+  },
+  "dependencyAudit": {
+    "rootNpm": 0,
+    "webNpm": 0,
+    "renderRequirementsPipAudit": 0,
+    "oldIsolatedLighthouseToolchain": {
+      "moderate": 20,
+      "high": 11,
+      "advisories": [
+        "GHSA-5pm8-86m8-9m6r",
+        "GHSA-7pqw-9j4j-h8q3",
+        "GHSA-8988-4f7v-96qf",
+        "GHSA-c475-qrg2-pj4r",
+        "GHSA-g3hv-75wg-m249",
+        "GHSA-jmr9-qjv8-65gv",
+        "GHSA-mrhx-c7xc-m3w5",
+        "GHSA-qqmp-wf37-98f9",
+        "GHSA-r4jh-29pc-gfqr"
+      ]
+    },
+    "updatedIsolatedLighthouseToolchain": 0
+  }
+}
