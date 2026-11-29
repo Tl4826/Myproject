@@ -1,0 +1,127 @@
+{
+  "productionOrigin": "https://myproject.tl04082006.workers.dev",
+  "food100Origin": "https://nutrivn-food100.onrender.com",
+  "runtimeFixCommit": "b07d7b53590b5c3ad2635ea18ad2858203d2ec70",
+  "concurrentDocsCommit": "449fc2ba8d37f28097d370ca2a44165fa68dd9a5",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Pizza_image.jpg",
+  "photoSha256": "0ddbf178990ebb3f8bb233e1bcf3e847e37cf14e8f59d5664eb0b0d972b1d58a",
+  "scenarioWithConcurrentDocsDeploy": {
+    "renderDeployId": "dep-dc621pgae00c73fag1v0",
+    "renderShutdownAtUtc": "2026-11-29T12:56:17.234Z",
+    "renderStartupCompleteAtUtc": "2026-11-29T13:00:47.283Z",
+    "renderDeployLiveAtUtc": "2026-11-29T13:01:19.122Z",
+    "firstSelection": {
+      "browser": "Chromium",
+      "responses": [
+        {
+          "path": "/api/health",
+          "status": 503,
+          "timestamp": "2026-11-29T12:58:18.383Z"
+        },
+        {
+          "path": "/api/health",
+          "status": 503,
+          "timestamp": "2026-11-29T12:58:20.516Z"
+        },
+        {
+          "path": "/api/health",
+          "status": 503,
+          "timestamp": "2026-11-29T12:58:23.648Z"
+        },
+        {
+          "path": "/api/health",
+          "status": 503,
+          "timestamp": "2026-11-29T12:58:27.744Z"
+        },
+        {
+          "path": "/api/health",
+          "status": 503,
+          "timestamp": "2026-11-29T12:58:32.838Z"
+        },
+        {
+          "path": "/api/health",
+          "status": 503,
+          "timestamp": "2026-11-29T12:58:38.921Z"
+        },
+        {
+          "path": "/api/health",
+          "status": 503,
+          "timestamp": "2026-11-29T12:58:46.038Z"
+        },
+        {
+          "path": "/api/health",
+          "status": 503,
+          "timestamp": "2026-11-29T12:58:54.125Z"
+        },
+        {
+          "path": "/api/health",
+          "status": 503,
+          "timestamp": "2026-11-29T12:59:02.234Z"
+        },
+        {
+          "path": "/api/health",
+          "status": 503,
+          "timestamp": "2026-11-29T12:59:10.372Z"
+        },
+        {
+          "path": "/api/health",
+          "status": 503,
+          "timestamp": "2026-11-29T12:59:18.475Z"
+        }
+      ],
+      "selectedAt": "2026-11-29T12:58:17.960Z",
+      "warmingVisible": true,
+      "cancelVisible": true,
+      "idleMarker": {
+        "atUtc": "2026-11-29T12:58:09Z",
+        "path": "/robots.txt",
+        "body": "User-agent: *\nDisallow: /\n"
+      },
+      "uploadCount": 0,
+      "classification": "idle verified; concurrent documentation-only deploy in progress"
+    },
+    "reselectionAfterRenderStartup": {
+      "browser": "Chromium",
+      "responses": [
+        {
+          "path": "/api/health",
+          "status": 200,
+          "timestamp": "2026-11-29T13:01:13.274Z"
+        },
+        {
+          "path": "/api/predict",
+          "status": 200,
+          "timestamp": "2026-11-29T13:01:16.909Z"
+        }
+      ],
+      "selectedAt": "2026-11-29T13:01:12.846Z",
+      "warmingVisible": false,
+      "elapsedSeconds": 4.063,
+      "predictionStatus": 200,
+      "top3": [
+        {
+          "mon": "pizza",
+          "do_tin_cay": 0.866
+        },
+        {
+          "mon": "carrot_cake",
+          "do_tin_cay": 0.036
+        },
+        {
+          "mon": "breakfast_burrito",
+          "do_tin_cay": 0.016
+        }
+      ],
+      "needsConfirmation": false,
+      "uploadCount": 1,
+      "resultVisible": true
+    }
+  },
+  "warmApiSmoke": {
+    "healthStatus": 200,
+    "uniqueLabels": 100,
+    "invalidImageStatus": 400,
+    "syntheticPredictionTop3Valid": true
+  },
+  "testScope": "AI calls used the deployed Worker and real Render service. Chromium auth and diary used isolated fixtures. This photo checks functionality for one sample."
+}
