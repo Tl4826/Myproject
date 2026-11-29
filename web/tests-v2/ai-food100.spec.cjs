@@ -114,6 +114,27 @@ test('NV2-AI-008 | Chọn Sushi cập nhật calo thành 350', async ({ page }) 
   await expect(page.getByText('350 kcal', { exact: true })).toBeVisible();
 });
 
+test('Tìm món thay thế theo tiếng Việt có dấu và không dấu', async ({ page }) => {
+  await mockPredict(page);
+  await upload(page);
+
+  const search = page.getByRole('searchbox', { name: 'Tìm tên món' });
+  const dishes = page.getByRole('combobox', { name: /Chọn trong 100 món/ });
+  await search.fill('  PHO  ');
+  await expect(dishes.locator('option[value="Pho"]')).toHaveCount(1);
+  await expect(dishes.locator('option[value="pizza"]')).toHaveCount(0);
+  await search.fill('phở');
+  await dishes.selectOption('Pho');
+  await expect(page.getByText('Phở (ước tính theo phở bò)', { exact: true })).toBeVisible();
+
+  await search.fill('món không tồn tại');
+  await expect(page.getByText('Không tìm thấy món phù hợp.')).toBeVisible();
+  await expect(dishes).toBeDisabled();
+  await search.clear();
+  await expect(dishes).toHaveValue('Pho');
+  await expect(dishes.locator('option')).toHaveCount(101);
+});
+
 test('NV2-AI-009 | Cảnh báo khi AI có độ tin cậy thấp', async ({ page }) => {
   await mockPredict(page, result({
     do_tin_cay: 0.31,
@@ -121,7 +142,7 @@ test('NV2-AI-009 | Cảnh báo khi AI có độ tin cậy thấp', async ({ page
   }));
 
   await upload(page);
-  await expect(page.getByText(/Độ tin cậy thấp/)).toBeVisible();
+  await expect(page.getByText(/Điểm AI thấp/)).toBeVisible();
 });
 
 test('NV2-AI-010 | Món thiếu dữ liệu dinh dưỡng', async ({ page }) => {

@@ -50,11 +50,11 @@ header.bg-white button.bg-emerald-600:hover,
 main.fade button.bg-emerald-600.text-white:hover { background-color: #065f46; }
 main.fade .text-slate-400,
 footer .text-slate-400 { color: #475569; }
-header.bg-white .text-\\[10px\\],
-header.bg-white .text-\\[11px\\],
-header.bg-white + section .text-\\[10px\\],
-header.bg-white + section .text-\\[11px\\],
-main.fade .text-\\[10px\\],
-main.fade .text-\\[11px\\],
-footer .text-\\[10px\\],
-footer .text-\\[11px\\] { font-size: 12px; line-height: 1.25rem; }
+header.bg-white [class~="text-[10px]"],
+header.bg-white [class~="text-[11px]"],
+header.bg-white + section [class~="text-[10px]"],
+header.bg-white + section [class~="text-[11px]"],
+main.fade [class~="text-[10px]"],
+main.fade [class~="text-[11px]"],
+footer [class~="text-[10px]"],
+footer [class~="text-[11px]"] { font-size: 12px; line-height: 1.25rem; }

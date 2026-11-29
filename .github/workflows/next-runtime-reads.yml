@@ -6,6 +6,8 @@ on:
       - 'web/src/app/api/**'
       - 'web/src/context/AppContext.jsx'
       - 'web/next.config.mjs'
+      - 'web/package.json'
+      - 'web/package-lock.json'
       - 'web/scripts/test-runtime-read.mjs'
       - '.github/workflows/next-runtime-reads.yml'
   workflow_dispatch:

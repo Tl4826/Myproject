@@ -8,7 +8,7 @@
 - **Submission / production branch:** [`main`](https://github.com/Tl4826/Myproject/tree/main), confirmed by the project owner on 26 November 2026. GitHub's default branch is now `main`, verified through the repository API. The old `feature/web-vite` branch is preserved.
 - **Production:** https://nutrivn-myproject.vercel.app (GA4/Sentry configured); https://nutrivn-main.vercel.app (second deployment). Both deploy `main`.
 - **AI:** 100-class ONNX classifier (30 Vietnamese + 70 Food-101 classes), served by FastAPI, with a 50-class fallback.
-- **Web:** Next.js 14 App Router, React 18, Tailwind CSS; camera/upload, top-3 prediction review, diary, reports, About and Contact.
+- **Web:** Next.js App Router, React and Tailwind CSS support camera/upload, top-3 prediction review, diary, reports, About and Contact. Production metrics in this section describe the assessed release.
 - **Backend:** Vercel Node endpoints for email/social authentication and account-scoped diary; Neon PostgreSQL schema in `database/schema.sql`. Email credentials are checked server-side. New diary entries for verified email and social accounts use the server API; legacy email meals and some profile/report data remain device-local.
 - **Limitations:** Merged [PR #86](https://github.com/Tl4826/Myproject/pull/86) adds reference nutrition estimates for all 100 labels. These are recipe/serving estimates, not measurements from an image or laboratory data.
 
@@ -33,7 +33,9 @@ Evidence addresses the trial assessment of commit 5aa63d4. This is not a claim o
 
 ## Run the project locally
 
-Prerequisites: Python 3.11, Node.js 20+, and enough disk space for ONNX Runtime and the ONNX files. Run commands from the **repository root** unless stated otherwise.
+Use Python 3.11 and Node.js 22 or newer. Run commands from the repository root unless stated otherwise.
+
+To try login, scanning, diary and reports with synthetic data, run `npm --prefix web ci` and `npm --prefix web run dev:local`, then register a test account on `http://localhost:3000`. The mock keeps accounts and meals in memory for the duration of the process.
 
 ### 1. AI inference API
 
@@ -54,11 +56,12 @@ On first startup the API can reconstruct the 100-class model from checksum-verif
 ```bash
 cd web
 npm ci
-# Copy .env.example to .env.development.local and set NEXT_PUBLIC_API_URL=http://localhost:8000
-npm run dev
+# Configure only the image inference URL in .env.development.local.
+printf 'NEXT_PUBLIC_API_URL=http://localhost:8000\n' > .env.development.local
+npm run dev:local
 ```
 
-Open the URL printed by Next.js (normally http://localhost:3000). Start the real FastAPI service separately for AI inference. The optional `npm run dev:local` uses a local mock API for development and synthetic UI testing; it does not verify real credentials or production PostgreSQL.
+Open the URL printed by Next.js (normally http://localhost:3000). The browser sends images to the separately running FastAPI service and uses the mock for accounts and diary. Use a Vercel preview with the team's configured database to verify the full server integration.
 
 For a full backend deployment, configure the team-owned Neon database and authentication settings in Vercel, apply the schema through the team's database process, and keep secrets out of Git. Do not use real personal data for grading tests.
 
@@ -69,15 +72,17 @@ python ml/assemble_food100.py
 python ml/check_model_100.py
 python -m unittest discover -s ml/service -p 'test_food100_api.py' -v
 npm --prefix web ci
-npm --prefix web run build
+npm --prefix web run lint
+npm --prefix web run test:nutrition
+NEXT_STATIC_EXPORT=1 npm --prefix web run build
 ```
 
-These are test commands, not a claim that they have been executed successfully in this update. A teacher should run the local tests and verify a real-food photo end-to-end. Blank/non-food images are not meaningful evidence of recognition accuracy.
+The API tests check the ONNX artifact and inference response format. Use a labeled food photo to demonstrate recognition end to end.
 
 ## Project architecture
 
 ```text
-Browser (Next.js 14 / React)
+Browser (Next.js / React)
   | photo upload -> /api/predict -> FastAPI -> ONNX Runtime
   | email/social auth -> Node API -> Neon PostgreSQL
   | email/social diary -> /api/diary -> account-scoped PostgreSQL
@@ -106,7 +111,7 @@ Browser (Next.js 14 / React)
 | Google/Facebook authentication | Server API present; provider configuration and live sign-in must be verified |
 | PostgreSQL | Neon PostgreSQL [schema and ERD](docs/database-schema.md); the documented 28 Nov migration expanded the schema to seven tables; production authenticated diary CRUD passed in workflow 45799243828 |
 | Diary and reports | New diary entries use account-scoped API for email/social accounts; [two-browser mock regression](https://github.com/Tl4826/Myproject/actions/runs/45816701285) and [production sync, edit/delete and report regression](https://github.com/Tl4826/Myproject/actions/runs/45823545267) passed. Legacy meals and saved profile/report state remain device-local |
-| About/Contact | Public routes present; form delivery is not claimed without evidence |
+| About/Contact | Public routes present. Contact can copy a draft for the visitor to send through a listed channel. |
 | Responsive | [Report and screenshots](docs/RESPONSIVE_REPORT.md) record 18/18 cases at 375/768/1440px (team test) |
 | Lighthouse | [CI artifacts after fixes](https://github.com/Tl4826/Myproject/actions/runs/45816700702) and [production evidence](docs/evidence/TASK4_RESULTS.md) for landing, scan, diary and reports |
 | GA4 / Sentry | Configured on nutrivn-myproject; consent regression, GA4/Sentry dashboard screenshots and server diagnostic ingestion evidence retained in [Task 4 results](docs/evidence/TASK4_RESULTS.md) |

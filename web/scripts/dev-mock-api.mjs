@@ -97,6 +97,20 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, mode: 'local-dev-mock' });
     }
 
+    if (pathname === '/api/predict' && req.method === 'POST') {
+      req.resume();
+      return sendJson(res, 200, {
+        mon: 'pizza',
+        do_tin_cay: 0.92,
+        chac_chan: true,
+        top3: [
+          { mon: 'pizza', do_tin_cay: 0.92 },
+          { mon: 'sushi', do_tin_cay: 0.05 },
+          { mon: 'ramen', do_tin_cay: 0.03 },
+        ],
+      });
+    }
+
     if (pathname === '/api/email-auth') {
       if (req.method !== 'POST') {
         return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'POST' });

@@ -7,6 +7,47 @@ import GuideAccordion from '../../../components/GuideAccordion.jsx';
 import CameraCapture from '../../../components/CameraCapture.jsx';
 import { useApp } from '../../../context/AppContext.jsx';
 
+function normalizeDishName(name) {
+    return name.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+        .replace(/đ/g, 'd').replace(/[_\s]+/g, ' ').trim();
+}
+
+const dishOptions = FOOD_CLASSES.map(label => {
+    const name = NUTRITION[label]?.[0] || label.replace(/_/g, ' ');
+    return { label, name, searchText: normalizeDishName(`${name} ${label}`) };
+});
+
+function DishPicker({ selected, onSelect }) {
+    const [search, setSearch] = useState('');
+    const query = normalizeDishName(search);
+    const matches = dishOptions.filter(({ searchText }) => searchText.includes(query));
+    const selectedValue = matches.some(({ label }) => selected === label) ? selected : '';
+
+    return (
+        <div className="space-y-2">
+            <label className="block text-[11px] font-semibold text-slate-700">
+                Tìm tên món
+                <input type="search" value={search} onChange={e => setSearch(e.target.value)}
+                    className="mt-1 block w-full rounded-lg border border-slate-300 bg-white p-2 text-base" />
+            </label>
+            <label className="block text-[11px] font-semibold text-slate-700">
+                Không đúng? Chọn trong 100 món:
+                <select value={selectedValue} disabled={!matches.length}
+                    onChange={e => { if (e.target.value) onSelect(e.target.value); }}
+                    className="mt-1 block w-full rounded-lg border border-slate-300 bg-white p-2 text-base disabled:bg-slate-100">
+                    <option value="">-- Chọn tên món đúng --</option>
+                    {matches.map(({ label, name }) => (
+                        <option key={label} value={label}>{NUTRITION[label] ? `${name} (${label})` : name}</option>
+                    ))}
+                </select>
+            </label>
+            <p role="status" className="text-[11px] text-slate-600">
+                {query && (matches.length ? `${matches.length} món phù hợp` : 'Không tìm thấy món phù hợp.')}
+            </p>
+        </div>
+    );
+}
+
 export default function HomePage() {
     const {
         heroScanState, setHeroScanState, heroScannedDish, scanErr, sum, totalCal, targetCal,
@@ -38,12 +79,12 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
                 <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-20">
                     <GuideAccordion isOpen={isGuideOpen} onToggle={() => setIsGuideOpen(open => !open)} />
-                    <section className="bg-gradient-to-b from-emerald-600 to-emerald-700 text-white rounded-3xl p-5 shadow-lg space-y-4 border border-emerald-500">
+                    <section id="quet-mon-an" tabIndex={-1} aria-labelledby="quet-mon-an-title" className="scroll-mt-24 bg-gradient-to-b from-emerald-600 to-emerald-700 text-white rounded-3xl p-5 shadow-lg space-y-4 border border-emerald-500">
                 <div className="text-center space-y-1">
                     <span className="bg-white/20 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">
                         📸 TÍNH NĂNG CHÍNH
                     </span>
-                    <h3 className="text-xl font-black">QUÉT 100 MÓN ĂN BẰNG AI</h3>
+                    <h3 id="quet-mon-an-title" className="text-xl font-black">QUÉT 100 MÓN ĂN BẰNG AI</h3>
                     <p className="text-xs text-emerald-100">Chụp ảnh ngay trên ứng dụng hoặc chọn từ thư viện để AI nhận diện món ăn</p>
                 </div>
 
@@ -85,18 +126,7 @@ export default function HomePage() {
                                             </button>
                                         ))}
                                     </div>
-                                    <label className="block text-[11px] font-semibold text-slate-700">
-                                        Không đúng? Chọn trong 100 món:
-                                        <select value={FOOD_CLASSES.includes(heroScannedDish.label) ? heroScannedDish.label : ''} onChange={e => { if (e.target.value) chooseScannedDish(e.target.value); }}
-                                            className="mt-1 block w-full rounded-lg border border-slate-300 bg-white p-2 text-xs">
-                                            <option value="">-- Chọn tên món đúng --</option>
-                                            {FOOD_CLASSES.map(label => (
-                                                <option key={label} value={label}>
-                                                    {NUTRITION[label] ? `${NUTRITION[label][0]} (${label})` : label.replace(/_/g, ' ')}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </label>
+                                    <DishPicker selected={heroScannedDish.label} onSelect={chooseScannedDish} />
                                     {heroScannedDish.manuallySelected && (
                                         <div className="space-y-1">
                                             <p className="text-[10px] text-emerald-700 font-semibold">Đã dùng tên món bạn chọn thay cho dự đoán ban đầu của AI.</p>
@@ -253,7 +283,7 @@ export default function HomePage() {
                             <div className="text-[10px] font-bold text-slate-600">Cân nặng dự kiến hôm nay: ~{expectedW} kg</div>
                             {rp.capped && <p className="text-[10px] font-bold text-amber-600">⚠️ {plan.weeks} tuần là hơi nhanh. Mình đặt tối thiểu {rp.minWeeks} tuần để an toàn cho sức khỏe.</p>}
                             {rp.floored && <p className="text-[10px] font-bold text-amber-600">⚠️ Calo được giữ ở mức tối thiểu an toàn {rp.floor} kcal/ngày nên có thể chậm hơn dự kiến.</p>}
-                            {daysIn >= totalDays && <p className="text-[10px] font-black text-emerald-800">🏁 Lộ trình đã kết thúc. Bấm "Sửa thông tin" để cập nhật cân nặng và lập lộ trình mới.</p>}
+                            {daysIn >= totalDays && <p className="text-[10px] font-black text-emerald-800">🏁 Lộ trình đã kết thúc. Bấm “Sửa thông tin” để cập nhật cân nặng và lập lộ trình mới.</p>}
                         </div>
                     )}
 

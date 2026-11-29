@@ -87,7 +87,8 @@ app = FastAPI(title="Food recognition service")
 # set ALLOWED_ORIGINS=https://your-frontend.example for a separate Render API.
 allowed_origins = [
     origin.strip() for origin in os.environ.get(
-        "ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+        "ALLOWED_ORIGINS",
+        "http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173",
     ).split(",") if origin.strip()
 ]
 app.add_middleware(
