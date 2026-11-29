@@ -123,5 +123,15 @@
     "invalidImageStatus": 400,
     "syntheticPredictionTop3Valid": true
   },
-  "testScope": "AI calls used the deployed Worker and real Render service. Chromium auth and diary used isolated fixtures. This photo checks functionality for one sample."
+  "testScope": "AI calls used the deployed Worker and real Render service. Chromium auth and diary used isolated fixtures. This photo checks functionality for one sample.",
+  "interruptedIdleCheck": {
+    "productionCommit": "93dbab1294e7c294c1d662581d59b6ec2886b282",
+    "renderDeployId": "dep-dc629ru0tbcc73eopc00",
+    "renderDeployLiveAtUtc": "2026-11-29T13:13:44.923Z",
+    "robotsProbeAtUtc": "2026-11-29T13:17:14.072Z",
+    "robotsStatus": 404,
+    "robotsSource": "Uvicorn",
+    "uploadCount": 0,
+    "classification": "warm; idle verification stopped before photo selection"
+  }
 }
