@@ -26,7 +26,7 @@ jobs:
           LOCAL_API_PROXY: http://127.0.0.1:3001
           NEXT_PUBLIC_GA_ID: ''
           NEXT_PUBLIC_SENTRY_DSN: ''
-      - run: npm install --no-save --package-lock=false puppeteer@24
+      - run: npm install --no-save --package-lock=false puppeteer-core@25.19.0
       - name: Start isolated mock and production Next build
         run: |
           node scripts/dev-mock-api.mjs >/tmp/nv-mock.log 2>&1 &
@@ -39,12 +39,12 @@ jobs:
           exit 1
       - name: Verify two browser sessions and preserve local-only history
         run: |
-          node --input-type=module <<'JS'
-          import puppeteer from 'puppeteer';
+          CHROME_PATH="$(command -v google-chrome)" node --input-type=module <<'JS'
+          import puppeteer from 'puppeteer-core';
           import assert from 'node:assert/strict';
           const origin='http://127.0.0.1:3000';
           const email='sync@example.invalid',password='synthetic-local-test-only';
-          const browser=await puppeteer.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+          const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
           try{
             const a=await browser.newPage();
             await a.goto(origin+'/login',{waitUntil:'networkidle2'});
