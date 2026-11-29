@@ -62,7 +62,17 @@ for (const route of ['/login', '/dangki']) {
     const field = page.getByPlaceholder('Email');
     await expect(field).toBeVisible();
     const ratio = await field.evaluate(el => {
-      const rgb = color => color.match(/[\\d.]+/g).map(Number);
+      const rgb = color => {
+        // Chromium serializes these Tailwind sRGB colors as rgb()/rgba().
+        const match = /^rgba?\(\s*([0-9.]+)[,\s]+([0-9.]+)[,\s]+([0-9.]+)(?:\s*[,/]\s*([0-9.]+))?\s*\)$/i.exec(color);
+        if (!match) throw new Error('Unsupported CSS color: ' + color);
+        const channels = match.slice(1, 4).map(Number);
+        const alpha = match[4] === undefined ? 1 : Number(match[4]);
+        if (channels.some(c => !Number.isFinite(c) || c < 0 || c > 255) || !Number.isFinite(alpha) || alpha < 0 || alpha > 1) {
+          throw new Error('Invalid CSS color: ' + color);
+        }
+        return [...channels, alpha];
+      };
       const luminance = channels => channels.slice(0, 3).map(c => c / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4).reduce((a, c, i) => a + c * [.2126, .7152, .0722][i], 0);
       const bg = rgb(getComputedStyle(el).backgroundColor);
       const fg = rgb(getComputedStyle(el, '::placeholder').color);
