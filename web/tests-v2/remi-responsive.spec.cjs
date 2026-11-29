@@ -31,6 +31,7 @@ for (const width of [320, 375, 390, 768]) {
       expect(boxes[2].height).toBeGreaterThanOrEqual(44);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
       await expect(page.locator('footer a[href*="facebook.com"], footer a[href*="zalo.me"]')).toHaveCount(0);
+      await page.screenshot({ path: testInfo.outputPath('contact-after.png') });
       if (width < 768) {
         await expect(desktop).toBeHidden();
         await mobile.focus();
@@ -48,7 +49,7 @@ for (const width of [320, 375, 390, 768]) {
         await expect(mobile).toBeHidden();
         await expect(desktop).toBeVisible();
       }
-      await page.screenshot({ path: testInfo.outputPath('after.png') });
+
     });
   }
 }
