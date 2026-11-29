@@ -1,0 +1,37 @@
+name: Cloudflare and Render read-only acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cloudflare-readonly-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow
+      - name: Render AI smoke (read-only synthetic image)
+        run: python ml/service/smoke_test.py https://nutrivn-food100.onrender.com --expected-classes 100 --api-prefix ""
+      - name: Render auth health and unauthenticated rejection
+        run: |
+          curl --fail --max-time 90 https://nutrivn-auth-api.onrender.com/health | python -c 'import json,sys; x=json.load(sys.stdin); assert x["ok"] is True and x["databaseConfigured"] is True'
+          status=$(curl --max-time 90 -s -o /dev/null -w '%{http_code}' https://nutrivn-auth-api.onrender.com/api/diary)
+          test "$status" = 401
+      - name: Cloudflare page and anonymous runtime checks
+        run: |
+          base=https://myproject.tl04082006.workers.dev
+          for route in / /about /contact /home /diary /baocao; do
+            curl --fail --location --max-time 90 --output /dev/null "$base$route"
+            echo "PASS: $route responds"
+          done
+          status=$(curl --max-time 90 -s -o /dev/null -w '%{http_code}' "$base/api/next-diary")
+          test "$status" = 401
+      - name: Cloudflare inference through same-origin gateway
+        run: python ml/service/smoke_test.py https://myproject.tl04082006.workers.dev --expected-classes 100
