@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: ['https://nutrivn-myproject.vercel.app', 'https://nutrivn-main.vercel.app']
+        site: ['https://nutrivn-food100.onrender.com']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,7 +32,7 @@ jobs:
       - name: Check deployed Food100 health and inference
         env:
           BASE_URL: ${{ matrix.site }}
-        run: python ml/service/smoke_test.py "$BASE_URL" --expected-classes 100
+        run: python ml/service/smoke_test.py "$BASE_URL" --expected-classes 100 --api-prefix ""
 
   dependency-audit:
     runs-on: ubuntu-latest
