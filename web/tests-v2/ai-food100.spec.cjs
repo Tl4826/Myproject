@@ -50,6 +50,16 @@ async function mockPredict(page, data = result(), status = 200) {
   );
 }
 
+async function loginFromForm(page, email) {
+  await page.getByPlaceholder('Email').fill(email);
+  await page.getByPlaceholder('Mật khẩu').fill('Test123456');
+  await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+  await expect(page).toHaveURL(/\/home$/);
+
+  const skip = page.getByRole('button', { name: 'Để sau' });
+  if (await skip.isVisible()) await skip.click();
+}
+
 test.beforeEach(async ({ page }) => {
   // Chặn mọi yêu cầu tới các endpoint dùng chung của ứng dụng.
   await mockAuth(page);
@@ -64,19 +74,7 @@ test.beforeEach(async ({ page }) => {
   );
 
   await page.goto('/login');
-
-  await page.getByPlaceholder('Email').fill('ai-qa@example.com');
-  await page.getByPlaceholder('Mật khẩu').fill('Test123456');
-
-  await page.getByRole('button', {
-    name: 'Đăng nhập',
-    exact: true
-  }).click();
-
-  await expect(page).toHaveURL(/\/home$/);
-
-  const skip = page.getByRole('button', { name: 'Để sau' });
-  if (await skip.isVisible()) await skip.click();
+  await loginFromForm(page, 'ai-qa@example.com');
 });
 
 test('NV2-AI-001 | Hiển thị chức năng quét 100 món ăn', async ({ page }) => {
@@ -188,6 +186,31 @@ test('Kết quả sát điểm vẫn cần xác nhận khi chọn lại dự đo
   await upload(page);
   await expect(confirm).toBeVisible();
   await expect(save).toBeDisabled();
+});
+
+test('Đăng xuất huỷ lượt quét đang chờ trước khi đổi tài khoản', async ({ page }) => {
+  let holdPrediction;
+  const pendingRequest = new Promise(resolve => { holdPrediction = resolve; });
+  await page.route('**/predict', route => { holdPrediction(route.request()); });
+  await upload(page);
+  const firstRequest = await pendingRequest;
+  await expect(page.getByText('Đang nhận diện món ăn...')).toBeVisible();
+
+  await Promise.all([
+    page.waitForEvent('requestfailed', request => request === firstRequest),
+    page.getByRole('button', { name: /Đăng xuất/ }).click()
+  ]);
+
+  const landingLogin = page.getByRole('button', { name: '👤 Đăng nhập', exact: true });
+  await expect(landingLogin.or(page.getByPlaceholder('Email'))).toBeVisible();
+  if (await landingLogin.isVisible()) await landingLogin.click();
+  await loginFromForm(page, 'diary-a@example.com');
+  await expect(page.getByRole('heading', { name: /Xin chào, diary-a/ })).toBeVisible();
+  await expect(page.getByText('Chưa có ảnh được quét')).toBeVisible();
+
+  await mockPredict(page, result({ mon: 'sushi' }));
+  await upload(page);
+  await expect(page.getByText('Sushi', { exact: true })).toBeVisible();
 });
 
 test('NV2-AI-010 | Món thiếu dữ liệu dinh dưỡng', async ({ page }) => {

@@ -34,6 +34,7 @@ export function AppProvider({ children }) {
     }, [router]);
     const [heroScanState, setHeroScanState] = useState('idle');
     const [heroScannedDish, setHeroScannedDish] = useState(null);
+    const activeScanRef = useRef(null);
     const [isSavingMeal, setIsSavingMeal] = useState(false);
     const savingMealRef = useRef(false);
     const [scanErr, setScanErr] = useState('');
@@ -368,6 +369,8 @@ export function AppProvider({ children }) {
     };
 
     const resetScan = (state = 'idle') => {
+        activeScanRef.current?.abort();
+        activeScanRef.current = null;
         setHeroScanState(state);
         setHeroScannedDish(null);
         setScanCandidates([]);
@@ -759,18 +762,22 @@ export function AppProvider({ children }) {
         navigate('/home');
         if (!f.type.startsWith('image/') || f.size > 8e6) { setScanErr('Chỉ nhận file ảnh dưới 8MB'); return; }
         resetScan('scanning');
-        const thumb = await toThumb(f);
+        const scan = new AbortController();
+        activeScanRef.current = scan;
         try {
+            const thumb = await toThumb(f);
+            if (scan.signal.aborted) return;
             let d;
             if (USE_DEMO) {
                 await new Promise(r => setTimeout(r, 1200));
                 d = { mon: 'phobo', do_tin_cay: 0.92, chac_chan: true };
             } else {
                 const fd = new FormData(); fd.append(UPLOAD_FIELD, f);
-                const response = await fetch(API_URL + '/predict', { method: 'POST', body: fd });
+                const response = await fetch(API_URL + '/predict', { method: 'POST', body: fd, signal: scan.signal });
                 if (!response.ok) throw new Error('HTTP ' + response.status);
                 d = await response.json();
             }
+            if (scan.signal.aborted) return;
             if (typeof d?.mon !== 'string' || !d.mon) throw new Error('API trả về tên món không hợp lệ');
             const candidates = (Array.isArray(d.top3) ? d.top3 : [])
                 .filter(x => x && typeof x.mon === 'string' && Number.isFinite(Number(x.do_tin_cay)))
@@ -798,8 +805,11 @@ export function AppProvider({ children }) {
             });
             setHeroScanState('result');
         } catch (err) {
+            if (scan.signal.aborted) return;
             setScanErr('Không thể nhận diện ảnh: ' + err.message + '. Kiểm tra API tại ' + API_URL + '.');
             setHeroScanState('idle');
+        } finally {
+            if (activeScanRef.current === scan) activeScanRef.current = null;
         }
     };
 
