@@ -62,9 +62,11 @@ jobs:
         run: |
           npm ci
           npm run test:nutrition
-          npm run build -- --webpack
-          NEXT_STATIC_EXPORT=1 npm run build -- --webpack
-          NUTRIVN_RUNTIME_READS=1 npm run build -- --webpack
+          npm run build
+          rm -rf .next out
+          NEXT_STATIC_EXPORT=1 npm run build
+          rm -rf .next out
+          NUTRIVN_RUNTIME_READS=1 npm run build
       - name: Capture candidate audit
         if: always()
         working-directory: web
