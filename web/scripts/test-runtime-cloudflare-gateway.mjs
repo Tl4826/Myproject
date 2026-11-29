@@ -31,14 +31,15 @@ test('prediction replays the buffered upload after a Render startup 502', async 
     assert.deepEqual(await response.json(), {mon:'Pho'});
     assert.equal(requests.length, 3);
     const [initial, probe, retry] = requests;
-    assert.deepEqual(initial, retry);
+    assert.deepEqual({...initial, signal:undefined}, {...retry, signal:undefined});
     assert.equal(initial.url, 'https://nutrivn-food100.onrender.com/predict');
     assert.equal(initial.redirect, 'manual');
     assert.equal(new TextDecoder().decode(initial.body), multipartBody);
     assert.equal(probe.url, 'https://nutrivn-food100.onrender.com/health');
     assert.equal(probe.method, 'GET');
     assert.equal(probe.body, undefined);
-    assert.equal(probe.signal, initial.signal);
+    assert.notEqual(probe.signal, initial.signal);
+    assert.notEqual(retry.signal, initial.signal);
 });
 
 test('invalid uploads and auth writes are never replayed', async context => {
@@ -56,4 +57,41 @@ test('invalid uploads and auth writes are never replayed', async context => {
             assert.equal(calls, 1);
         });
     }
+});
+
+test('prediction retries a transient fetch error but waits for readiness JSON', async context => {
+    const calls = [];
+    const response = await request(context, 'predict', multipartType, multipartBody, async (url, options) => {
+        calls.push(options.method);
+        if (calls.length === 1) throw new TypeError('fetch failed');
+        if (calls.length === 2) return Response.json({ok:false});
+        if (calls.length === 3) return Response.json({ok:true});
+        return Response.json({mon:'Pho'});
+    });
+    assert.equal(response.status, 200);
+    assert.deepEqual(calls, ['POST','GET','GET','POST']);
+});
+
+test('overall abort budget stops retries with controlled AI 503', async context => {
+    const timeout = AbortSignal.timeout.bind(AbortSignal);
+    context.mock.method(AbortSignal, 'timeout', ms => timeout(ms === 90000 ? 20 : ms));
+    let calls = 0;
+    const response = await request(context, 'predict', multipartType, multipartBody, async () => {
+        calls++;
+        return new Response('starting', {status:503});
+    });
+    assert.equal(response.status, 503);
+    assert.equal(calls, 1);
+    assert.match((await response.json()).error, /đang khởi động/);
+});
+
+test('readiness redirect is never followed or replayed', async context => {
+    const calls = [];
+    const response = await request(context, 'predict', multipartType, multipartBody, async (url, options) => {
+        calls.push(options.method);
+        return calls.length === 1 ? new Response('starting', {status:502}) :
+            new Response(null, {status:302, headers:{Location:'https://example.invalid/'}});
+    });
+    assert.equal(response.status, 503);
+    assert.deepEqual(calls, ['POST','GET']);
 });
