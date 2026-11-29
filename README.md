@@ -6,10 +6,10 @@
 
 - **Repository:** https://github.com/Tl4826/Myproject
 - **Submission / production branch:** [`main`](https://github.com/Tl4826/Myproject/tree/main), confirmed by the project owner on 26 November 2026. GitHub's default branch is now `main`, verified through the repository API. The old `feature/web-vite` branch is preserved.
-- **Production:** https://nutrivn-myproject.vercel.app (GA4/Sentry configured); https://nutrivn-main.vercel.app (second deployment). Both deploy `main`.
+- **Current deployment:** Cloudflare Workers: https://myproject.tl04082006.workers.dev (production branch `main`). [Dashboard-confirmed Ready build of 915daa0](https://886b8ffd-myproject.tl04082006.workers.dev/). AI: https://nutrivn-food100.onrender.com; auth/diary: https://nutrivn-auth-api.onrender.com. Vercel projects were retired on 29 November. End-to-end acceptance on the new host remains pending.
 - **AI:** 100-class ONNX classifier (30 Vietnamese + 70 Food-101 classes), served by FastAPI, with a 50-class fallback.
 - **Web:** Next.js App Router, React and Tailwind CSS support camera/upload, top-3 prediction review, diary, reports, About and Contact. Production metrics in this section describe the assessed release.
-- **Backend:** Vercel Node endpoints for email/social authentication and account-scoped diary; Neon PostgreSQL schema in `database/schema.sql`. Email credentials are checked server-side. New diary entries for verified email and social accounts use the server API; legacy email meals and some profile/report data remain device-local.
+- **Backend:** Render Node endpoints for email/social authentication and account-scoped diary; Neon PostgreSQL schema in `database/schema.sql`. Email credentials are checked server-side. New diary entries for verified email and social accounts use the server API; legacy email meals and some profile/report data remain device-local.
 - **Limitations:** Merged [PR #86](https://github.com/Tl4826/Myproject/pull/86) adds reference nutrition estimates for all 100 labels. These are recipe/serving estimates, not measurements from an image or laboratory data.
 
 ## Grading evidence index — 29 November 2026
@@ -23,7 +23,7 @@ Evidence addresses the trial assessment of commit 5aa63d4. This is not a claim o
 | 1(d–e): Git workflow | [Issues](https://github.com/Tl4826/Myproject/issues), [PR history](https://github.com/Tl4826/Myproject/pulls?q=is%3Apr+is%3Amerged); historical contribution gaps cannot be retroactively erased. |
 | 2: UI and responsive | [Responsive report](docs/RESPONSIVE_REPORT.md); [production acceptance workflow](https://github.com/Tl4826/Myproject/actions/runs/46116160281). |
 | 3(a–b): PostgreSQL | [Schema/ERD](docs/database-schema.md), seven tables documented after migration, existing production account-scoped diary CRUD; profile/plan/report details are not all persisted by the UI. |
-| 3(c): Next.js dynamic data | The opt-in handler has HTTP and Chromium checks with two accounts using a local mock API. [PR #91](https://github.com/Tl4826/Myproject/pull/91) records a passing [CI run against the Neon-backed API](https://github.com/Tl4826/Myproject/actions/runs/46216367869) with Next.js running in the CI runner. Production serves the static export. Separate runtime deployment is tracked in [#70](https://github.com/Tl4826/Myproject/issues/70). |
+| 3(c): Next.js dynamic data | The opt-in handler has HTTP and Chromium checks with two accounts using a local mock API. [PR #91](https://github.com/Tl4826/Myproject/pull/91) records a passing [CI run against the Neon-backed API](https://github.com/Tl4826/Myproject/actions/runs/46216367869) with Next.js running in the CI runner. That run is historical evidence. Cloudflare now builds the runtime from main; the updated manual Render/Neon acceptance workflow is [here](.github/workflows/next-runtime-neon.yml). Live authenticated Worker acceptance remains tracked in [#70](https://github.com/Tl4826/Myproject/issues/70). |
 | 4(a): Lighthouse | [Production acceptance results](docs/evidence/TASK4_RESULTS.md#production-acceptance-recheck-and-sentry-dashboard--28-november-2026): authenticated /home mobile 90/100/96/100, desktop 100/100/100/100, in Performance/Accessibility/Best Practices/SEO order. |
 | 4(b): tracking/logging | [Final issue evidence](https://github.com/Tl4826/Myproject/issues/66#issuecomment-7246628548): closed issue, live public GA4 coverage, preview Sentry dashboard receipt and deterministic private-route exclusion [CI](https://github.com/Tl4826/Myproject/actions/runs/46182759631). Private routes are deliberately not tracked. |
 | 5: peer feedback | CaRảnh replied to NutriVN's review. The team has a draft to submit to Remi. [CaRảnh review and reply](https://github.com/letuanlocc/basic_web/issues/83) · [Remi draft](docs/feedback/REMI_OUTGOING_REVIEW.md) · [Received feedback and fixes](docs/PEER_FEEDBACK.md). |
@@ -61,9 +61,9 @@ printf 'NEXT_PUBLIC_API_URL=http://localhost:8000\n' > .env.development.local
 npm run dev:local
 ```
 
-Open the URL printed by Next.js (normally http://localhost:3000). The browser sends images to the separately running FastAPI service and uses the mock for accounts and diary. Use a Vercel preview with the team's configured database to verify the full server integration.
+Open the URL printed by Next.js (normally http://localhost:3000). The browser sends images to the separately running FastAPI service and uses the mock for accounts and diary. Use the team's Cloudflare/Render deployment with its configured database for server integration; see the cutover checklist.
 
-For a full backend deployment, configure the team-owned Neon database and authentication settings in Vercel, apply the schema through the team's database process, and keep secrets out of Git. Do not use real personal data for grading tests.
+For a full backend deployment, configure the team-owned Neon database and authentication settings in Render, apply the schema through the team's database process, and keep secrets out of Git. Do not use real personal data for grading tests.
 
 ### 3. Tests / grading checks
 
@@ -91,16 +91,18 @@ Browser (Next.js / React)
 ```
 
 - `web/` — Next.js App Router frontend.
-- `api/index.py`, `ml/service/` — Vercel FastAPI entry point and inference.
+- `ml/service/` and `deploy/cloudflare/food100.Dockerfile` — FastAPI inference on Render; `api/index.py` is the historical Vercel entry point.
 - `api/email-auth.js`, `api/social-auth.js`, `api/diary.js`, `database/` — Node endpoints, auth and PostgreSQL schema.
 - `ml/models_food100/`, `ml/models/` — Food100 model shards and Food50 fallback.
 - `docs/` — [project plan and milestones](docs/PROJECT_PLAN.md), verification reports and grading evidence, including [retrospective wireframes and route comparison](docs/WIREFRAMES.md).
 
 ## Deployment
 
-`vercel.json` builds the Next.js static export into `web/out` and routes the Python and Node APIs. The browser uses `NEXT_PUBLIC_API_URL=/api`. `.vercelignore` excludes documentation and local QA files from the deployment bundle without removing them from GitHub. Configure environment variables in Vercel, never in public commits.
+Cloudflare Workers builds the Next.js runtime with OpenNext (`web/wrangler.jsonc`, `web/open-next.config.ts`); same-origin `/api` routes proxy to two Render Free services. Keep `DATABASE_URL` and authentication secrets in Render runtime settings, never in public commits. See [deployment and acceptance checklist](docs/RENDER_CLOUDFLARE_CUTOVER.md). Historical Vercel evidence below refers to the previous release, not the new host.
 
 ## What is and is not integrated yet
+
+The test results in this table were recorded on earlier releases unless explicitly noted. They must not be presented as new Cloudflare acceptance results.
 
 | Component | State on main |
 |---|---|
@@ -114,7 +116,7 @@ Browser (Next.js / React)
 | About/Contact | Public routes present. Contact can copy a draft for the visitor to send through a listed channel. |
 | Responsive | [Report and screenshots](docs/RESPONSIVE_REPORT.md) record 18/18 cases at 375/768/1440px (team test) |
 | Lighthouse | [CI artifacts after fixes](https://github.com/Tl4826/Myproject/actions/runs/45816700702) and [production evidence](docs/evidence/TASK4_RESULTS.md) for landing, scan, diary and reports |
-| GA4 / Sentry | Configured on nutrivn-myproject; consent regression, GA4/Sentry dashboard screenshots and server diagnostic ingestion evidence retained in [Task 4 results](docs/evidence/TASK4_RESULTS.md) |
+| GA4 / Sentry | Historical Vercel configuration; consent regression, GA4/Sentry dashboard screenshots and server diagnostic ingestion evidence retained in [Task 4 results](docs/evidence/TASK4_RESULTS.md) |
 
 Production GET checks on 26 November returned HTTP 200 and route-specific titles for `/`, `/about`, `/contact`, `/home`, `/diary`, `/baocao`. Both production deployments at 4b46f73 also returned healthy Food100 status. Authenticated tests are recorded separately. See [Task 4 verification guidance](docs/TASK4_OBSERVABILITY.md) and [Issue #42](https://github.com/Tl4826/Myproject/issues/42) for review follow-up.
 
@@ -136,7 +138,7 @@ Bảng dẫn đến commit, PR và kết quả kiểm thử để đối chiếu
 
 | Thành viên | Phần việc đã thực hiện | Bằng chứng trên GitHub |
 |---|---|---|
-| Lê Hoàng Thanh | Mô hình Food100, dịch vụ nhận diện, số liệu đánh giá và kiểm tra triển khai. | [Food100 và dữ liệu dinh dưỡng #86](https://github.com/Tl4826/Myproject/pull/86) · [Kiểm tra Sentry #85](https://github.com/Tl4826/Myproject/pull/85) · [Đánh giá ảnh thật và hoàn thiện luồng quét #94 (draft)](https://github.com/Tl4826/Myproject/pull/94) |
+| Lê Hoàng Thanh | Mô hình Food100, dịch vụ nhận diện, số liệu đánh giá và kiểm tra triển khai. | [Food100 và dữ liệu dinh dưỡng #86](https://github.com/Tl4826/Myproject/pull/86) · [Kiểm tra Sentry #85](https://github.com/Tl4826/Myproject/pull/85) · [Đánh giá ảnh thật và hoàn thiện luồng quét #94 (merged)](https://github.com/Tl4826/Myproject/pull/94) |
 | Võ Quốc Huy | Chuyển giao diện sang Next.js, xử lý phản hồi UI/UX và chặn lưu trùng món. | [Chuyển route sang Next.js](https://github.com/Tl4826/Myproject/commit/e0fe039) · [Sửa luồng xác thực theo góp ý #44](https://github.com/Tl4826/Myproject/pull/44) · [Sửa lỗi lưu trùng và kiểm thử lại #81](https://github.com/Tl4826/Myproject/pull/81) |
 | Mai Tuấn Anh | Backend và xác thực, sơ đồ ERD, cập nhật tài liệu lược đồ PostgreSQL. | [Backend #18](https://github.com/Tl4826/Myproject/pull/18) · [Commit ERD và lược đồ](https://github.com/Tl4826/Myproject/commit/bd7ea82) · [Cập nhật ERD hồ sơ và lộ trình #82 (đang review)](https://github.com/Tl4826/Myproject/pull/82) |
 | Trần Văn Hồng | Bộ Playwright, tổng hợp kết quả QA và phát hiện lỗi lưu trùng REL-004. | [Bộ 60 ca kiểm thử](https://github.com/Tl4826/Myproject/commit/e9859d3) · [Bộ 28 ca kiểm thử chất lượng](https://github.com/Tl4826/Myproject/commit/bb20fbf) · [Báo cáo 100 ca và REL-004 #61 (đang review)](https://github.com/Tl4826/Myproject/pull/61) |
