@@ -21,6 +21,16 @@
 
 Xem thêm toàn bộ 24 ảnh responsive (`375 / 768 / 1440px`) tại [docs/RESPONSIVE_REPORT.md](docs/RESPONSIVE_REPORT.md), ảnh GA4/Sentry tại [docs/evidence/TASK4_RESULTS.md](docs/evidence/TASK4_RESULTS.md) và ảnh trước/sau góp ý UI/UX tại [docs/PEER_FEEDBACK.md](docs/PEER_FEEDBACK.md).
 
+## Thiết kế giao diện (UI/UX Wireframe)
+
+Dự án NutriVN có tài liệu wireframe phục vụ việc tham khảo và đối chiếu với giao diện đã triển khai.
+
+- **Figma:** [Xem thiết kế Wireframe NutriVN](https://www.figma.com/design/cZsRVbZBavni4SDBq9lzk3/NutriVN-%E2%80%94-Wireframes--Myproject-?node-id=0-1)
+- **Tài liệu:** [Wireframe và đối chiếu giao diện](docs/WIREFRAMES.md)
+- **Hình ảnh minh chứng:** [Thư mục Wireframes](docs/wireframes/)
+
+Các thiết kế được sử dụng làm tài liệu tham khảo để rà soát cấu trúc giao diện, không mặc nhiên chứng minh việc thiết kế đã hoàn thành trước giai đoạn phát triển.
+
 ## Final submission evidence (29 November 2026)
 
 - **Repository:** https://github.com/Tl4826/Myproject
