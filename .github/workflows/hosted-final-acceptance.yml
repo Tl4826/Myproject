@@ -1,0 +1,76 @@
+name: Hosted final acceptance (read-only)
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/hosted-final-acceptance.yml'
+      - 'web/scripts/verify-hosted-public.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: hosted-final-acceptance
+  cancel-in-progress: false
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow
+      - name: First inference via Worker (no prior health request)
+        run: |
+          python - <<'PY'
+          import datetime, io, json, time
+          from PIL import Image
+          from ml.service.smoke_test import multipart_image, request, validate_prediction_response
+          from pathlib import Path
+
+          labels = json.loads(Path("ml/models_food100/classes.json").read_text())["classes"]
+          assert len(labels) == 100 and len(set(labels)) == 100
+          buf = io.BytesIO()
+          Image.new("RGB", (224, 224), (120, 170, 80)).save(buf, format="PNG")
+          body, mime = multipart_image(buf.getvalue())
+          started = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          begin = time.monotonic()
+          report = {"started_utc": started, "target": "Cloudflare /api/predict", "classification": "cold state unconfirmed"}
+          try:
+              status, data = request("https://myproject.tl04082006.workers.dev/api/predict", body, mime)
+              report.update(http_status=status, elapsed_seconds=round(time.monotonic()-begin, 3))
+              validate_prediction_response(status, data, labels)
+              report["top3_valid"] = True
+          except Exception as error:
+              report.update(top3_valid=False, failure_type=type(error).__name__, elapsed_seconds=round(time.monotonic()-begin, 3))
+              raise
+          finally:
+              Path("hosted-evidence").mkdir(exist_ok=True)
+              Path("hosted-evidence/first-inference.json").write_text(json.dumps(report, indent=2))
+              print(json.dumps(report))
+          PY
+      - name: Subsequent health and inference smoke
+        if: always()
+        run: python ml/service/smoke_test.py https://myproject.tl04082006.workers.dev --expected-classes 100
+      - uses: actions/setup-node@v4
+        if: always()
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install frontend test dependencies
+        if: always()
+        run: npm --prefix web ci
+      - name: Install Chromium
+        if: always()
+        run: cd web && npx playwright install --with-deps chromium
+      - name: Verify deployed public UI and consent availability
+        if: always()
+        run: node web/scripts/verify-hosted-public.mjs
+      - name: Retain sanitized evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-final-acceptance
+          path: hosted-evidence
+          if-no-files-found: warn
