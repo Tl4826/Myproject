@@ -56,6 +56,15 @@ Chạy kiểm thử trực tiếp trên bản build production Next.js (`next bu
 | **5** | Lộ dòng chữ tiến độ nội bộ về cấu hình OAuth trên giao diện người dùng | **Chấp nhận & đã sửa** trong `AuthForm.jsx`: xóa câu thông báo tiến độ cấu hình OAuth khỏi màn hình đăng nhập/đăng ký. |
 | **6** | Trang Liên hệ chưa có form gửi mail trực tiếp và hiện Zalo/Facebook cá nhân | **Chấp nhận một phần:** gỡ SĐT Zalo và Facebook cá nhân khỏi `contact/page.jsx`, thay email chưa xác minh bằng email thật (`huyvodtrai12345@gmail.com`) kèm kênh GitHub Repository & GitHub liên hệ (`Huysadboy2610`). Phần form gửi email qua SMTP nằm ngoài phạm vi bản nộp cuối kỳ nên giữ nguyên cơ chế soạn & sao chép bản nháp. |
 
+### Kiểm tra bổ sung sau PR #101
+
+- Nhánh `fix/remi-responsive-followup`: chuyển điều hướng công khai sang menu thu gọn dưới 768px, giữ nút Đăng nhập/Vào ứng dụng riêng trên hàng đầu; điều hướng desktop giữ đủ ba liên kết. Menu dùng `details/summary` hỗ trợ bàn phím và đóng khi chọn trang.
+- Gỡ liên kết Facebook/Zalo cá nhân còn sót tại cả footer công khai và footer sau đăng nhập; giữ liên kết repository và trang Liên hệ. Form liên hệ tiếp tục chỉ soạn/sao chép bản nháp, không gửi email tự động.
+- Đổi nền input auth thành màu slate-900 đục và placeholder slate-300 để tránh phụ thuộc màu gradient phía sau.
+- Thêm 10 ca Playwright vào `web/tests-v2/remi-responsive.spec.cjs`: 8 ca header (320, 375, 390, 768px × 2 trạng thái phiên giả lập), 2 ca contrast (login/đăng ký, tối thiểu 4.5:1). Các ca kiểm tra bounding boxes, không tràn ngang, menu bằng bàn phím, liên kết footer và tạo ảnh thực tế tại thư mục test-results-v2.
+- Chạy tại thư mục `web`: `npm ci`, `npx playwright install chromium`, `npx playwright test --config=playwright.v2.config.cjs remi-responsive.spec.cjs`.
+- Trạng thái lần chạy bổ sung: xem GitHub Actions của PR follow-up; chưa ghi nhận PASS cho đến khi chạy thật. Ảnh sau sửa do Playwright sinh khi chạy; ảnh trước sửa tham chiếu góp ý #100, không dùng ảnh giả lập làm minh chứng production.
+
 ---
 
 ## 5. Góp ý nhóm NutriVN gửi sang nhóm khác (Task 5a)
