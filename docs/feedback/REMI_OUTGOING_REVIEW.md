@@ -1,6 +1,6 @@
 # Góp ý UI/UX cho nhóm 2 — Remi (Task 5a)
 
-Ngày 28/11/2026. Review mã nguồn với hỗ trợ AI; chưa kiểm thử trực tiếp trên trình duyệt. Repo: [Project_Remi](https://github.com/Kaiser-2504/Project_Remi), xác định nhóm qua [góp ý #42](https://github.com/Tl4826/Myproject/issues/42). Đã thử đăng issue tại repo nhóm 2 nhưng GitHub integration trả HTTP 403; **chưa gửi thành công, chưa có phản hồi**. Thành viên nhóm cần mở issue thật, ghi link và phản hồi tại đây.
+Ngày soạn: 28/11/2026; **đã đăng Issue thực tế ngày 29/11/2026** tại [Project_Remi — Issue #76](https://github.com/Kaiser-2504/Project_Remi/issues/76) (trước đó GitHub integration trả HTTP 403 nên thành viên nhóm đã mở Issue trực tiếp trên GitHub). Review mã nguồn với hỗ trợ AI; chưa kiểm thử trực tiếp trên trình duyệt. Repo: [Project_Remi](https://github.com/Kaiser-2504/Project_Remi), xác định nhóm qua [góp ý #42](https://github.com/Tl4826/Myproject/issues/42). **Trạng thái:** đã gửi Issue `#76`, đang chờ phản hồi từ nhóm Remi (cập nhật phản hồi tại đây khi nhóm trả lời).
 
 ## Ưu điểm
 - SiteNav có aria-current và điều hướng responsive; NeedLogin có hướng dẫn.

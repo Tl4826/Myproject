@@ -25,25 +25,25 @@ To resolve the trial grading note (*"Milestone chưa đặt hạn"*), all five s
 | **Tích hợp AI Food50/Food100, Camera & Vite/React** | 07 Nov – 16 Nov 2026 | `2026-11-16` | Vite + React + Tailwind migration, BMI/calorie plan & 7-day reports, Food50 ONNX & Food100 training, in-app camera (`PR #8`, `#10`, `#12`, `#13`) | Closed |
 | **Backend xác thực, Neon PostgreSQL & Kiểm thử Playwright** | 17 Nov – 24 Nov 2026 | `2026-11-24` | Neon PostgreSQL schema (`database/schema.sql`), HttpOnly cookie auth, account-isolated diary CRUD, Playwright v2 & security QA (`PR #18`, `#20`, `#22`, `#29`) | Closed |
 | **Chuyển sang Next.js, Responsive, Observability & Đồng bộ Nhật ký** | 25 Nov – 26 Nov 2026 | `2026-11-26` | Next.js 14 App Router migration, `/about` & `/contact`, responsive 375/768/1440px, GA4/Sentry opt-in, Lighthouse CI, ERD, Issue `#38` fixes & cloud diary sync (`PR #33`, `#34`, `#44`, `#54`; Issues `#32`, `#35`–`#38`) | Closed |
-| **Khắc phục góp ý đánh giá & Chốt bản nộp cuối kỳ** | 27 Nov – 29 Nov 2026 | `2026-11-29` | Wireframes (`PR #63`), project plan & milestone due dates (`PR #65`, Issue `#77`), diagnostic context (`PR #67`), extended DB schema (`PR #69`), Next.js runtime reads (`PR #71`), `/home` Lighthouse (`PR #73`), final verification | Open |
+| **Khắc phục góp ý đánh giá & Chốt bản nộp cuối kỳ** | 27 Nov – 29 Nov 2026 | `2026-11-29` | Wireframes (`PR #63`), project plan & milestone due dates (`PR #65`, `#78`, Issue `#77`), diagnostic context & Sentry (`PR #67`, `#85`), extended DB schema (`PR #69`), Next.js runtime reads (`PR #71`), `/home` Lighthouse (`PR #73`), REL-004 duplicate-meal fix (`PR #81`), Food100 nutrition coverage (`PR #86`), evidence reconciliation (`PR #90`), Food100 real-photo evaluation & Next.js 16.4.6 upgrade (`PR #94`), Cloudflare Workers + Render Free cutover, preserved QA reports from `PR #61` | Open (final acceptance pending) |
 
 ## Team responsibilities
 
-- **Lê Hoàng Thanh:** AI models (`Food50`/`Food100` ONNX), FastAPI inference, Vercel deployment, observability & verification workflows.
-- **Võ Quốc Huy:** Frontend UI/UX (Vite → Next.js App Router), responsive layout, nutrition lookup, project plan/milestone synchronization & Next.js server-side data integration.
+- **Lê Hoàng Thanh:** AI models (`Food50`/`Food100` ONNX), FastAPI inference, Cloudflare Workers & Render Free deployment (retired Vercel on 29 Nov), observability & verification workflows.
+- **Võ Quốc Huy:** Frontend UI/UX (Vite → Next.js App Router), responsive layout, nutrition lookup, peer feedback UI fixes (`#38`), REL-004 duplicate-meal fix (`#81`), project plan/milestone synchronization & Next.js runtime verification.
 - **Mai Tuấn Anh:** Backend Node APIs, Neon PostgreSQL schema & ERD, authentication and account-scoped storage.
-- **Trần Văn Hồng:** Wireframes, Playwright v2 / security QA suites, test reports, issue tracking & peer feedback.
+- **Trần Văn Hồng:** Wireframes, Playwright v2 (60+28 cases) & security QA suites, 100-case QA report (`PR #61`), bug reports (`REL-004`, `DATA-005`), issue tracking & peer feedback.
 
 ## Remaining targets before final submission (29 Nov 2026)
 
-| Target (Vietnam time) | Proposed owner | Acceptance criteria |
-|---|---|---|
-| 28 Nov 12:00 | Huy + Hồng | Review wireframes against responsive screenshots and add genuine original artifacts if available |
-| 28 Nov 15:00 | Thanh | Validate Lighthouse /home and link actual reports; review GA4/Sentry scope |
-| 28 Nov 17:00 | Hồng + team | Send Remi peer feedback, link actual issue; set GitHub milestone due dates; record actual meeting decisions |
-| 29 Nov 12:00 | Tuấn Anh | Review profile/plan/report schema and migration, validate account isolation with synthetic tests |
-| 29 Nov 18:00 | Thanh + Huy | Review Next.js server route approach and deployment compatibility; build and verify two dynamic pages |
-| Before official deadline | All | Review PRs, confirm CI and deployment, complete real demo and evidence index |
+| Target (Vietnam time) | Proposed owner | Acceptance criteria | Status (29 Nov 2026) |
+|---|---|---|---|
+| 28 Nov 12:00 | Huy + Hồng | Review wireframes against responsive screenshots and add genuine original artifacts if available | Retrospective wireframes linked (`PR #63`); responsive rechecked 24/24 on Next.js 16.4.6; no earlier pre-code sketches on record |
+| 28 Nov 15:00 | Thanh | Validate Lighthouse /home and link actual reports; review GA4/Sentry scope | Completed on assessed release (`PR #73`, `#85`, Issue `#66` closed); re-capture on Cloudflare host pending |
+| 28 Nov 17:00 | Hồng + team | Send Remi peer feedback, link actual issue; set GitHub milestone due dates; record actual meeting decisions | Milestone due dates synced (`PR #78`, `#77` closed); Remi peer feedback submitted at [Project_Remi#76](https://github.com/Kaiser-2504/Project_Remi/issues/76) on 29 Nov (awaiting Remi reply) |
+| 29 Nov 12:00 | Tuấn Anh | Review profile/plan/report schema and migration, validate account isolation with synthetic tests | Migration applied & Neon 7-table catalog verified (`PR #69`); PR `#82` ERD/UI integration pending confirmation |
+| 29 Nov 18:00 | Thanh + Huy | Review Next.js server route approach and deployment compatibility; build and verify two dynamic pages | Cloudflare Workers runtime + Render Free configured on `main`; local Next.js 16.4.6 runtime HTTP + Chromium two-account tests passed; live Cloudflare authenticated acceptance tracked in `#70` |
+| Before official deadline | All | Review PRs, confirm CI and deployment, complete real demo and evidence index | In progress — confirm official instructor deadline, run live Cloudflare/Render acceptance workflows, and record Remi's reply to `#76` if received |
 
 These are suggested targets, not historical deadlines or a claim of the instructor's submission date. If official deadline is earlier, prioritize low-risk evidence and communicate scope honestly.
 
