@@ -36,3 +36,5 @@ erDiagram
 ```
 
 CI applies the [metadata migration](../database/migrations/002_account_metadata.sql) twice in disposable PostgreSQL and checks uniqueness, foreign keys, report bounds and cascading deletion with synthetic records. RLS is enabled without public policies. App queries still need authenticated ownership checks. The 28 November Neon catalog check confirmed seven public tables, RLS on all three new tables and 14 constraints across those tables. The root MySQL prototype has been removed from the current source tree. User profiles, plans and saved reports still need API and UI integration for account synchronization. [PostgreSQL CI](https://github.com/Tl4826/Myproject/actions/runs/46050197751).
+
+On 29 November, an empty Neon PostgreSQL 17 QA database was initialized from [the base schema](../database/schema.sql) and the metadata migration. Its catalog listed seven public tables. The migration was applied a second time and the [SQL assertions](../database/migrations/test_002.sql) passed with synthetic rows. The same transaction cleaned up the test accounts and confirmed that zero remained.
