@@ -50,17 +50,21 @@ function DishPicker({ selected, onSelect }) {
 
 export default function HomePage() {
     const {
-        heroScanState, setHeroScanState, heroScannedDish, scanErr, sum, totalCal, targetCal,
+        heroScanState, heroScannedDish, resetScan, scanErr, sum, totalCal, targetCal,
         remainingCal, progress, calorieStatus, notify, isLoggedIn, userEmail, isGuideOpen,
         setIsGuideOpen, profile, plan, planTw, setPlanTw, planWk, setPlanWk, planErr, setPlanErr,
         editPlan, setEditPlan, water, setWater, workoutDone, setWorkoutDone, rp, pbmi,
         todayWorkout, dishes, daysIn, totalDays, planPct, expectedW, openProfile, savePlan,
         handleFile, scanImage, addMeal, isSavingMeal, scanCandidates, scanCorrections, scanCorrectionSaved,
-        chooseScannedDish, saveScanCorrection, exportScanCorrections, clearScanCorrections,
+        chooseScannedDish, confirmScannedDish, saveScanCorrection, exportScanCorrections, clearScanCorrections,
     } = useApp();
     const [cameraOpen, setCameraOpen] = useState(false);
     const savedScanRef = useRef(null);
     const savingSuggestionRef = useRef(false);
+    const needsScanConfirmation = heroScannedDish?.confirmationReason && !heroScannedDish.manuallySelected;
+    const awaitingScanConfirmation = Boolean(needsScanConfirmation && !heroScannedDish.confirmed);
+    const scanSaveBlocked = isSavingMeal || awaitingScanConfirmation;
+    const scanBusy = heroScanState === 'scanning' || isSavingMeal;
 
     const useCameraPhoto = file => {
         setCameraOpen(false);
@@ -141,18 +145,36 @@ export default function HomePage() {
                             {heroScannedDish.hasNutrition
                                 ? <p className="text-[10px] text-amber-700 font-semibold">Dinh dưỡng là ước tính theo khẩu phần tham khảo (không đo từ ảnh); cần đối chiếu khẩu phần thực tế.</p>
                                 : <p className="text-[10px] text-amber-700 font-bold">Chưa có dữ liệu dinh dưỡng cho món này. Bạn vẫn có thể lưu tên món vào nhật ký; món chưa được tính vào tổng kcal.</p>}
-                            {!heroScannedDish.sure && !heroScannedDish.manuallySelected && <p className="text-[10px] font-bold text-amber-600">⚠️ Điểm AI thấp; hãy chụp lại hoặc chọn món đúng.</p>}
+                            {needsScanConfirmation && (
+                                <div className="space-y-1.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                                    <p role="status">
+                                        {heroScannedDish.confirmed ? 'Đã xác nhận món.' : (
+                                            <>
+                                                {heroScannedDish.confirmationReason === 'top_two_close'
+                                                    ? 'Hai dự đoán AI đứng đầu có điểm gần nhau.' : 'Điểm AI thấp.'}
+                                                {' '}Xác nhận đúng món hoặc chọn món khác trước khi lưu.
+                                            </>
+                                        )}
+                                    </p>
+                                    {awaitingScanConfirmation && (
+                                        <button type="button" onClick={confirmScannedDish}
+                                            className="min-h-11 rounded-lg border border-amber-700 bg-white px-3 font-bold hover:bg-amber-100">
+                                            Xác nhận đúng món
+                                        </button>
+                                    )}
+                                </div>
+                            )}
                             <p className="text-xs text-slate-600">Khi lưu, tên món và dữ liệu nhật ký được lưu theo tài khoản trên máy chủ; ảnh không được lưu vào nhật ký.</p>
                             {(
                                 <button
                                     type="button"
-                                    disabled={isSavingMeal}
+                                    disabled={scanSaveBlocked}
                                     onClick={async () => {
-                                        if (isSavingMeal || savedScanRef.current === heroScannedDish) return;
+                                        if (scanSaveBlocked || savedScanRef.current === heroScannedDish) return;
                                         savedScanRef.current = heroScannedDish;
                                         const added = await addMeal(heroScannedDish);
                                         if (added) {
-                                            setHeroScanState('idle');
+                                            resetScan();
                                             notify('Đã thêm vào nhật ký');
                                         } else {
                                             savedScanRef.current = null;
@@ -162,6 +184,10 @@ export default function HomePage() {
                                     {heroScannedDish.hasNutrition ? 'LƯU ƯỚC TÍNH VÀO NHẬT KÝ' : 'LƯU TÊN MÓN VÀO NHẬT KÝ'}
                                 </button>
                             )}
+                            <button type="button" onClick={() => resetScan()} disabled={isSavingMeal}
+                                className="min-h-11 px-2 text-xs font-bold text-slate-600 underline hover:text-slate-900 disabled:opacity-60">
+                                Bỏ kết quả
+                            </button>
                         </div>
                     )}
                     {scanErr && heroScanState === 'idle' && <p className="text-[10px] font-bold text-rose-600 text-center px-2">{scanErr}</p>}
@@ -179,13 +205,13 @@ export default function HomePage() {
                 </div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <button type="button" onClick={() => setCameraOpen(true)}
-                        disabled={heroScanState === 'scanning'}
+                        disabled={scanBusy}
                         className="min-h-12 rounded-2xl bg-white px-4 py-3 text-sm font-black text-emerald-800 shadow-md hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-60">
                         📷 CHỤP ẢNH MÓN ĂN
                     </button>
-                    <label className={`min-h-12 rounded-2xl bg-emerald-800/80 px-4 py-3 text-center text-sm font-black text-white shadow-md hover:bg-emerald-900 ${heroScanState === 'scanning' ? 'pointer-events-none opacity-60' : 'cursor-pointer'}`}>
+                    <label className={`min-h-12 rounded-2xl bg-emerald-800/80 px-4 py-3 text-center text-sm font-black text-white shadow-md hover:bg-emerald-900 ${scanBusy ? 'pointer-events-none opacity-60' : 'cursor-pointer'}`}>
                         🖼️ CHỌN ẢNH TỪ THƯ VIỆN
-                        <input type="file" accept="image/*" onChange={handleFile} disabled={heroScanState === 'scanning'} className="sr-only" aria-label="Chọn ảnh món ăn từ thư viện" />
+                        <input type="file" accept="image/*" onChange={handleFile} disabled={scanBusy} className="sr-only" aria-label="Chọn ảnh món ăn từ thư viện" />
                     </label>
                 </div>
             </section>
