@@ -10,26 +10,62 @@ const reply = (status, error) => Response.json({error}, {status, headers:{'Cache
 const aiRetryDelays = [0, 2000, 4000, 8000, 12000, 12000, 12000, 12000, 12000];
 const transientAiStatuses = new Set([502, 503, 504]);
 
+// Keep the existing end-to-end budget; a single slow Render response must
+// not consume it before readiness polling can start.
+const aiAttemptTimeout = { GET:10000, POST:25000 };
+const transientFetchError = err => ['TimeoutError','AbortError','TypeError'].includes(err?.name);
+const starting = () => reply(503, 'Dịch vụ nhận diện đang khởi động. Vui lòng thử lại.');
+
+async function aiFetch(target, options) {
+    const signal = AbortSignal.any([options.signal, AbortSignal.timeout(aiAttemptTimeout[options.method])]);
+    try {
+        return await fetch(target, {...options, signal});
+    } catch (err) {
+        if (options.signal.aborted || transientFetchError(err)) return null;
+        throw err;
+    }
+}
+
 async function fetchFood100(target, options) {
-    // Render Free can return a 502 immediately while it starts the service.
-    // The multipart body is already buffered, and prediction never writes diary data.
+    // Prediction is read-only and its multipart body is already buffered.
+    // Keep retries scoped to AI; never replay auth or diary traffic.
     for (const delay of aiRetryDelays) {
+        if (options.signal.aborted) break;
         if (delay) {
-            await wait(delay, undefined, {signal:options.signal});
+            try {
+                await wait(delay, undefined, {signal:options.signal});
+            } catch (err) {
+                if (options.signal.aborted) break;
+                throw err;
+            }
             if (options.method === 'POST') {
-                const health = await fetch(new URL('/health', target), {
+                const health = await aiFetch(new URL('/health', target), {
                     method:'GET', redirect:options.redirect, cache:options.cache, signal:options.signal
                 });
-                const ready = health.ok && health.headers.get('content-type')?.includes('application/json');
-                await health.body?.cancel();
+                if (!health) continue;
+                if (health.status >= 300 && health.status < 400) {
+                    await health.body?.cancel();
+                    throw new Error('Unexpected upstream redirect');
+                }
+                let ready = false;
+                if (health.ok && health.headers.get('content-type')?.includes('application/json')) {
+                    try { ready = (await health.json())?.ok === true; }
+                    catch (err) {
+                        if (!(err instanceof SyntaxError) && !transientFetchError(err)) throw err;
+                    }
+                } else {
+                    await health.body?.cancel();
+                }
                 if (!ready) continue;
             }
         }
-        const response = await fetch(target, options);
+        if (options.signal.aborted) break;
+        const response = await aiFetch(target, options);
+        if (!response) continue;
         if (!transientAiStatuses.has(response.status)) return response;
         await response.body?.cancel();
     }
-    return reply(503, 'Dịch vụ nhận diện đang khởi động. Vui lòng thử lại.');
+    return starting();
 }
 
 async function gateway(req, context) {
