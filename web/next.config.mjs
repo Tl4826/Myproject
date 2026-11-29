@@ -24,7 +24,10 @@ const nextConfig = {
   ...(isStaticExport ? { output: 'export' } : {}),
   // Runtime handlers use a distinct extension; keep existing production static export unchanged.
   ...(runtimeReads ? { pageExtensions: ['runtime.js', 'jsx', 'js', 'ts', 'tsx'] } : {}),
-  env: { NEXT_PUBLIC_NUTRIVN_RUNTIME_READS: runtimeReads ? '1' : '0' },
+  env: {
+    NEXT_PUBLIC_NUTRIVN_RUNTIME_READS: runtimeReads ? '1' : '0',
+    NEXT_PUBLIC_NUTRIVN_FOOD100_READINESS: runtimeReads && process.env.NUTRIVN_HOSTING === 'cloudflare' ? '1' : '0',
+  },
   ...(rewrites ? { async rewrites() { return rewrites; } } : {}),
   images: {
     unoptimized: true,

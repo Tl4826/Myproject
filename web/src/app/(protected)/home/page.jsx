@@ -64,7 +64,8 @@ export default function HomePage() {
     const needsScanConfirmation = heroScannedDish?.confirmationReason && !heroScannedDish.manuallySelected;
     const awaitingScanConfirmation = Boolean(needsScanConfirmation && !heroScannedDish.confirmed);
     const scanSaveBlocked = isSavingMeal || awaitingScanConfirmation;
-    const scanBusy = heroScanState === 'scanning' || isSavingMeal;
+    const scanInProgress = heroScanState === 'warming' || heroScanState === 'scanning';
+    const scanBusy = scanInProgress || isSavingMeal;
 
     const useCameraPhoto = file => {
         setCameraOpen(false);
@@ -99,10 +100,18 @@ export default function HomePage() {
                             <p className="text-xs font-bold text-slate-700">Chưa có ảnh được quét</p>
                         </div>
                     )}
-                    {heroScanState === 'scanning' && (
+                    {scanInProgress && (
                         <div className="py-5 text-center space-y-2">
-                            <div className="text-3xl animate-bounce">🤖</div>
-                            <p className="text-xs font-extrabold text-emerald-800 animate-pulse">Đang nhận diện món ăn...</p>
+                            <div aria-hidden="true" className="text-3xl motion-safe:animate-bounce">🤖</div>
+                            <p role="status" className="text-xs font-extrabold text-emerald-800">
+                                {heroScanState === 'warming'
+                                    ? 'AI đang khởi động. Quá trình này có thể mất khoảng một phút. Ảnh sẽ được gửi tự động khi AI sẵn sàng.'
+                                    : 'Đang nhận diện món ăn...'}
+                            </p>
+                            <button type="button" onClick={() => resetScan()}
+                                className="min-h-11 px-2 text-xs font-bold text-slate-600 underline hover:text-slate-900">
+                                Hủy nhận diện
+                            </button>
                         </div>
                     )}
                     {heroScanState === 'result' && heroScannedDish && (
@@ -190,7 +199,7 @@ export default function HomePage() {
                             </button>
                         </div>
                     )}
-                    {scanErr && heroScanState === 'idle' && <p className="text-[10px] font-bold text-rose-600 text-center px-2">{scanErr}</p>}
+                    {scanErr && heroScanState === 'idle' && <p role="alert" className="text-[10px] font-bold text-rose-600 text-center px-2">{scanErr}</p>}
                 </div>
 
                 <div className="rounded-xl bg-emerald-900/20 px-3 py-2 text-[11px] text-white space-y-1">

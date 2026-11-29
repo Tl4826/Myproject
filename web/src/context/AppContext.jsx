@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
+import { predictFood100 } from '../lib/food100-client.mjs';
 import {
     USE_DEMO, API_URL, UPLOAD_FIELD, FACEBOOK_APP_ID, NUTRITION, FOOD_CLASSES, NUTRITION_DATASET_INFO, load, dayKey,
     getUser, mealByHour, toThumb, suggestGoal, GOAL_LABEL, suggestDishes, computePlan,
@@ -773,9 +774,14 @@ export function AppProvider({ children }) {
                 d = { mon: 'phobo', do_tin_cay: 0.92, chac_chan: true };
             } else {
                 const fd = new FormData(); fd.append(UPLOAD_FIELD, f);
-                const response = await fetch(API_URL + '/predict', { method: 'POST', body: fd, signal: scan.signal });
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-                d = await response.json();
+                if (process.env.NEXT_PUBLIC_NUTRIVN_FOOD100_READINESS === '1' && API_URL === '/api') {
+                    d = await predictFood100(API_URL, fd, scan.signal,
+                        () => setHeroScanState('warming'), () => setHeroScanState('scanning'));
+                } else {
+                    const response = await fetch(API_URL + '/predict', { method: 'POST', body: fd, signal: scan.signal });
+                    if (!response.ok) throw new Error('Không thể nhận diện ảnh (HTTP ' + response.status + ').');
+                    d = await response.json();
+                }
             }
             if (scan.signal.aborted) return;
             if (typeof d?.mon !== 'string' || !d.mon) throw new Error('API trả về tên món không hợp lệ');
@@ -806,7 +812,7 @@ export function AppProvider({ children }) {
             setHeroScanState('result');
         } catch (err) {
             if (scan.signal.aborted) return;
-            setScanErr('Không thể nhận diện ảnh: ' + err.message + '. Kiểm tra API tại ' + API_URL + '.');
+            setScanErr(err.message || 'Không thể nhận diện ảnh. Vui lòng thử lại.');
             setHeroScanState('idle');
         } finally {
             if (activeScanRef.current === scan) activeScanRef.current = null;
