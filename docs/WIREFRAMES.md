@@ -88,9 +88,9 @@ với những Frame thực tế có trong file Figma.
 
 #### Hình ảnh Wireframe
 
-#### dangki)
+#### Trang đăng ký
 
-![Wireframe dangki)](wireframes/dangki).png)
+![Wireframe dangki)](wireframes/dangki.png)
 
 #### Mobile · M01 · Landing Page
 
