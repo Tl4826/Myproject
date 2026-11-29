@@ -1,23 +1,23 @@
-# Deploy the app and model API together on Vercel
+# Deploy NutriVN on Vercel
 
-This repository is configured as a Vercel monorepo deployment:
+Use `Tl4826/Myproject` and the repository root as the Vercel Root Directory. The two existing production projects build `main`. Push a review branch for a preview deployment.
 
-- Vite/React frontend: `web/` (built to `web/dist`)
-- FastAPI image-classification endpoint: `api/index.py`
-- ONNX model and labels: `ml/models/` (bundled with the function)
-- `GET /api/health` checks the API; `POST /api/predict` accepts multipart form data with an image field named `file`.
+- `vercel.json` installs the frontend dependencies, builds the Next.js static export and publishes `web/out`.
+- `api/index.py` serves the Food100 FastAPI classifier. The Vercel bundle includes the Food100 shards, and the Python runtime checks the reconstructed model against its recorded checksum. The Food50 rollback model is available locally or in the Docker build.
+- Separate Node functions serve email authentication, social authentication and the account diary. These functions use `DATABASE_URL` from the target Vercel environment. The PostgreSQL schema is in `database/schema.sql`.
+- The frontend uses `NEXT_PUBLIC_API_URL=/api` for same-origin inference. Use the same value for a preview of the combined deployment.
 
-## Deploy
+## Check a preview
 
-1. Push or merge `feature/web-vite` to the branch you want to deploy.
-2. In Vercel, choose **Add New → Project** and import `Tl4826/Myproject`.
-3. Keep the project **Root Directory** as `.` (the repository root), not `web`.
-4. Deploy. `vercel.json` supplies the frontend build/output settings and routes `/api/*` to the Python function. The production frontend is configured to call `/api` on the same deployment, so no separate API URL or CORS setup is needed.
-5. After deployment, check `https://<your-deployment>.vercel.app/api/health`. It should return `{"ok":true,...}`. Then test a small image using the app's scan feature.
+1. Check that the Vercel deployment matches the branch and commit under review.
+2. Confirm `GET /api/health` returns 100 classes and `POST /api/predict` accepts a small image under multipart field `file`.
+3. Test email login, diary save, reload, edit and delete with a synthetic account in the configured preview database. Confirm the report reads the same diary data.
+4. Check `/`, `/about`, `/contact`, `/login`, `/home`, `/diary` and `/baocao` on a narrow and wide viewport.
 
-The root `requirements.txt` contains only the API runtime dependencies so the function does not install the notebook/training stack. Install training dependencies locally with `pip install -r ml/requirements.txt`.
+The opt-in Next.js server route requires a runtime build of `web/` with an explicitly configured backend. The root Vercel setup serves a static export. See [Next.js runtime reads](NEXT_RUNTIME_READS.md).
 
-## Notes
+## Prepare and verify a release
 
-- Vercel's function request-body and execution limits apply to uploaded images and model inference. Large uploads or slow cold starts may exceed the plan's limits; if that happens, use a smaller image or host the inference API on a container service and set `VITE_API_URL` to that API's URL before building the frontend.
-- Vercel does not deploy from this GitHub change by itself. A Vercel project must be connected to the repository and authorized by someone with access to the Vercel account.
+Run `npm ci` and `npm audit --audit-level=moderate` in both the repository root and `web/`. The [production AI smoke and dependency audit workflow](../.github/workflows/production-smoke-security.yml) saves the audit JSON for each committed lockfile. Its manual run also checks both public domains for Food100 health, invalid-image handling and multipart inference with a synthetic image.
+
+Record the active production deployment ID for each project before a release. For a preview, verify the candidate commit, public routes and authenticated flows above. After promotion, run the manual smoke workflow against both public domains. Use a labeled food photo for the recognition demo and the evaluation report for accuracy figures.

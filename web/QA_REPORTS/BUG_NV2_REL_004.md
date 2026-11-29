@@ -11,7 +11,7 @@
 | Chức năng | Nhận diện món ăn AI / Nhật ký ăn uống |
 | Loại lỗi | Reliability — Độ tin cậy |
 | Mức độ nghiêm trọng | Medium — Trung bình (đề xuất) |
-| Trạng thái | Open — Chưa khắc phục |
+| Trạng thái | Đã sửa phía frontend, kiểm thử lại đạt với Stateful Mock API |
 | Ngày phát hiện | 27/11/2026 |
 | Người kiểm thử | QA Team |
 
@@ -99,24 +99,32 @@ Nếu hành vi này xảy ra trong môi trường thực tế, lỗi có thể:
 
 ## 10. Kiểm thử xác nhận sau khi sửa (Retesting)
 
-Chạy lại Test Case `NV2-REL-004` bằng lệnh:
-
-```powershell
-npx.cmd playwright test tests-quality/reliability.spec.cjs --config=playwright.quality.config.cjs --grep NV2-REL-004 --reporter=list
-```
-
-Điều kiện để Test Case Passed:
-
-- Chỉ có một request `POST /api/diary` trong kịch bản double-click.
-- Nhật ký chỉ chứa một bản ghi mới.
-- Test Case hoàn thành mà không phát sinh assertion Failed.
+PR #81 đã merge bản sửa của Huy. Bộ kiểm thử Playwright dùng Stateful Mock API kiểm tra khi phản hồi chậm, khi phản hồi tức thời, khi thử lại sau lỗi và khi lưu bằng nút `+ Thêm`. Với thao tác nhấn đúp, bài kiểm thử xác nhận chỉ gửi một POST và tạo một bản ghi. [PR #81](https://github.com/Tl4826/Myproject/pull/81) · [GitHub Actions](https://github.com/Tl4826/Myproject/actions/runs/46130586707)
 
 ## 11. Kết luận
 
-**Trạng thái hiện tại: FAILED — OPEN**
+**Kết quả ban đầu:** Failed. QA đã tái hiện hai request và hai bản ghi.
 
-Test Case `NV2-REL-004` đã tái hiện được lỗi lưu trùng trong môi trường kiểm thử Next.js với Stateful Mock API.
+**Kết quả kiểm thử lại:** Passed trên Stateful Mock API sau bản sửa frontend. Phạm vi kiểm thử này là thao tác lưu qua giao diện và API giả lập.
 
-Lỗi cần được nhóm phát triển frontend kiểm tra và khắc phục trước khi thực hiện Regression Testing.
+### Kết quả retest độc lập của QA — 29/11/2026
 
-**Giới hạn kiểm thử:** Kết quả chỉ xác nhận hành vi frontend và Mock Diary API. Chưa có bằng chứng kết luận cơ sở dữ liệu Neon hoặc backend thực tế cũng tạo bản ghi trùng.
+- PR sửa lỗi: https://github.com/Tl4826/Myproject/pull/81
+- Commit sửa lỗi: `c7afc30`
+- Công cụ: Playwright 1.65.1, Chromium
+- Phiên bản kiểm thử: `main` chứa commit sửa lỗi
+- Xác thực: Mock Authentication API
+- Nhật ký: Stateful Mock Diary API
+- Thao tác: Nhấn đúp nút lưu món ăn
+- Số request `POST /api/diary`: 1
+- Số bản ghi được tạo: 1
+- Kết quả: Passed
+
+Bằng chứng:
+- `web/tests-quality/rel004-retest.spec.cjs`
+- `web/QA_REPORTS/evidence/REL004_RETEST_PASSED.txt`
+
+Kết quả Failed ban đầu được giữ lại để truy vết.
+
+Retest xác nhận hành vi frontend trong môi trường Mock API,
+không thay thế kiểm thử trực tiếp Neon hoặc production.

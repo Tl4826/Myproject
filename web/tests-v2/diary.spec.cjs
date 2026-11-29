@@ -155,6 +155,17 @@ test('NV2-DIARY-002 | Tài khoản mới có nhật ký trống', async ({ page 
   ).toBeVisible();
 });
 
+test('Nhật ký trống mở đúng khu vực quét trên điện thoại', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await openDiary(page);
+
+  const scan = page.getByRole('link', { name: 'Quét món đầu tiên' });
+  await scan.focus();
+  await scan.press('Enter');
+  await expect(page).toHaveURL(/\/home#quet-mon-an$/);
+  await expect(page.getByRole('heading', { name: 'QUÉT 100 MÓN ĂN BẰNG AI' })).toBeInViewport();
+});
+
 test('NV2-DIARY-003 | Lưu món ăn từ kết quả AI', async ({ page }) => {
   await addDish(page);
 

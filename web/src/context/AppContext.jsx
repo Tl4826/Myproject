@@ -1,9 +1,9 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-    USE_DEMO, API_URL, UPLOAD_FIELD, FACEBOOK_APP_ID, NUTRITION, FOOD_CLASSES, load, dayKey,
+    USE_DEMO, API_URL, UPLOAD_FIELD, FACEBOOK_APP_ID, NUTRITION, FOOD_CLASSES, NUTRITION_DATASET_INFO, load, dayKey,
     getUser, mealByHour, toThumb, suggestGoal, GOAL_LABEL, suggestDishes, computePlan,
     workoutToday, bmiInfo, INITIAL_MEALS,
     idOf, userId, ukey, uload, migrateLegacy,
@@ -34,6 +34,9 @@ export function AppProvider({ children }) {
     }, [router]);
     const [heroScanState, setHeroScanState] = useState('idle');
     const [heroScannedDish, setHeroScannedDish] = useState(null);
+    const activeScanRef = useRef(null);
+    const [isSavingMeal, setIsSavingMeal] = useState(false);
+    const savingMealRef = useRef(false);
     const [scanErr, setScanErr] = useState('');
     const [scanCandidates, setScanCandidates] = useState([]);
     const [scanOriginalPrediction, setScanOriginalPrediction] = useState(null);
@@ -365,16 +368,21 @@ export function AppProvider({ children }) {
         setTimeout(() => setIsWeeklySaved(false), 3000);
     };
 
-    // Chuyển dữ liệu theo tài khoản đăng nhập
-    const switchUser = id => {
-        setUid(id);
-
-        setHeroScanState('idle');
+    const resetScan = (state = 'idle') => {
+        activeScanRef.current?.abort();
+        activeScanRef.current = null;
+        setHeroScanState(state);
         setHeroScannedDish(null);
         setScanCandidates([]);
         setScanOriginalPrediction(null);
         setScanCorrectionSaved(false);
         setScanErr('');
+    };
+
+    // Chuyển dữ liệu theo tài khoản đăng nhập
+    const switchUser = id => {
+        setUid(id);
+        resetScan();
 
         setEditPlan(false);
         setPlanErr('');
@@ -423,7 +431,8 @@ export function AppProvider({ children }) {
 
     // Tài khoản chỉ được chấp nhận sau khi backend xác minh Google/Facebook.
     const fetchSocialDiary = async () => {
-        const res = await fetch('/api/diary', { credentials: 'same-origin' });
+        const readPath = process.env.NEXT_PUBLIC_NUTRIVN_RUNTIME_READS === '1' ? '/api/next-diary' : '/api/diary';
+        const res = await fetch(readPath, { credentials: 'same-origin', cache: 'no-store' });
         if (!res.ok) throw new Error('Không thể tải nhật ký của tài khoản');
         const data = await res.json();
         return Array.isArray(data.meals) ? data.meals : [];
@@ -433,12 +442,7 @@ export function AppProvider({ children }) {
         const cloudMeals = await fetchSocialDiary();
         const nid = idOf(user);
         setUid(nid);
-        setHeroScanState('idle');
-        setHeroScannedDish(null);
-        setScanCandidates([]);
-        setScanOriginalPrediction(null);
-        setScanCorrectionSaved(false);
-        setScanErr('');
+        resetScan();
         setEditPlan(false);
         setPlanErr('');
         setObErr('');
@@ -679,9 +683,10 @@ export function AppProvider({ children }) {
     };
 
     const chooseScannedDish = (label) => {
+        if (heroScannedDish?.label === label) return;
         const n = NUTRITION[label];
         const candidate = scanCandidates.find(item => item.mon === label);
-        setHeroScannedDish(prev => prev ? ({
+        setHeroScannedDish(prev => !prev || prev.label === label ? prev : ({
             ...prev,
             label,
             name: n ? n[0] : label.replace(/_/g, ' '),
@@ -690,11 +695,16 @@ export function AppProvider({ children }) {
             carbs: n ? n[3] : null,
             fat: n ? n[4] : null,
             hasNutrition: Boolean(n),
+            nutritionStatus: n ? NUTRITION_DATASET_INFO.status : 'missing',
             conf: candidate ? Math.round(Number(candidate.do_tin_cay) * 100) : null,
-            sure: candidate ? Number(candidate.do_tin_cay) >= 0.5 : false,
+            confirmed: false,
             manuallySelected: label !== scanOriginalPrediction
-        }) : null);
+        }));
         setScanCorrectionSaved(false);
+    };
+
+    const confirmScannedDish = () => {
+        setHeroScannedDish(prev => prev ? { ...prev, confirmed: true } : prev);
     };
 
     const saveScanCorrection = () => {
@@ -751,20 +761,23 @@ export function AppProvider({ children }) {
         if (!f) return;
         navigate('/home');
         if (!f.type.startsWith('image/') || f.size > 8e6) { setScanErr('Chỉ nhận file ảnh dưới 8MB'); return; }
-        setScanErr(''); setHeroScanState('scanning');
-        setScanCandidates([]); setScanOriginalPrediction(null); setScanCorrectionSaved(false);
-        const thumb = await toThumb(f);
+        resetScan('scanning');
+        const scan = new AbortController();
+        activeScanRef.current = scan;
         try {
+            const thumb = await toThumb(f);
+            if (scan.signal.aborted) return;
             let d;
             if (USE_DEMO) {
                 await new Promise(r => setTimeout(r, 1200));
                 d = { mon: 'phobo', do_tin_cay: 0.92, chac_chan: true };
             } else {
                 const fd = new FormData(); fd.append(UPLOAD_FIELD, f);
-                const response = await fetch(API_URL + '/predict', { method: 'POST', body: fd });
+                const response = await fetch(API_URL + '/predict', { method: 'POST', body: fd, signal: scan.signal });
                 if (!response.ok) throw new Error('HTTP ' + response.status);
                 d = await response.json();
             }
+            if (scan.signal.aborted) return;
             if (typeof d?.mon !== 'string' || !d.mon) throw new Error('API trả về tên món không hợp lệ');
             const candidates = (Array.isArray(d.top3) ? d.top3 : [])
                 .filter(x => x && typeof x.mon === 'string' && Number.isFinite(Number(x.do_tin_cay)))
@@ -774,6 +787,7 @@ export function AppProvider({ children }) {
             setScanCandidates(candidates);
             setScanOriginalPrediction(d.mon);
             const n = NUTRITION[d.mon];
+            const needsConfirmation = d.can_xac_nhan === true || d.chac_chan !== true;
             setHeroScannedDish({
                 label: d.mon,
                 name: n ? n[0] : d.mon.replace(/_/g, ' '),
@@ -782,15 +796,20 @@ export function AppProvider({ children }) {
                 carbs: n ? n[3] : null,
                 fat: n ? n[4] : null,
                 hasNutrition: Boolean(n),
+                nutritionStatus: n ? NUTRITION_DATASET_INFO.status : 'missing',
                 thumb,
                 conf: Math.round((Number(d.do_tin_cay) || 0) * 100),
-                sure: Boolean(d.chac_chan),
+                confirmationReason: needsConfirmation ? d.ly_do_xac_nhan || 'low_confidence' : null,
+                confirmed: false,
                 manuallySelected: false
             });
             setHeroScanState('result');
         } catch (err) {
+            if (scan.signal.aborted) return;
             setScanErr('Không thể nhận diện ảnh: ' + err.message + '. Kiểm tra API tại ' + API_URL + '.');
             setHeroScanState('idle');
+        } finally {
+            if (activeScanRef.current === scan) activeScanRef.current = null;
         }
     };
 
@@ -801,40 +820,48 @@ export function AppProvider({ children }) {
     };
 
     const addMeal = async (dish) => {
+        if (savingMealRef.current) return false;
         if (typeof dish?.name !== 'string' || !dish.name.trim()) {
             notify('Chưa có món ăn hợp lệ để lưu');
             return false;
         }
-        // Món chưa có bảng dinh dưỡng vẫn được ghi nhật ký, không tự tạo kcal.
-        const hasNutrition = Number.isFinite(dish.calories);
-        const newM = {
-            id: Date.now().toString(),
-            date: dayKey(new Date()),
-            name: dish.name,
-            category: mealByHour(),
-            calories: hasNutrition ? dish.calories : null,
-            protein: hasNutrition ? dish.protein : null,
-            carbs: hasNutrition ? dish.carbs : null,
-            fat: hasNutrition ? dish.fat : null,
-            time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
-            thumb: dish.thumb || null
-        };
-        if (socialAccount) {
-            try {
-                const response = await fetch('/api/diary', {
-                    method: 'POST', credentials: 'same-origin',
-                    headers: { 'Content-Type': 'application/json' },
-                    // Send only meal fields, never the local image thumbnail.
-                    body: JSON.stringify({ name: newM.name, date: newM.date, category: newM.category, calories: newM.calories, protein: newM.protein, carbs: newM.carbs, fat: newM.fat })
-                });
-                const data = await response.json();
-                if (!response.ok || !data.meal)
-                    throw new Error(data.error || 'Không lưu được món ăn');
-                setMeals(prev => [...prev, { ...data.meal, deviceOnly: false }]);
-            } catch (err) { notify(err.message || 'Lỗi database'); return false; }
-        } else { notify('Cần xác minh phiên đăng nhập trước khi lưu'); return false; }
-        navigate('/diary');
-        return true;
+        savingMealRef.current = true;
+        setIsSavingMeal(true);
+        try {
+            // Món chưa có bảng dinh dưỡng vẫn được ghi nhật ký, không tự tạo kcal.
+            const hasNutrition = Number.isFinite(dish.calories);
+            const newM = {
+                id: Date.now().toString(),
+                date: dayKey(new Date()),
+                name: dish.name,
+                category: mealByHour(),
+                calories: hasNutrition ? dish.calories : null,
+                protein: hasNutrition ? dish.protein : null,
+                carbs: hasNutrition ? dish.carbs : null,
+                fat: hasNutrition ? dish.fat : null,
+                time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+                thumb: dish.thumb || null
+            };
+            if (socialAccount) {
+                try {
+                    const response = await fetch('/api/diary', {
+                        method: 'POST', credentials: 'same-origin',
+                        headers: { 'Content-Type': 'application/json' },
+                        // Send only meal fields, never the local image thumbnail.
+                        body: JSON.stringify({ name: newM.name, date: newM.date, category: newM.category, calories: newM.calories, protein: newM.protein, carbs: newM.carbs, fat: newM.fat })
+                    });
+                    const data = await response.json();
+                    if (!response.ok || !data.meal)
+                        throw new Error(data.error || 'Không lưu được món ăn');
+                    setMeals(prev => [...prev, { ...data.meal, deviceOnly: false }]);
+                } catch (err) { notify(err.message || 'Lỗi database'); return false; }
+            } else { notify('Cần xác minh phiên đăng nhập trước khi lưu'); return false; }
+            navigate('/diary');
+            return true;
+        } finally {
+            savingMealRef.current = false;
+            setIsSavingMeal(false);
+        }
     };
 
     const updateMealCategory = async (id, category) => {
@@ -868,8 +895,8 @@ export function AppProvider({ children }) {
     };
 
     const value = {
-        navigate, heroScanState, setHeroScanState, heroScannedDish, scanErr, todayMeals, sum,
-        scanCandidates, scanCorrections, scanCorrectionSaved, chooseScannedDish,
+        navigate, heroScanState, heroScannedDish, resetScan, scanErr, todayMeals, sum,
+        scanCandidates, scanCorrections, scanCorrectionSaved, chooseScannedDish, confirmScannedDish,
         saveScanCorrection, exportScanCorrections, clearScanCorrections,
         totalCal, targetCal, remainingCal, progress, calorieStatus, showPw, setShowPw, toast,
         notify, rememberMe, setRememberMe, authName, setAuthName, authPassword, setAuthPassword, isLoggedIn, authChecking, userEmail,
@@ -880,7 +907,7 @@ export function AppProvider({ children }) {
         water, setWater, workoutDone, setWorkoutDone, obErr, weeklyHistory, loggedDays, weekAvg,
         chartMax, savedWeeklyLogs, isWeeklySaved, rp, pbmi, todayWorkout, dishes, daysIn,
         totalDays, planPct, expectedW, handleSaveWeekToDevice, login, logout, handleAuthSubmit,
-        fbLogin, socialLogin, openProfile, saveProfile, savePlan, handleFile, scanImage, addMeal, updateMealCategory,
+        fbLogin, socialLogin, openProfile, saveProfile, savePlan, handleFile, scanImage, addMeal, isSavingMeal, updateMealCategory,
         removeMeal,
     };
 

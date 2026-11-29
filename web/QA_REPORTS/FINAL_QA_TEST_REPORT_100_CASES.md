@@ -108,7 +108,7 @@ Mock Diary API đã ghi nhận hai bản ghi tương ứng.
 
 Vấn đề này có thể dẫn đến việc lưu trùng món ăn và làm sai tổng lượng calo được tính trong nhật ký.
 
-**Trạng thái: Confirmed Bug — Chưa khắc phục.**
+**Kết quả ban đầu:** Confirmed Bug. **Kiểm thử lại:** Passed với Stateful Mock API sau bản sửa frontend. [PR #81](https://github.com/Tl4826/Myproject/pull/81) · [GitHub Actions](https://github.com/Tl4826/Myproject/actions/runs/46130586707)
 
 Chi tiết xem tại:
 
@@ -296,9 +296,11 @@ Nếu nhóm chấp thuận chuyển DATA-005 thành Out of Scope:
 
 Accepted-Scope Pass Rate:
 
-98 / 99 × 100 = **98,99%**
+99 / 99 × 100 = **100%**
 
-Chỉ số 98,99% là kết quả có điều kiện, không thay thế lịch sử thực thi ban đầu.
+Chỉ số 100% này chỉ áp dụng nếu DATA-005 được nhóm phê duyệt Out of Scope. Hiện tại DATA-005 vẫn Failed và được tính trong thống kê chính thức.
+
+Chỉ số 100% là kết quả giả định chỉ áp dụng khi DATA-005 được nhóm chính thức phê duyệt Out of Scope. Hiện tại DATA-005 vẫn Failed — Proposed Out of Scope — Pending Approval. Kết quả này không thay thế lịch sử thực thi ban đầu (98 Passed / 2 Failed) hoặc kết quả mới nhất sau retest REL-004 (99 Passed / 1 Failed).
 
 ---
 
@@ -308,13 +310,13 @@ Chỉ số 98,99% là kết quả có điều kiện, không thay thế lịch s
 
 **Tên:** Duplicate Meal Submission
 
-**Trạng thái:** Failed — Confirmed Bug
+**Trạng thái:** Failed ở lần chạy ban đầu. Bản sửa frontend đã merge và kiểm thử lại đạt với Stateful Mock API.
 
 **Mức độ ưu tiên:** Cần nhóm phát triển đánh giá.
 
 **Ảnh hưởng:** Có nguy cơ lưu trùng dữ liệu món ăn và tính sai tổng lượng calo.
 
-**Đề xuất:** Bổ sung cơ chế ngăn double-submit và kiểm soát request trùng lặp.
+**Bản sửa và kiểm thử lại:** Huy bổ sung chặn nhấn đúp khi lưu. QA của Hồng là nguồn ghi nhận lỗi ban đầu. [PR #81](https://github.com/Tl4826/Myproject/pull/81) · [GitHub Actions](https://github.com/Tl4826/Myproject/actions/runs/46130586707)
 
 ### 6.2. NV2-DATA-005
 
@@ -340,7 +342,7 @@ Báo cáo có những giới hạn sau:
 2. Authentication Security chưa được kiểm thử tích hợp đầy đủ với database thử nghiệm riêng biệt.
 3. Kết quả Performance được đo trên môi trường phát triển cục bộ.
 4. Chưa thực hiện kiểm thử tải lớn hoặc kiểm thử bảo mật chuyên sâu.
-5. Lỗi REL-004 chưa được khắc phục và kiểm thử lại sau bản vá.
+5. Kiểm thử lại REL-004 dùng Stateful Mock API và chạy riêng sau bản vá.
 6. DATA-005 chỉ được đề xuất Out of Scope, chưa có quyết định phê duyệt được xác nhận.
 7. Kết quả tổng hợp đến từ các lần chạy suite riêng biệt, không phải một lần chạy đồng thời toàn bộ 100 Test Case.
 
@@ -352,8 +354,6 @@ Các giới hạn trên cần được xem xét khi đánh giá mức độ sẵ
 
 ### Ưu tiên hiện tại
 
-- Khắc phục lỗi double-submit tại nút lưu món ăn.
-- Chạy lại NV2-REL-004 sau khi áp dụng bản vá.
 - Hoàn tất review và quyết định phạm vi của NV2-DATA-005.
 
 ### Cải thiện trong tương lai
@@ -371,23 +371,29 @@ Các giới hạn trên cần được xem xét khi đánh giá mức độ sẵ
 
 Hoạt động QA của NutriVN Next.js đã hoàn thành việc thực thi 100 Test Case theo các nhóm Functional, Quality và Security.
 
-**Kết quả thực thi:**
+**Kết quả thực thi 100 Test Case ban đầu:**
 - 98 Passed.
 - 2 Failed.
+- 0 Out of Scope.
 
-**Kết quả phân loại đề xuất:**
-- 98 Passed.
-- 1 Failed.
-- 1 Proposed Out of Scope.
+**Kết quả mới nhất sau retest riêng REL-004:**
+- 99 Passed.
+- 1 Failed (NV2-DATA-005).
+- 0 Out of Scope.
 
-Tỷ lệ Passed trong phạm vi được chấp nhận dự kiến là 98,99%, nếu đề xuất OOS được phê duyệt.
+**Trạng thái các lỗi:**
+- NV2-REL-004: Fixed — Retest Passed bằng Playwright với Stateful Mock API, sau bản sửa tại [PR #81](https://github.com/Tl4826/Myproject/pull/81).
+- NV2-DATA-005: Failed — Proposed Out of Scope — Pending Approval.
 
-Nhìn chung, các kịch bản đã kiểm tra cho thấy ứng dụng đáp ứng phần lớn các điều kiện được đặt ra trong bộ kiểm thử.
+**Kịch bản có điều kiện nếu DATA-005 được phê duyệt OOS:**
+- 99 Passed.
+- 0 Failed.
+- 1 Out of Scope.
+- Tỷ lệ Passed trong phạm vi được chấp thuận: 100%.
 
-Tuy nhiên, lỗi REL-004 vẫn cần được khắc phục. Đồng thời, những giới hạn của Mock API Testing và kiểm thử bảo mật cần được ghi nhận rõ ràng.
+Kết quả 99 Passed / 1 Failed được tổng hợp từ lịch sử thực thi ban đầu và lần retest riêng REL-004. Đây không phải kết quả của một lần chạy lại toàn bộ 100 Test Case.
 
-**Kết luận QA:** Hoàn thành đợt kiểm thử; chưa đề xuất xác nhận hệ thống hoàn toàn không có lỗi hoặc sẵn sàng production chỉ dựa trên kết quả hiện tại.
-
+**Kết luận QA:** Đã ghi nhận bản sửa REL-004 đạt kiểm thử lại trong phạm vi Mock API. DATA-005 vẫn Failed và đang chờ quyết định về phạm vi kiểm thử. Chưa thể kết luận hệ thống hoàn toàn không có lỗi hoặc sẵn sàng production chỉ dựa trên các kết quả này.
 ---
 
 ## 10. Tài liệu và bằng chứng liên quan
@@ -417,4 +423,4 @@ Báo cáo không khẳng định các artifact cục bộ đã được upload l
 
 ---
 
-**Final QA Status:** Testing Completed — 1 Confirmed Bug Open — 1 Proposed Out of Scope.
+**Trạng thái sau kiểm thử lại:** REL-004 đạt trong phạm vi Mock API. DATA-005 vẫn chờ phê duyệt đề xuất ngoài phạm vi.

@@ -123,11 +123,13 @@ Kết quả đề xuất sau khi `NV2-DATA-005` được phê duyệt Out of Sco
 | Out of Scope | 1 |
 | Tổng cộng | 100 |
 
-**Pass Rate trong phạm vi được chấp nhận:**
+**Tỷ lệ Passed trong phạm vi được chấp thuận (chỉ khi OOS được phê duyệt):**
 
-98 / 99 × 100 = **98,99%**
+99 / 99 × 100 = **100%**
 
-Test Case `NV2-REL-004` vẫn giữ trạng thái Failed và cần được xử lý riêng.
+DATA-005 hiện vẫn Failed — Proposed Out of Scope — Pending Approval.
+
+Trong đợt 100 ca ban đầu, `NV2-REL-004` có kết quả Failed. Kết quả kiểm thử lại sau bản sửa được ghi riêng trong [báo cáo REL-004](BUG_NV2_REL_004.md).
 
 ## 7. Kết luận
 

@@ -5,3 +5,9 @@ dist/
 .env*
 !.env.example
 !.env.production
+playwright-report*/
+test-results*/
+
+# Cloudflare local build outputs
+.open-next/
+.wrangler/
