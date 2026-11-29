@@ -1,7 +1,9 @@
 import fs from 'node:fs/promises';
 import lighthouse from 'lighthouse';
-import puppeteer from 'puppeteer';
+import puppeteer from 'puppeteer-core';
 const origin='http://127.0.0.1:3000';
+const executablePath = process.env.CHROME_PATH;
+if (!executablePath) throw new Error('Set CHROME_PATH to the Chrome or Chromium executable');
 const results=[];
 await fs.mkdir('lighthouse-reports',{recursive:true});
 const audits = [
@@ -9,7 +11,7 @@ const audits = [
   {path:'/home',device:'desktop'}
 ];
 for (const {path,device} of audits) {
-  const browser=await puppeteer.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+  const browser=await puppeteer.launch({executablePath,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
   try {
     const page=await browser.newPage();
     await page.setViewport(device==='desktop'?{width:1440,height:900}:{width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:2});
