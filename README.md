@@ -2,7 +2,7 @@
 
 > VNUK course project: image-based food recognition, a nutrition-estimate interface, a daily meal diary, and an experimental AI model service.
 
-## Submission snapshot (26 November 2026)
+## Final submission evidence (29 November 2026)
 
 - **Repository:** https://github.com/Tl4826/Myproject
 - **Submission / production branch:** [`main`](https://github.com/Tl4826/Myproject/tree/main), confirmed by the project owner on 26 November 2026. GitHub's default branch is now `main`, verified through the repository API. The old `feature/web-vite` branch is preserved.
@@ -10,7 +10,26 @@
 - **AI:** 100-class ONNX classifier (30 Vietnamese + 70 Food-101 classes), served by FastAPI, with a 50-class fallback.
 - **Web:** Next.js 14 App Router, React 18, Tailwind CSS; camera/upload, top-3 prediction review, diary, reports, About and Contact.
 - **Backend:** Vercel Node endpoints for email/social authentication and account-scoped diary; Neon PostgreSQL schema in `database/schema.sql`. Email credentials are checked server-side. New diary entries for verified email and social accounts use the server API; legacy email meals and some profile/report data remain device-local.
-- **Limitations:** PR #86 adds reference nutrition estimates for all 100 labels, but these are recipe/serving estimates, not measurements from an image or laboratory data. Main remains unchanged until the PR is reviewed and merged.
+- **Limitations:** Merged [PR #86](https://github.com/Tl4826/Myproject/pull/86) adds reference nutrition estimates for all 100 labels. These are recipe/serving estimates, not measurements from an image or laboratory data.
+
+## Grading evidence index — 29 November 2026
+
+Evidence addresses the trial assessment of commit 5aa63d4. This is not a claim of an awarded grade.
+
+| Rubric | Evidence and remaining limits |
+|---|---|
+| 1(b), 2(a): wireframes | [Six route wireframes and screenshot crosswalk](docs/WIREFRAMES.md); retrospective, not original planning evidence. |
+| 1(c): plan and milestones | [Project plan and milestone record](docs/PROJECT_PLAN.md); original deadlines/meeting evidence must not be invented. |
+| 1(d–e): Git workflow | [Issues](https://github.com/Tl4826/Myproject/issues), [PR history](https://github.com/Tl4826/Myproject/pulls?q=is%3Apr+is%3Amerged); historical contribution gaps cannot be retroactively erased. |
+| 2: UI and responsive | [Responsive report](docs/RESPONSIVE_REPORT.md); [production acceptance workflow](https://github.com/Tl4826/Myproject/actions/runs/46116160281). |
+| 3(a–b): PostgreSQL | [Schema/ERD](docs/database-schema.md), seven tables documented after migration, existing production account-scoped diary CRUD; profile/plan/report details are not all persisted by the UI. |
+| 3(c): Next.js dynamic data | [Runtime experiment](docs/NEXT_RUNTIME_READS.md), merged [PR #71](https://github.com/Tl4826/Myproject/pull/71), [Issue #70](https://github.com/Tl4826/Myproject/issues/70). Existing production is still static export with external Node/Python APIs. Runtime route tested in CI but not yet verified on a separate runtime deployment. |
+| 4(a): Lighthouse | [Production acceptance results](docs/evidence/TASK4_RESULTS.md#production-acceptance-recheck-and-sentry-dashboard--28-november-2026): authenticated /home mobile 90/100/96/100, desktop 100/100/100/100, in Performance/Accessibility/Best Practices/SEO order. |
+| 4(b): tracking/logging | [Final issue evidence](https://github.com/Tl4826/Myproject/issues/66#issuecomment-7246628548): closed issue, live public GA4 coverage, preview Sentry dashboard receipt and deterministic private-route exclusion [CI](https://github.com/Tl4826/Myproject/actions/runs/46182759631). Private routes are deliberately not tracked. |
+| 5: peer feedback | [Received feedback and fixes](docs/PEER_FEEDBACK.md), [follow-up #64](https://github.com/Tl4826/Myproject/issues/64). Remi review submission is not verified: issue creation was denied by GitHub integration (403). |
+| AI/deployment | [Merged PR #86](https://github.com/Tl4826/Myproject/pull/86), production commit e7456f9 READY on both sites, [model and coverage CI](https://github.com/Tl4826/Myproject/actions/runs/46202841666), [production inference smoke jobs](https://github.com/Tl4826/Myproject/actions/runs/46215546248) both passed. The latter run overall failed on its dependency audit; [#87](https://github.com/Tl4826/Myproject/issues/87) remains unresolved. Synthetic PNG inference is not real-food accuracy. |
+
+**Demo:** use a dedicated test account; show the wireframes, scan a permitted food photo, select the correct dish, show estimated nutrition, save to diary, refresh and show report derived from server data. Present the actual test evidence above. Do not claim direct Next.js production runtime, successful dependency remediation, or independent evaluation of 124 Drive photos until verified.
 
 ## Run the project locally
 
@@ -82,14 +101,14 @@ Browser (Next.js 14 / React)
 |---|---|
 | Food100 ONNX model | Model files and FastAPI inference integrated; production health returned HTTP 200 with 100 classes on 26 November 2026 |
 | Camera and photo upload | Production pizza upload, Top 1 pizza, selection and diary rendering passed ([real-photo test](https://github.com/Tl4826/Myproject/actions/runs/45799739417)); one photo is not an accuracy evaluation |
-| Nutrition estimates | Main currently has a subset; PR #86 adds reference estimates for all 100 labels on its branch. Values remain serving-level estimates, not measured portions. |
+| Nutrition estimates | All 100 labels have reference estimates on main after PR #86. Values remain serving-level estimates, not measured portions. |
 | Email authentication | Node API with password hashing and server-side session; registration, session validation and wrong/unregistered credentials tested on production ([AUTH evidence](https://github.com/Tl4826/Myproject/actions/runs/45799243828), [unregistered login](https://github.com/Tl4826/Myproject/actions/runs/45798437764)) |
 | Google/Facebook authentication | Server API present; provider configuration and live sign-in must be verified |
-| PostgreSQL | Neon PostgreSQL [schema and ERD](docs/database-schema.md); production authenticated diary CRUD passed in workflow 45799243828 |
+| PostgreSQL | Neon PostgreSQL [schema and ERD](docs/database-schema.md); the documented 28 Nov migration expanded the schema to seven tables; production authenticated diary CRUD passed in workflow 45799243828 |
 | Diary and reports | New diary entries use account-scoped API for email/social accounts; [two-browser mock regression](https://github.com/Tl4826/Myproject/actions/runs/45816701285) and [production sync, edit/delete and report regression](https://github.com/Tl4826/Myproject/actions/runs/45823545267) passed. Legacy meals and saved profile/report state remain device-local |
 | About/Contact | Public routes present; form delivery is not claimed without evidence |
 | Responsive | [Report and screenshots](docs/RESPONSIVE_REPORT.md) record 18/18 cases at 375/768/1440px (team test) |
-| Lighthouse | [CI artifacts after fixes](https://github.com/Tl4826/Myproject/actions/runs/45816700702) and [production evidence](docs/evidence/TASK4_RESULTS.md) for landing, diary and reports |
+| Lighthouse | [CI artifacts after fixes](https://github.com/Tl4826/Myproject/actions/runs/45816700702) and [production evidence](docs/evidence/TASK4_RESULTS.md) for landing, scan, diary and reports |
 | GA4 / Sentry | Configured on nutrivn-myproject; consent regression, GA4/Sentry dashboard screenshots and server diagnostic ingestion evidence retained in [Task 4 results](docs/evidence/TASK4_RESULTS.md) |
 
 Production GET checks on 26 November returned HTTP 200 and route-specific titles for `/`, `/about`, `/contact`, `/home`, `/diary`, `/baocao`. Both production deployments at 4b46f73 also returned healthy Food100 status. Authenticated tests are recorded separately. See [Task 4 verification guidance](docs/TASK4_OBSERVABILITY.md) and [Issue #42](https://github.com/Tl4826/Myproject/issues/42) for review follow-up.
