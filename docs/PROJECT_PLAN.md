@@ -39,14 +39,18 @@ To resolve the trial grading note (*"Milestone chưa đặt hạn"*), all five s
 | Target (Vietnam time) | Proposed owner | Acceptance criteria | Status (29 Nov 2026) |
 |---|---|---|---|
 | 28 Nov 12:00 | Huy + Hồng | Review wireframes against responsive screenshots and add genuine original artifacts if available | Retrospective wireframes linked (`PR #63`); responsive rechecked 24/24 on Next.js 16.4.6; no earlier pre-code sketches on record |
-| 28 Nov 15:00 | Thanh | Validate Lighthouse /home and link actual reports; review GA4/Sentry scope | Completed on assessed release (`PR #73`, `#85`, Issue `#66` closed); re-capture on Cloudflare host pending |
-| 28 Nov 17:00 | Hồng + team | Send Remi peer feedback, link actual issue; set GitHub milestone due dates; record actual meeting decisions | Milestone due dates synced (`PR #78`, `#77` closed); Remi peer feedback submitted at [Project_Remi#76](https://github.com/Kaiser-2504/Project_Remi/issues/76) on 29 Nov (awaiting Remi reply) |
+| 28 Nov 15:00 | Thanh | Validate Lighthouse /home and link actual reports; review GA4/Sentry scope | Completed on assessed release (`PR #73`, `#85`, Issue `#66` closed); hosted Cloudflare measurements recorded in FINAL_ASSESSMENT_EVIDENCE.md; post-change retest remains pending |
+| 28 Nov 17:00 | Hồng + team | Send Remi peer feedback, link actual issue; set GitHub milestone due dates; record actual meeting decisions | Milestone due dates synced (`PR #78`, `#77` closed); Remi peer feedback submitted at [Project_Remi#76](https://github.com/Kaiser-2504/Project_Remi/issues/76) on 29 Nov; Remi accepted all three suggestions |
 | 29 Nov 12:00 | Tuấn Anh | Review profile/plan/report schema and migration, validate account isolation with synthetic tests | Migration applied & Neon 7-table catalog verified (`PR #69`); PR `#82` ERD/UI integration pending confirmation |
-| 29 Nov 18:00 | Thanh + Huy | Review Next.js server route approach and deployment compatibility; build and verify two dynamic pages | Cloudflare Workers runtime + Render Free configured on `main`; local Next.js 16.4.6 runtime HTTP + Chromium two-account tests passed; live Cloudflare authenticated acceptance tracked in `#70` |
-| Before official deadline | All | Review PRs, confirm CI and deployment, complete real demo and evidence index | In progress — confirm official instructor deadline, run live Cloudflare/Render acceptance workflows, and record Remi's reply to `#76` if received |
+| 29 Nov 18:00 | Thanh + Huy | Review Next.js server route approach and deployment compatibility; build and verify two dynamic pages | Cloudflare Workers runtime + Render Free configured on `main`; local Next.js 16.4.6 runtime HTTP + Chromium two-account tests passed; live authenticated Worker acceptance recorded in FINAL_ASSESSMENT_EVIDENCE.md; #70 closed |
+| Before official deadline | All | Review PRs, confirm CI and deployment, complete real demo and evidence index | In progress — confirm official instructor deadline, run live Cloudflare/Render acceptance workflows, and verify final hosted Worker version, first inference after confirmed idle, live observability and real demo |
 
 These are suggested targets, not historical deadlines or a claim of the instructor's submission date. If official deadline is earlier, prioritize low-risk evidence and communicate scope honestly.
 
 ## Working agreement for remaining work
 
 Use existing issues rather than duplicates; assign actual owners, use branches and Conventional Commits with issue references, open PRs with acceptance criteria, request genuine peer review, attach tests, merge only after checks. No rewriting history or attributing work to people who did not do it. Keep the current production version stable. Record genuine meetings with actual date, attendance, decisions and follow-up tasks.
+
+### Final metadata and verification follow-up (29 Nov 2026)
+
+Historical missing issue/PR milestone assignments were filled using the documented phases and actual work history; existing assignments were preserved. At verification time, the GitHub no:milestone and no:label searches returned no missing items. [PR #102](https://github.com/Tl4826/Myproject/pull/102) merged after all five workflows passed, including the 10/10 Remi responsive/contrast CI tests. The exact Cloudflare deployed revision and hosted cold-start/telemetry retests still require confirmation. See [final acceptance evidence](FINAL_ASSESSMENT_EVIDENCE.md).
