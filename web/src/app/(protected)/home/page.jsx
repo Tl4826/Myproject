@@ -18,6 +18,7 @@ export default function HomePage() {
         chooseScannedDish, saveScanCorrection, exportScanCorrections, clearScanCorrections,
     } = useApp();
     const [cameraOpen, setCameraOpen] = useState(false);
+    const [confirmedScan, setConfirmedScan] = useState(null);
     const savedScanRef = useRef(null);
     const savingSuggestionRef = useRef(false);
 
@@ -112,13 +113,15 @@ export default function HomePage() {
                                 ? <p className="text-[10px] text-amber-700 font-semibold">Dinh dưỡng là ước tính theo khẩu phần tham khảo (không đo từ ảnh); cần đối chiếu khẩu phần thực tế.</p>
                                 : <p className="text-[10px] text-amber-700 font-bold">Chưa có dữ liệu dinh dưỡng cho món này. Bạn vẫn có thể lưu tên món vào nhật ký; món chưa được tính vào tổng kcal.</p>}
                             {!heroScannedDish.sure && !heroScannedDish.manuallySelected && <p className="text-[10px] font-bold text-amber-600">⚠️ Điểm AI thấp; hãy chụp lại hoặc chọn món đúng.</p>}
+                            {!heroScannedDish.sure && !heroScannedDish.manuallySelected && <button type="button" onClick={() => setConfirmedScan(heroScannedDish)} className="rounded-lg border border-amber-500 px-3 py-2 text-xs font-bold text-amber-800">{confirmedScan === heroScannedDish ? "Đã xác nhận món" : "Xác nhận đúng món"}</button>}
+                            <button type="button" onClick={() => { setConfirmedScan(null); setHeroScanState("idle"); }} className="text-xs underline text-slate-600">Không phải món ăn / bỏ kết quả</button>
                             <p className="text-xs text-slate-600">Khi lưu, tên món và dữ liệu nhật ký được lưu theo tài khoản trên máy chủ; ảnh không được lưu vào nhật ký.</p>
                             {(
                                 <button
                                     type="button"
-                                    disabled={isSavingMeal}
+                                    disabled={isSavingMeal || (!heroScannedDish.sure && !heroScannedDish.manuallySelected && confirmedScan !== heroScannedDish)}
                                     onClick={async () => {
-                                        if (isSavingMeal || savedScanRef.current === heroScannedDish) return;
+                                        if (isSavingMeal || savedScanRef.current === heroScannedDish || (!heroScannedDish.sure && !heroScannedDish.manuallySelected && confirmedScan !== heroScannedDish)) return;
                                         savedScanRef.current = heroScannedDish;
                                         const added = await addMeal(heroScannedDish);
                                         if (added) {
