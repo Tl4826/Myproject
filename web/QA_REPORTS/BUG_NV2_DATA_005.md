@@ -127,7 +127,7 @@ Kết quả đề xuất sau khi `NV2-DATA-005` được phê duyệt Out of Sco
 
 98 / 99 × 100 = **98,99%**
 
-Test Case `NV2-REL-004` vẫn giữ trạng thái Failed và cần được xử lý riêng.
+Trong đợt 100 ca ban đầu, `NV2-REL-004` có kết quả Failed. Kết quả kiểm thử lại sau bản sửa được ghi riêng trong [báo cáo REL-004](BUG_NV2_REL_004.md).
 
 ## 7. Kết luận
 
