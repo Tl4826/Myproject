@@ -14,7 +14,6 @@ export default function PublicFooter() {
                     <Link href="/" className="hover:text-emerald-600">Trang chủ</Link>
                     <Link href="/about" className="hover:text-emerald-600">Giới thiệu</Link>
                     <Link href="/contact" className="hover:text-emerald-600">Liên hệ</Link>
-                    <a href="https://www.facebook.com/huy.vo.59895?locale=vi_VN" target="_blank" rel="noreferrer" className="hover:text-emerald-600">Facebook</a>
                     <a href="https://github.com/Tl4826/Myproject" target="_blank" rel="noreferrer" className="hover:text-emerald-600">GitHub</a>
                 </div>
                 <p className="text-[10px] text-slate-400 font-bold">© 2026 NutriVN. All rights reserved.</p>
