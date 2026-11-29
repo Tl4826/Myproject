@@ -1,8 +1,8 @@
 """Smoke-test the deployed NutriVN AI API without modifying production data.
 
 Usage:
-    python ml/service/smoke_test.py https://YOUR-PREVIEW.vercel.app
-    python ml/service/smoke_test.py https://YOUR-PREVIEW.vercel.app --expected-classes 100
+    python ml/service/smoke_test.py https://YOUR-WORKER.workers.dev
+    python ml/service/smoke_test.py https://YOUR-WORKER.workers.dev --expected-classes 100
 """
 import argparse
 import io
@@ -14,7 +14,8 @@ SUPPORTED_CLASS_COUNTS = {50, 100}
 
 
 def request(url, data=None, content_type=None):
-    headers = {}
+    # Identify the QA application rather than using the library default.
+    headers = {"User-Agent": "NutriVN-QA-Smoke/1.0"}
     if content_type:
         headers["Content-Type"] = content_type
     req = urllib.request.Request(url, data=data, headers=headers)
