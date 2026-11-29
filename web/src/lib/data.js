@@ -20,7 +20,7 @@ export const GUIDE = [
     ['📊', 'Xem báo cáo', 'Qua tab 📊 Báo cáo để xem 7 ngày gần nhất và lưu báo cáo tuần.']
 ];
 
-export const glassInput = 'w-full px-4 py-3 bg-white/15 border border-white/40 rounded-2xl font-semibold text-white placeholder-white/70';
+export const glassInput = 'w-full px-4 py-3 bg-slate-950/35 border border-white/45 rounded-2xl font-semibold text-white placeholder-white/85 focus:outline-none focus:ring-2 focus:ring-white/70';
 
 export const MEAL_TYPES = [['breakfast', '🌅 Bữa sáng'], ['lunch', '☀️ Bữa trưa'], ['afternoon', '🍰 Ăn xế'], ['dinner', '🌙 Bữa tối'], ['snack', '🍿 Ăn vặt']];
 
