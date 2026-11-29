@@ -1,0 +1,82 @@
+name: Next runtime real Neon acceptance
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/next-runtime-neon.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime-neon:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NUTRIVN_RUNTIME_READS: '1'
+      NUTRIVN_BACKEND_ORIGIN: https://nutrivn-myproject.vercel.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Start localhost-only Next runtime
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3000 > /tmp/nv-next.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3000/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Verify real backend reads and account isolation
+        run: |
+          node --input-type=module <<'JS'
+          import {randomUUID,randomBytes} from 'node:crypto';
+          import assert from 'node:assert/strict';
+          const upstream=process.env.NUTRIVN_BACKEND_ORIGIN;
+          const local='http://127.0.0.1:3000';
+          const tokens=[];
+          let mealId;
+          const label='Synthetic runtime QA '+randomUUID();
+          const call=(url,method='GET',cookie='',body)=>fetch(url,{method,redirect:'error',signal:AbortSignal.timeout(30000),headers:{...(cookie?{cookie}:{}),...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+          async function account(){
+            const email='runtime-qa-'+randomUUID()+'@example.invalid';
+            const r=await call(upstream+'/api/email-auth','POST','',{action:'register',email,name:'Synthetic QA',password:randomBytes(24).toString('hex'),remember:false});
+            assert.equal(r.status,201);
+            const c=r.headers.get('set-cookie')?.split(';')[0]||'';
+            assert.ok(/^nutrivn_session=[a-f0-9]{64}$/.test(c),'Missing session cookie');
+            tokens.push(c);return c;
+          }
+          const read=c=>call(local+'/api/next-diary','GET',c);
+          try{
+            assert.equal((await read('')).status,401);
+            assert.equal((await read('nutrivn_session='+'a'.repeat(64))).status,401);
+            const a=await account(),b=await account();
+            const w=await call(upstream+'/api/diary','POST',a,{name:label,date:new Date().toISOString().slice(0,10),category:'lunch'});
+            assert.equal(w.status,201);
+            mealId=(await w.json()).meal?.id;
+            assert.ok(mealId,'No test meal ID');
+            const ar=await read(a),br=await read(b);
+            assert.equal(ar.status,200);assert.equal(br.status,200);
+            assert.ok(ar.headers.get('cache-control')?.includes('no-store'));
+            assert.ok((await ar.json()).meals.some(m=>m.id===mealId));
+            assert.ok(!(await br.json()).meals.some(m=>m.id===mealId));
+            console.log('PASS: localhost Next.js Route Handler reads real production PostgreSQL-backed diary, rejects unauthenticated requests, isolates two synthetic accounts, and disables caching.');
+          } finally {
+            let clean=true;
+            if(mealId&&tokens[0]){
+              try{clean=(await call(upstream+'/api/diary?id='+encodeURIComponent(mealId),'DELETE',tokens[0])).status===200;}catch{clean=false;}
+            }
+            for(const c of tokens){
+              try{if((await call(upstream+'/api/social-auth','DELETE',c)).status!==200)clean=false;}catch{clean=false;}
+            }
+            assert.ok(clean,'Synthetic data/session cleanup did not complete');
+            console.log('PASS: test meal removed and sessions revoked; synthetic account records may remain.');
+          }
+          JS
