@@ -314,7 +314,24 @@
         "requiresConfirmation": true
       }
     ],
-    "coldStartObserved": false
+    "coldStartObserved": true,
+    "coldStart": {
+      "idleMarkerTimestamp": "2026-11-29T09:29:54Z",
+      "idleMarker": "Render-generated disallow-all robots.txt",
+      "firstUploadTimestamp": "2026-11-29T09:29:55Z",
+      "firstUploadHttpStatus": 502,
+      "firstUploadSeconds": 0.568632,
+      "directRenderHealthRecovery": {
+        "status": 200,
+        "seconds": 17.491824
+      },
+      "renderStartupLogTimestamp": "2026-11-29T09:30:33.559072006Z",
+      "workerUploadAfterStartup": {
+        "status": 200,
+        "seconds": 1.542342
+      },
+      "gatewayFixRetest": "Local mocked upstream. Live retest requires deployment."
+    }
   },
   "dependencyAudit": {
     "rootNpm": 0,
@@ -335,6 +352,43 @@
         "GHSA-r4jh-29pc-gfqr"
       ]
     },
-    "updatedIsolatedLighthouseToolchain": 0
+    "updatedIsolatedLighthouseToolchain": 0,
+    "isolatedOpenNextAndWrangler": 0
+  },
+  "branchVerification": {
+    "localOpenNextBuild": {
+      "adapter": "1.20.19",
+      "wrangler": "4.169.1",
+      "workerBundle": true
+    },
+    "localLighthouseDesktopLanding": {
+      "scores": [
+        100,
+        100,
+        96,
+        100
+      ],
+      "mainLandmarkScore": 1,
+      "backend": "local mock API"
+    },
+    "localGoogleScriptScope": {
+      "landingRequests": 0,
+      "loginRequests": 1,
+      "registrationRequests": 1,
+      "provider": "stubbed only"
+    },
+    "currentProductionGoogleScriptScope": {
+      "landingRequests": 1
+    },
+    "localWorkerRouting": {
+      "landing": 200,
+      "anonymousDiary": 401,
+      "unknownGatewayRoute": 404
+    },
+    "localGatewayColdStartRegression": {
+      "startup502Recovered": true,
+      "invalidUploadsReplayed": false,
+      "authWritesReplayed": false
+    }
   }
 }
