@@ -44,3 +44,48 @@ PR #53 corrected text contrast and font sizes. PR #54 integrated email accounts 
 ## Production recheck after PR #54
 
 [Actual workflow](https://github.com/Tl4826/Myproject/actions/runs/45823545267), [JSON summary](https://github.com/Tl4826/Myproject/actions/runs/45823545267/artifacts/15119220960): verified two independent authenticated sessions, visibility of a synthetic Neon row in both, report calculated from the server entry, UI edit/delete persisted, and all nine horizontal-overflow checks at 375/768/1440 px across home, diary and reports. Synthetic meal removed; both sessions revoked; a synthetic account may remain. No real data or telemetry opt-in. Authenticated production Lighthouse diary 85/100/100/100, reports 100/100/96/100; numeric summaries only. Performance varies across runs and is not claimed to be perfect. Saved profile and archived reports and legacy meals remain local. OAuth and the individual diagnostic event's dashboard view were not independently rechecked.
+
+## Final rubric follow-up — scan route and diagnostics
+
+- [PR #63](https://github.com/Tl4826/Myproject/pull/63) was merged; its actual [mock API Lighthouse artifact](https://github.com/Tl4826/Myproject/actions/runs/46049567502/artifacts/15224256124) records /home 100/100/96/100 (default mobile configuration, per PR verification). This is not production evidence.
+- The follow-up audit adds a separate desktop configuration for /home, checks the final URL and device, and retains home.html/home.json (mobile) and home-desktop.html/home-desktop.json. New measurements must be taken from the completed workflow artifact, not inferred from previous scores.
+- [PR #67](https://github.com/Tl4826/Myproject/pull/67) merged bounded route/service context, descriptive fixed error messages and server duration buckets. [Task 4 CI](https://github.com/Tl4826/Myproject/actions/runs/46050030578) passed, but this does not establish GA4 or Sentry dashboard reception for the new payload. Track #66 for public-route opt-in, private-route exclusion and actual redacted dashboard evidence.
+- Keep #62 and #32 open until team review and authenticated production /home measurement are recorded. Do not publish raw authenticated production reports or private data.
+
+## 28 November 2026 — post-PR #73 verification
+
+- [Task 4 CI](https://github.com/Tl4826/Myproject/actions/runs/46100299544) audit job succeeded; [HTML/JSON artifact](https://github.com/Tl4826/Myproject/actions/runs/46100299544/artifacts/15245097768) is available. Recorded /home scores (Performance/Accessibility/Best Practices/SEO): mobile 100/100/96/100; desktop 100/100/100/100. Local mock API only.
+- Vercel production nutrivn-myproject was READY at main commit 420c539 (deployment dpl_3gpn8XWdzRrhrMwjiKNrKNxbrSXB); a 30-minute error/fatal runtime-log query returned no groups. This does not prove all requests succeeded.
+- The production regression workflow now includes authenticated /home mobile and desktop audits with origin, route and form-factor checks and numeric-only evidence. No raw private reports are uploaded. Production scores must be taken from a successful actual run, not inferred from the local CI scores.
+- Sentry dashboard: individual preview diagnostic_test event 7a5b550868944640983d44de92c9aaf6 and new route/service/duration context still require independent dashboard verification; GA4 new public route coverage and private-route exclusion evidence remain pending (#66). Keep #32 open until required evidence is verified.
+
+## Production acceptance recheck and Sentry dashboard — 28 November 2026
+
+[PR #76](https://github.com/Tl4826/Myproject/pull/76) merged after the production regression workflow and both Vercel checks passed. [Workflow 46116160281](https://github.com/Tl4826/Myproject/actions/runs/46116160281), [numeric JSON evidence](https://github.com/Tl4826/Myproject/actions/runs/46116160281/artifacts/15251229313), measured nutrivn-myproject.vercel.app at 06:20 UTC (13:20 ICT).
+
+| Authenticated production route | Device | Performance | Accessibility | Best Practices | SEO |
+|---|---|---:|---:|---:|---:|
+| /home | Mobile | 90 | 100 | 96 | 100 |
+| /home | Desktop | 100 | 100 | 100 | 100 |
+| /diary | Mobile | 87 | 100 | 100 | 100 |
+| /baocao | Mobile | 100 | 100 | 96 | 100 |
+
+All 19 logged verification checks passed: health (100 classes), two authenticated sessions, server diary synchronization, weekly report, nine responsive checks, edit/delete persistence, and four Lighthouse audits. Numeric summaries only; no raw authenticated reports. Synthetic QA account may remain; its test meal was deleted and the workflow completed session cleanup.
+
+User-provided Sentry screenshot dated 28 November 2026 shows [MYPROJECT-2 / diagnostic_test](https://nutrivn.sentry.io/issues/7868692522/?environment=preview&project=4512497296474112), environment preview, one event, zero users, event ID prefix 7a5b5508, matching the earlier diagnostic receipt. This establishes dashboard reception of the earlier synthetic server diagnostic; it does not establish all privacy settings or the newer #66 context fields. Preserve the cropped screenshot alongside the submission evidence (not uploaded to this repository in this commit).
+
+## Final verification — 29 November 2026
+
+[Issue #32](https://github.com/Tl4826/Myproject/issues/32) and [issue #66](https://github.com/Tl4826/Myproject/issues/66) are closed. The team recorded GA4 Realtime events for `/`, `/about`, and `/contact`. The intercepted browser tests confirmed that the authenticated `/home`, `/diary`, and `/baocao` routes emitted no GA4 or Sentry requests. Sentry received the separate preview diagnostic for `/about`. The dashboard evidence and the intercepted tests cover different parts of the telemetry flow. [Closure evidence](https://github.com/Tl4826/Myproject/issues/66#issuecomment-7246628548) · [Consent and private-route artifact](https://github.com/Tl4826/Myproject/actions/runs/46182759631/artifacts/15278600839)
+
+The following Lighthouse scores come from a Next.js build of `587aaeb` against the local mock API in CI. Scores are Performance / Accessibility / Best Practices / SEO. The same job passed the telemetry payload tests. [Job log](https://github.com/Tl4826/Myproject/actions/runs/46228849413/job/141239897518) · [HTML/JSON artifacts](https://github.com/Tl4826/Myproject/actions/runs/46228849413/artifacts/15297511611)
+
+| Route | Device | Scores |
+|---|---|---|
+| `/` | Mobile | 89 / 100 / 96 / 100 |
+| `/home` | Mobile | 100 / 100 / 100 / 100 |
+| `/diary` | Mobile | 100 / 100 / 100 / 100 |
+| `/baocao` | Mobile | 99 / 100 / 100 / 100 |
+| `/home` | Desktop | 100 / 100 / 100 / 100 |
+
+Team review of the wireframes is tracked in [#62](https://github.com/Tl4826/Myproject/issues/62) and [#95](https://github.com/Tl4826/Myproject/issues/95).

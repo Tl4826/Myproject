@@ -1,0 +1,13 @@
+# Deploy only the standalone Food100 service; auth/diary remain separate until migrated.
+services:
+  - type: web
+    name: nutrivn-food100
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./deploy/cloudflare/food100.Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: FOOD_MODEL_VARIANT
+        value: "100"

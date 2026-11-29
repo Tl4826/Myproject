@@ -42,7 +42,7 @@ jobs:
           import assert from 'node:assert/strict';
           import {randomUUID} from 'node:crypto';
           import puppeteer from 'puppeteer';
-          import {reportServiceError} from '../database/error-monitor.mjs';
+          import {sendCode} from './src/lib/telemetry-envelope.mjs';
           const origin=process.env.ORIGIN;
           const result={origin,checkedAt:new Date().toISOString(),photoSource:'https://commons.wikimedia.org/wiki/File:Pizza_image.jpg (CC0)',checks:[],limitations:'One public photo is a functional test, not an accuracy evaluation. One synthetic QA account may remain; no private data used. Backend diagnostic uses the same configured Sentry project, tagged preview; does not force a production failure.'};
           const save=()=>fs.writeFile('../evidence/diagnostics.json',JSON.stringify(result,null,2));
@@ -75,17 +75,19 @@ jobs:
             }finally{await browser.close();}
             let status=0,eventId='';
             const originalFetch=globalThis.fetch;
-            process.env.SENTRY_DSN=dsn;process.env.VERCEL_ENV='preview';
             globalThis.fetch=async(url,options)=>{
               const payload=JSON.parse(options.body.trim().split('\n')[2]);
-              assert.equal(payload.message,'diagnostic_test');assert.equal(payload.environment,'preview');
-              assert.ok(Object.keys(payload).every(k=>['event_id','timestamp','platform','level','logger','message','fingerprint','environment'].includes(k)));
+              assert.equal(payload.message,'browser_runtime');
+              assert.equal(payload.environment,'preview');
+              assert.deepEqual(payload.tags,{route:'/about'});
+              assert.equal(payload.extra.description,'Unexpected public-page runtime error');
               eventId=payload.event_id;
               const res=await originalFetch(url,options);status=res.status;return res;
             };
-            try{await reportServiceError('diagnostic_test');}finally{globalThis.fetch=originalFetch;delete process.env.SENTRY_DSN;dsn='';}
-            assert.ok(status>=200&&status<300,'Sentry ingestion did not return success');
-            return {status,eventId,environment:'preview',code:'diagnostic_test'};
+            let sent=false;
+            try{sent=await sendCode(dsn,'browser_runtime','preview',{route:'/about'});}finally{globalThis.fetch=originalFetch;dsn='';}
+            assert.ok(sent&&status>=200&&status<300,'Sentry ingestion did not return success');
+            return {status,eventId,environment:'preview',code:'browser_runtime',route:'/about',description:'Unexpected public-page runtime error'};
           });
           await check('real pizza image through UI and diary',async()=>{
             await fs.access('/tmp/qa-pizza.jpg');

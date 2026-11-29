@@ -1,0 +1,108 @@
+{
+  "model_sha256": "9f6959570e714c4c5196b5988c66255248f8d40739ede7ff3be9338ee3b48c24",
+  "runtime": "OpenCV DNN 4.13.0 CPU",
+  "label_source": "Drive own_photos folder names; not independently audited",
+  "model_classes": 100,
+  "classes_evaluated": 5,
+  "images_evaluated": 124,
+  "images_failed": 0,
+  "duplicate_local_copies_skipped": 25,
+  "top1_correct": 115,
+  "top3_correct": 121,
+  "top1_accuracy": 0.927419,
+  "top3_accuracy": 0.975806,
+  "balanced_top1": 0.930267,
+  "balanced_top3": 0.978198,
+  "requires_confirmation_count": 12,
+  "per_class": [
+    {
+      "label": "Banh beo",
+      "n": 16,
+      "top1_correct": 15,
+      "top3_correct": 15,
+      "top1_accuracy": 0.9375,
+      "top3_accuracy": 0.9375
+    },
+    {
+      "label": "Banh khot",
+      "n": 15,
+      "top1_correct": 14,
+      "top3_correct": 15,
+      "top1_accuracy": 0.933333,
+      "top3_accuracy": 1
+    },
+    {
+      "label": "Bun thit nuong",
+      "n": 17,
+      "top1_correct": 16,
+      "top3_correct": 17,
+      "top1_accuracy": 0.941176,
+      "top3_accuracy": 1
+    },
+    {
+      "label": "Com tam",
+      "n": 43,
+      "top1_correct": 40,
+      "top3_correct": 41,
+      "top1_accuracy": 0.930233,
+      "top3_accuracy": 0.953488
+    },
+    {
+      "label": "Pho",
+      "n": 33,
+      "top1_correct": 30,
+      "top3_correct": 33,
+      "top1_accuracy": 0.909091,
+      "top3_accuracy": 1
+    }
+  ],
+  "confusions": [
+    {
+      "actual": "Banh beo",
+      "predicted": "Banh trang nuong",
+      "count": 1
+    },
+    {
+      "actual": "Banh khot",
+      "predicted": "Banh xeo",
+      "count": 1
+    },
+    {
+      "actual": "Bun thit nuong",
+      "predicted": "Ca kho to",
+      "count": 1
+    },
+    {
+      "actual": "Com tam",
+      "predicted": "Bun mam",
+      "count": 1
+    },
+    {
+      "actual": "Com tam",
+      "predicted": "Banh gio",
+      "count": 1
+    },
+    {
+      "actual": "Com tam",
+      "predicted": "Bun rieu",
+      "count": 1
+    },
+    {
+      "actual": "Pho",
+      "predicted": "Bun thit nuong",
+      "count": 1
+    },
+    {
+      "actual": "Pho",
+      "predicted": "Hu tieu",
+      "count": 1
+    },
+    {
+      "actual": "Pho",
+      "predicted": "Bun bo Hue",
+      "count": 1
+    }
+  ],
+  "failures": [],
+  "limitations": "Only 5/100 classes; labels are folder labels, training overlap not independently checked. OpenCV DNN is not production ONNX Runtime; no generalization or non-food detection claim."
+}
