@@ -71,6 +71,84 @@ File Figma được đính kèm như một tài liệu thiết kế tham khảo.
 
 Ngày tạo, người thực hiện và lịch sử đóng góp cần được ghi nhận chính xác. Việc đưa file Figma vào repository không chứng minh rằng toàn bộ thiết kế đã được hoàn thành trước khi phát triển ứng dụng hoặc do một cá nhân trực tiếp thực hiện.
 
+### 3.5. Hình ảnh Wireframe xuất từ Figma
+
+Các hình ảnh dưới đây được xuất trực tiếp từ file Figma
+của dự án NutriVN, phục vụ việc tham khảo và đối chiếu
+với giao diện đã triển khai.
+
+Bộ ảnh bao gồm các thiết kế Desktop và Mobile tương ứng
+với những Frame thực tế có trong file Figma.
+
+**Nguồn thiết kế:**
+[Xem Figma NutriVN](https://www.figma.com/design/cZsRVbZBavni4SDBq9lzk3/NutriVN-%E2%80%94-Wireframes--Myproject-?node-id=0-1)
+
+**Thư mục hình ảnh:**
+[docs/wireframes](wireframes/)
+
+#### Hình ảnh Wireframe
+
+#### dangki)
+
+![Wireframe dangki)](wireframes/dangki).png)
+
+#### Mobile · M01 · Landing Page
+
+![Wireframe Mobile · M01 · Landing Page](wireframes/Mobile%20%C2%B7%20M01%20%C2%B7%20Landing%20Page.png)
+
+#### Mobile · M02 · Đăng nhập
+
+![Wireframe Mobile · M02 · Đăng nhập](wireframes/Mobile%20%C2%B7%20M02%20%C2%B7%20%C4%90%C4%83ng%20nh%E1%BA%ADp.png)
+
+#### Mobile · M03 · Home AI Scan
+
+![Wireframe Mobile · M03 · Home AI Scan](wireframes/Mobile%20%C2%B7%20M03%20%C2%B7%20Home%20AI%20Scan.png)
+
+#### Mobile · M04 · Nhật ký bữa ăn
+
+![Wireframe Mobile · M04 · Nhật ký bữa ăn](wireframes/Mobile%20%C2%B7%20M04%20%C2%B7%20Nh%E1%BA%ADt%20k%C3%BD%20b%E1%BB%AFa%20%C4%83n.png)
+
+#### Mobile · M05 · Báo cáo 7 ngày
+
+![Wireframe Mobile · M05 · Báo cáo 7 ngày](wireframes/Mobile%20%C2%B7%20M05%20%C2%B7%20B%C3%A1o%20c%C3%A1o%207%20ng%C3%A0y.png)
+
+#### Mobile Wireframes Header
+
+![Wireframe Mobile Wireframes Header](wireframes/Mobile%20Wireframes%20Header.png)
+
+#### NutriVN · Sitemap & Wireframe Overview
+
+![Wireframe NutriVN · Sitemap & Wireframe Overview](wireframes/NutriVN%20%C2%B7%20Sitemap%20%26%20Wireframe%20Overview.png)
+
+#### Screen · 01 · Landing Page
+
+![Wireframe Screen · 01 · Landing Page](wireframes/Screen%20%C2%B7%2001%20%C2%B7%20Landing%20Page.png)
+
+#### Screen · 03 · About Page (Giới thiệu)
+
+![Wireframe Screen · 03 · About Page (Giới thiệu)](wireframes/Screen%20%C2%B7%2003%20%C2%B7%20About%20Page%20(Gi%E1%BB%9Bi%20thi%E1%BB%87u).png)
+
+#### Screen · 04 · Contact Page (Liên hệ)
+
+![Wireframe Screen · 04 · Contact Page (Liên hệ)](wireframes/Screen%20%C2%B7%2004%20%C2%B7%20Contact%20Page%20(Li%C3%AAn%20h%E1%BB%87).png)
+
+#### Screen · 05 · Home — AI Food Scan & Daily Plan
+
+![Wireframe Screen · 05 · Home — AI Food Scan & Daily Plan](wireframes/Screen%20%C2%B7%2005%20%C2%B7%20Home%20%E2%80%94%20AI%20Food%20Scan%20%26%20Daily%20Plan.png)
+
+#### Screen · 06 · Diary — Nhật ký bữa ăn
+
+![Wireframe Screen · 06 · Diary — Nhật ký bữa ăn](wireframes/Screen%20%C2%B7%2006%20%C2%B7%20Diary%20%E2%80%94%20Nh%E1%BA%ADt%20k%C3%BD%20b%E1%BB%AFa%20%C4%83n.png)
+
+#### Screen · 07 · Reports — Báo cáo 7 ngày
+
+![Wireframe Screen · 07 · Reports — Báo cáo 7 ngày](wireframes/Screen%20%C2%B7%2007%20%C2%B7%20Reports%20%E2%80%94%20B%C3%A1o%20c%C3%A1o%207%20ng%C3%A0y.png)
+
+#### Screen · 08 · Modals (OnboardModal BMI & CameraCapture)
+
+![Wireframe Screen · 08 · Modals (OnboardModal BMI & CameraCapture)](wireframes/Screen%20%C2%B7%2008%20%C2%B7%20Modals%20(OnboardModal%20BMI%20%26%20CameraCapture).png)
+
+
 ## 4. Đối chiếu Wireframe với giao diện đã triển khai
 
 Bảng dưới đây liên kết các trang chính của NutriVN với mã nguồn Next.js và hình ảnh minh chứng responsive đã có trong repository.
