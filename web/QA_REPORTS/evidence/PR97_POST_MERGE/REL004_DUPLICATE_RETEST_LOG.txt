@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  Γ£ô  1 [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:104:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004a | Double-click vß╗¢i POST /api/diary chß║¡m 250ms chß╗ë gß╗¡i 1 POST v├á tß║ío 1 bß║ún ghi (2.9s)
+  Γ£ô  2 [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:124:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004b | Double-click vß╗¢i POST /api/diary tß╗⌐c thß╗¥i 0ms chß╗ë gß╗¡i 1 POST v├á tß║ío 1 bß║ún ghi (2.4s)
+  Γ£ô  3 [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:144:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004c | Mß╗ƒ kh├│a sau lß╗ùi 503 v├á thß╗¡ lß║íi bß║▒ng double-click tß║ío ─æ├║ng 1 bß║ún ghi (2.7s)
+  Γ£ô  4 [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:174:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004d | N├║t + Th├¬m chß╗æng double-click v├á quay lß║íi /home vß║½n cho l╞░u thao t├íc hß╗úp lß╗ç tiß║┐p theo (5.5s)
+
+  4 passed (15.1s)
