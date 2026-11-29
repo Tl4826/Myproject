@@ -1,5 +1,5 @@
 {
-  "name": "nutrivn-runtime-preview",
+  "name": "myproject",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-29",
   "compatibility_flags": [
