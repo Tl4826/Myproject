@@ -42,9 +42,25 @@ Chạy kiểm thử trực tiếp trên bản build production Next.js (`next bu
 
 ---
 
-## 4. Góp ý nhóm NutriVN gửi sang nhóm khác (Task 5a)
+## 4. Góp ý từ nhóm 2 (Remi) — Issue `#100`
+
+- **Nguồn góp ý:** [Issue #100 — Góp ý UI/UX từ nhóm 2 – Remi](https://github.com/Tl4826/Myproject/issues/100) (người gửi: `@quangthong3005-ai`, kiểm thử ngày `29/11/2026` ở `375×812` trên `https://myproject.tl04082006.workers.dev`).
+- **Nhánh / Phạm vi xử lý:** `fix/issue-100-remi-mobile-ux` — chỉ chỉnh sửa Frontend (`PublicHeader.jsx`, `AuthForm.jsx`, `data.js`, `contact/page.jsx`) và cập nhật link repo.
+
+| # | Vấn đề nhóm Remi nêu | Quyết định & Thay đổi |
+| :-: | :--- | :--- |
+| **1** | Link Vercel cũ `404` còn trên mục About của GitHub repo | **Chấp nhận:** cập nhật Website URL của repo sang `https://myproject.tl04082006.workers.dev`. |
+| **2** | Header trang `/contact` trên `375px` làm nút "Đăng nhập" rớt dòng 2 | **Chấp nhận & đã sửa** trong `PublicHeader.jsx`: bỏ `flex-wrap`, ẩn dòng phụ logo trên mobile (`hidden sm:block`), gọn padding và `whitespace-nowrap` để toàn bộ header nằm trên 1 hàng ở `375px`. |
+| **3** | Biểu tượng dùng emoji (`👤`, `👁️`, `📞`, `📘`, `💻`, `📧`) không đồng nhất giữa HĐH | **Chấp nhận & đã sửa:** thay các emoji trên `PublicHeader.jsx`, `AuthForm.jsx` và `contact/page.jsx` bằng inline SVG đồng nhất (`aria-hidden="true"`). |
+| **4** | Form đăng ký: chữ gợi ý màu xám nhạt trên nền kính mờ khó đọc | **Chấp nhận & đã sửa** trong `web/src/lib/data.js`: đổi `glassInput` sang nền tối mờ hơn (`bg-slate-950/35`) và `placeholder-white/85` để tăng độ tương phản. |
+| **5** | Lộ dòng chữ tiến độ nội bộ về cấu hình OAuth trên giao diện người dùng | **Chấp nhận & đã sửa** trong `AuthForm.jsx`: xóa câu thông báo tiến độ cấu hình OAuth khỏi màn hình đăng nhập/đăng ký. |
+| **6** | Trang Liên hệ chưa có form gửi mail trực tiếp và hiện Zalo/Facebook cá nhân | **Chấp nhận một phần:** gỡ SĐT Zalo và Facebook cá nhân khỏi `contact/page.jsx`, thay email chưa xác minh bằng email thật (`huyvodtrai12345@gmail.com`) kèm kênh GitHub Repository & GitHub liên hệ (`Huysadboy2610`). Phần form gửi email qua SMTP nằm ngoài phạm vi bản nộp cuối kỳ nên giữ nguyên cơ chế soạn & sao chép bản nháp. |
+
+---
+
+## 5. Góp ý nhóm NutriVN gửi sang nhóm khác (Task 5a)
 
 | Nhóm được góp ý | Repo & Liên kết Issue | Trạng thái |
 | :--- | :--- | :--- |
 | **Nhóm CaRảnh** | [letuanlocc/basic_web — Issue #83](https://github.com/letuanlocc/basic_web/issues/83) | ✅ Đã gửi và nhận phản hồi kèm sửa lỗi từ nhóm CaRảnh |
-| **Nhóm 2 — Remi** | [Kaiser-2504/Project_Remi — Issue #76](https://github.com/Kaiser-2504/Project_Remi/issues/76) · [Nội dung & ghi chú](./feedback/REMI_OUTGOING_REVIEW.md) | ✅ Đã mở Issue thật ngày 29/11/2026; đang chờ phản hồi từ nhóm Remi |
+| **Nhóm 2 — Remi** | [Kaiser-2504/Project_Remi — Issue #76](https://github.com/Kaiser-2504/Project_Remi/issues/76) · [Nội dung & ghi chú](./feedback/REMI_OUTGOING_REVIEW.md) | ✅ Đã gửi ngày 29/11/2026 và nhận phản hồi chấp nhận cả 3 mục (PR `#77` bên Remi) |
