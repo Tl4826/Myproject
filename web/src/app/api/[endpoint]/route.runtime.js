@@ -7,29 +7,67 @@ const authOrigin = 'https://nutrivn-auth-api.onrender.com';
 const aiOrigin = 'https://nutrivn-food100.onrender.com';
 const methods = { 'email-auth':['POST'], 'social-auth':['GET','POST','DELETE'], diary:['GET','POST','PATCH','DELETE'], health:['GET'], predict:['POST'] };
 const reply = (status, error) => Response.json({error}, {status, headers:{'Cache-Control':'private, no-store'}});
-const aiRetryDelays = [0, 2000, 4000, 8000, 12000, 12000, 12000, 12000, 12000];
+const aiRetryDelays = [2000, 3000, 5000, 8000, 10000, 12000, 12000, 12000];
 const transientAiStatuses = new Set([502, 503, 504]);
+const isJson = response => response.headers.get('content-type')?.split(';')[0].trim().toLowerCase() === 'application/json';
+const aiUnavailable = () => Response.json({
+    code:'FOOD100_UNAVAILABLE',
+    error:'Dịch vụ nhận diện chưa sẵn sàng. Vui lòng thử lại.'
+}, {status:503, headers:{'Cache-Control':'private, no-store', 'Retry-After':'3'}});
+
+// A proxy error, startup page, or per-attempt timeout can occur before
+// Render has routed traffic to Uvicorn. The outer signal owns the full budget.
+async function fetchAiAttempt(target, options, timeout, checkReady = false) {
+    const signal = AbortSignal.any([options.signal, AbortSignal.timeout(timeout)]);
+    try {
+        const response = await fetch(target, {...options, signal});
+        if (transientAiStatuses.has(response.status) || (response.ok && !isJson(response))) {
+            await response.body?.cancel();
+            return null;
+        }
+        if (!response.ok) return response;
+
+        const payload = await response.json();
+        if (checkReady && (payload?.ok !== true || payload.class_count !== 100 ||
+            !Array.isArray(payload.classes) || payload.classes.length !== 100 ||
+            new Set(payload.classes).size !== 100 ||
+            !payload.classes.every(label => typeof label === 'string' && label.trim()))) {
+            return reply(500, 'Food100 readiness response is invalid');
+        }
+        return Response.json(payload, {status:response.status});
+    } catch (error) {
+        options.signal.throwIfAborted();
+        if (signal.aborted || error instanceof TypeError) return null;
+        throw error;
+    }
+}
 
 async function fetchFood100(target, options) {
-    // Render Free can return a 502 immediately while it starts the service.
-    // The multipart body is already buffered, and prediction never writes diary data.
-    for (const delay of aiRetryDelays) {
-        if (delay) {
-            await wait(delay, undefined, {signal:options.signal});
-            if (options.method === 'POST') {
-                const health = await fetch(new URL('/health', target), {
-                    method:'GET', redirect:options.redirect, cache:options.cache, signal:options.signal
-                });
-                const ready = health.ok && health.headers.get('content-type')?.includes('application/json');
-                await health.body?.cancel();
-                if (!ready) continue;
-            }
-        }
-        const response = await fetch(target, options);
-        if (!transientAiStatuses.has(response.status)) return response;
-        await response.body?.cancel();
+    if (options.method === 'GET') {
+        return await fetchAiAttempt(target, options, 5000, true) ?? aiUnavailable();
     }
-    return reply(503, 'Dịch vụ nhận diện đang khởi động. Vui lòng thử lại.');
+
+    // Replay only inference, using the same buffered upload. A readiness probe
+    // gates each replay and the loop allows at most three uploads.
+    let response = await fetchAiAttempt(target, options, 25000);
+    let uploads = 1;
+    const healthUrl = new URL('/health', target);
+    for (const delay of aiRetryDelays) {
+        if (response || uploads === 3) break;
+        await wait(delay, undefined, {signal:options.signal});
+        const health = await fetchAiAttempt(healthUrl, {
+            ...options, method:'GET', headers:undefined, body:undefined
+        }, 5000, true);
+        if (!health) continue;
+        await health.body?.cancel();
+        if (!health.ok) {
+            if (health.status >= 300 && health.status < 400) throw new Error('Unexpected upstream redirect');
+            return reply(health.status, 'Food100 readiness check failed');
+        }
+        uploads++;
+        response = await fetchAiAttempt(target, options, 25000);
+    }
+    return response ?? aiUnavailable();
 }
 
 async function gateway(req, context) {
@@ -73,19 +111,22 @@ async function gateway(req, context) {
             body=new Uint8Array(size);let offset=0;
             for (const chunk of chunks) {body.set(chunk,offset);offset+=chunk.byteLength;}
         }
-        const options = {method:req.method,headers,body,redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(90000)};
+        const options = {method:req.method,headers,body,redirect:'manual',cache:'no-store',signal:ai ? AbortSignal.any([req.signal, AbortSignal.timeout(90000)]) : AbortSignal.timeout(90000)};
         const response = ai ? await fetchFood100(target, options) : await fetch(target, options);
         // Workers supports manual redirects, not error mode. Never follow or forward a redirect.
         if (response.status >= 300 && response.status < 400) {
+            await response.body?.cancel();
             throw new Error('Unexpected upstream redirect');
         }
         const out = new Headers({'Cache-Control':'private, no-store','Content-Type':response.headers.get('content-type') || 'application/json','Vary':'Cookie'});
+        if (ai && response.headers.has('retry-after')) out.set('Retry-After', response.headers.get('retry-after'));
         if (!ai) {
             const cookie=response.headers.get('set-cookie');
             if (cookie && cookie.startsWith('nutrivn_session=')) out.append('set-cookie',cookie);
         }
         return new Response(response.body,{status:response.status,headers:out});
     } catch (err) {
+        if (ai && req.signal.aborted) return aiUnavailable();
         // Record bounded diagnostics, never the request URL, cookie, body or raw error.
         const message = String(err?.message || '');
         const kind = /redirect/i.test(message) ? 'redirect'
@@ -95,7 +136,7 @@ async function gateway(req, context) {
             : /stream|body/i.test(message) ? 'stream'
             : 'other';
         console.error('nutrivn_gateway_upstream_failure', {endpoint, method:req.method, kind});
-        return reply(503,'Dịch vụ tạm thời không khả dụng');
+        return ai && (kind === 'timeout' || kind === 'network') ? aiUnavailable() : reply(503,'Dịch vụ tạm thời không khả dụng');
     }
 }
 export {gateway as GET,gateway as POST,gateway as PATCH,gateway as DELETE};
