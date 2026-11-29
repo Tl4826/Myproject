@@ -64,9 +64,7 @@ export default function Layout({ children }) {
                 <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-slate-500 font-bold">
                     <Link href="/about" className="hover:text-emerald-600">Giới thiệu</Link>
                     <Link href="/contact" className="hover:text-emerald-600">Liên hệ</Link>
-                    <a href="https://www.facebook.com/huy.vo.59895?locale=vi_VN" target="_blank" rel="noreferrer" className="hover:text-emerald-600">Facebook</a>
-                    <a href="https://zalo.me/0905467532" target="_blank" rel="noreferrer" className="hover:text-emerald-600">Zalo</a>
-                    <a href="https://github.com/Huysadboy2610" target="_blank" rel="noreferrer" className="hover:text-emerald-600">GitHub</a>
+                    <a href="https://github.com/Tl4826/Myproject" target="_blank" rel="noreferrer" className="hover:text-emerald-600">GitHub</a>
                     <button onClick={() => setIsTeamOpen(true)} className="hover:text-emerald-600 cursor-pointer">Ban Lãnh Đạo</button>
                 </div>
                 <p className="text-[10px] text-slate-400 font-bold">© 2026 NutriVN FoodTech AI. All rights reserved.</p>
