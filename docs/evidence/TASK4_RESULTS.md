@@ -89,3 +89,20 @@ The following Lighthouse scores come from a Next.js build of `587aaeb` against t
 | `/home` | Desktop | 100 / 100 / 100 / 100 |
 
 Team review of the wireframes is tracked in [#62](https://github.com/Tl4826/Myproject/issues/62) and [#95](https://github.com/Tl4826/Myproject/issues/95).
+
+
+## Cloudflare + Render cutover recheck — 29 November 2026
+
+The active production target is https://myproject.tl04082006.workers.dev/. Workers Builds reported success for main `00dfc315` ([build](https://dash.cloudflare.com/31d0dafcb7340d7356705e5758ae0368/workers/services/view/myproject/production/builds/670b419e-eee0-44a9-80ac-357a55db138c)). Earlier hosted read-only acceptance after the gateway redirect fix [passed on attempt 2](https://github.com/Tl4826/Myproject/actions/runs/46241116773/attempts/2): six routes, anonymous diary rejection, health and 100 labels, invalid image rejection and synthetic Top 3 inference. This does not measure model accuracy. [Real Neon acceptance](https://github.com/Tl4826/Myproject/actions/runs/46245217531) on main `abe8958` passed two synthetic account isolation and cleanup of the test meal and sessions, using localhost Next.js against the actual Render backend. Hosted authenticated browser acceptance remains separate.
+
+PR #98 head `f7ed2e7` passed [Task 4 CI](https://github.com/Tl4826/Myproject/actions/runs/46245103178), including telemetry envelope tests without external requests. The [HTML/JSON artifact](https://github.com/Tl4826/Myproject/actions/runs/46245103178/artifacts/15303707732) records the following **local mock API** measurements, not Cloudflare production measurements.
+
+| Route | Device | Performance / Accessibility / Best Practices / SEO |
+|---|---|---|
+| / | Mobile | 99 / 100 / 96 / 100 |
+| /home | Mobile | 99 / 100 / 100 / 100 |
+| /diary | Mobile | 99 / 100 / 100 / 100 |
+| /baocao | Mobile | 99 / 100 / 100 / 100 |
+| /home | Desktop | 100 / 100 / 100 / 100 |
+
+GA4 NutriVN Web query for 28–29 Nov (host exactly myproject.tl04082006.workers.dev, event page_view) returned no rows. Reporting delay or absent build configuration is possible; this is not proof of tracking failure. Fresh hosted Lighthouse and Sentry reception are unverified. Configure team-owned public GA ID and Sentry DSN at build time if absent, preserve default-off consent and public-route restrictions, and capture fresh numeric-only authenticated Lighthouse and redacted dashboard evidence. Never expose credentials or private records. Historical Vercel measurements remain historical.
