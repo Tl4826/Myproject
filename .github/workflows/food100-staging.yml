@@ -39,6 +39,12 @@ jobs:
         env:
           MODEL_DIR: ml/models_food100
         run: python -m unittest discover -s ml/service -p 'test_ambiguity_warning.py' -v
+      - name: Test deployment smoke-test class-count validation
+        run: python -m unittest discover -s ml/service -p 'test_smoke_test.py' -v
+      - name: Test independent real-photo evaluation metrics
+        run: python -m unittest discover -s ml -p 'test_evaluate_real_photos.py' -v
+      - name: Test Drive folder discovery and Food100 label mapping
+        run: python -m unittest discover -s ml -p 'test_evaluate_drive_photos.py' -v
 
   web:
     runs-on: ubuntu-latest
@@ -52,5 +58,7 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: Install web dependencies
         run: npm --prefix web ci
+      - name: Verify nutrition coverage for all Food100 labels
+        run: npm --prefix web run test:nutrition
       - name: Build Vite
         run: npm --prefix web run build

@@ -41,6 +41,9 @@ class Food100ApiTests(unittest.TestCase):
         self.assertTrue(all(p["mon"] in CLASSES for p in data["top3"]))
         self.assertTrue(0 <= data["do_tin_cay"] <= 1)
         self.assertFalse(data["has_nutrition_data"])  # Image classifier does not measure portions.
+        self.assertEqual(data["score_type"], "uncalibrated_softmax")
+        self.assertFalse(data["score_is_calibrated"])
+        self.assertFalse(data["unknown_class_detection"])
 
     def test_invalid_image_is_400(self):
         response = self.client.post("/predict", files={

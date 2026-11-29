@@ -2,12 +2,15 @@
 
 Usage:
     python ml/service/smoke_test.py https://YOUR-PREVIEW.vercel.app
+    python ml/service/smoke_test.py https://YOUR-PREVIEW.vercel.app --expected-classes 100
 """
+import argparse
 import io
 import json
-import sys
 import urllib.error
 import urllib.request
+
+SUPPORTED_CLASS_COUNTS = {50, 100}
 
 
 def request(url, data=None, content_type=None):
@@ -32,14 +35,48 @@ def multipart_image(image_bytes, filename="test.png"):
     return body, f"multipart/form-data; boundary={boundary}"
 
 
-def main(base_url):
+def validate_health_response(status, payload, expected_classes=None):
+    if status != 200:
+        raise AssertionError(f"Health failed: HTTP {status}: {payload!r}")
+    try:
+        health = json.loads(payload)
+    except (TypeError, ValueError) as exc:
+        raise AssertionError("Health endpoint did not return valid JSON") from exc
+    if not isinstance(health, dict) or health.get("ok") is not True:
+        raise AssertionError(f"Health endpoint is not ready: {health!r}")
+
+    classes = health.get("classes")
+    if not isinstance(classes, list) or not classes:
+        raise AssertionError("Health response is missing its class labels")
+    if not all(isinstance(label, str) and label.strip() for label in classes):
+        raise AssertionError("Health response contains an invalid class label")
+    if len(classes) != len(set(classes)):
+        raise AssertionError("Health response contains duplicate class labels")
+
+    class_count = health.get("class_count", len(classes))
+    if isinstance(class_count, bool) or not isinstance(class_count, int):
+        raise AssertionError(f"Invalid class_count: {class_count!r}")
+    if class_count not in SUPPORTED_CLASS_COUNTS:
+        raise AssertionError(
+            f"Expected a supported 50- or 100-class model, got {class_count}"
+        )
+    if class_count != len(classes):
+        raise AssertionError(
+            f"Health class_count={class_count}, but returned {len(classes)} labels"
+        )
+    if expected_classes is not None and class_count != expected_classes:
+        raise AssertionError(
+            f"Expected {expected_classes} classes, API returned {class_count}"
+        )
+    return health
+
+
+def main(base_url, expected_classes=None):
     base_url = base_url.rstrip("/")
     status, payload = request(base_url + "/api/health")
-    health = json.loads(payload)
-    assert status == 200 and health.get("ok") is True, f"Health failed: {status}: {health}"
-    classes = health.get("classes", [])
-    assert len(classes) == 50 and len(set(classes)) == 50, "Expected 50 unique labels"
-    print("PASS: health and 50 unique labels")
+    health = validate_health_response(status, payload, expected_classes)
+    classes = health["classes"]
+    print(f"PASS: health and {len(classes)} unique labels")
 
     body, mime = multipart_image(b"this is not an image", "fake.png")
     status, _ = request(base_url + "/api/predict", body, mime)
@@ -56,10 +93,13 @@ def main(base_url):
     Image.new("RGB", (224, 224), (120, 170, 80)).save(buf, format="PNG")
     body, mime = multipart_image(buf.getvalue())
     status, payload = request(base_url + "/api/predict", body, mime)
-    result = json.loads(payload)
+    try:
+        result = json.loads(payload)
+    except (TypeError, ValueError) as exc:
+        raise AssertionError("Prediction endpoint did not return valid JSON") from exc
     assert status == 200, f"Prediction failed: {status}: {result}"
     assert result.get("mon") in classes, "Unknown predicted class"
-    assert 0 <= result.get("do_tin_cay", -1) <= 1, "Invalid confidence"
+    assert 0 <= result.get("do_tin_cay", -1) <= 1, "Invalid model score"
     top3 = result.get("top3", [])
     assert len(top3) == 3, f"Expected top3, got {top3}"
     assert all(item.get("mon") in classes for item in top3), "Unknown top3 label"
@@ -69,6 +109,14 @@ def main(base_url):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python ml/service/smoke_test.py https://YOUR-PREVIEW.vercel.app")
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("base_url", help="Preview or production API base URL")
+    parser.add_argument(
+        "--expected-classes",
+        type=int,
+        choices=sorted(SUPPORTED_CLASS_COUNTS),
+        default=None,
+        help="Optionally require a specific model variant (50 or 100 classes)",
+    )
+    args = parser.parse_args()
+    main(args.base_url, args.expected_classes)

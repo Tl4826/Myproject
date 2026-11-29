@@ -71,11 +71,11 @@ export default function HomePage() {
                             </div>
                             <div className="text-[10px] text-slate-500 font-bold">
                                 {heroScannedDish.hasNutrition && `P:${heroScannedDish.protein}g C:${heroScannedDish.carbs}g F:${heroScannedDish.fat}g • `}
-                                {heroScannedDish.conf == null ? 'Món do bạn chọn (không có xác suất AI)' : `Độ tin cậy nhận diện ${heroScannedDish.conf}%`}
+                                {heroScannedDish.conf == null ? 'Món do bạn chọn (không có xác suất AI)' : `Điểm AI (softmax, chưa hiệu chuẩn): ${heroScannedDish.conf}%`}
                             </div>
                             {!!scanCandidates.length && (
                                 <div className="rounded-xl bg-slate-50 p-2 space-y-2">
-                                    <p className="text-[11px] font-bold text-slate-700">Top 3 dự đoán — chọn món đúng nếu AI nhầm:</p>
+                                    <p className="text-[11px] font-bold text-slate-700">Top 3 dự đoán — điểm softmax chưa hiệu chuẩn; chọn món đúng nếu AI nhầm:</p>
                                     <div className="flex flex-wrap gap-1.5">
                                         {scanCandidates.map((candidate, i) => (
                                             <button key={candidate.mon} type="button" onClick={() => chooseScannedDish(candidate.mon)}
@@ -109,9 +109,9 @@ export default function HomePage() {
                                 </div>
                             )}
                             {heroScannedDish.hasNutrition
-                                ? <p className="text-[10px] text-amber-700 font-semibold">Dinh dưỡng ước tính theo khẩu phần tham khảo, không suy ra lượng ăn thực tế từ ảnh.</p>
+                                ? <p className="text-[10px] text-amber-700 font-semibold">Dinh dưỡng là ước tính theo khẩu phần tham khảo (không đo từ ảnh); cần đối chiếu khẩu phần thực tế.</p>
                                 : <p className="text-[10px] text-amber-700 font-bold">Chưa có dữ liệu dinh dưỡng cho món này. Bạn vẫn có thể lưu tên món vào nhật ký; món chưa được tính vào tổng kcal.</p>}
-                            {!heroScannedDish.sure && !heroScannedDish.manuallySelected && <p className="text-[10px] font-bold text-amber-600">⚠️ Độ tin cậy thấp; hãy chụp lại hoặc chọn món đúng.</p>}
+                            {!heroScannedDish.sure && !heroScannedDish.manuallySelected && <p className="text-[10px] font-bold text-amber-600">⚠️ Điểm AI thấp; hãy chụp lại hoặc chọn món đúng.</p>}
                             <p className="text-xs text-slate-600">Khi lưu, tên món và dữ liệu nhật ký được lưu theo tài khoản trên máy chủ; ảnh không được lưu vào nhật ký.</p>
                             {(
                                 <button

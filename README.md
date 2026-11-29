@@ -10,7 +10,7 @@
 - **AI:** 100-class ONNX classifier (30 Vietnamese + 70 Food-101 classes), served by FastAPI, with a 50-class fallback.
 - **Web:** Next.js 14 App Router, React 18, Tailwind CSS; camera/upload, top-3 prediction review, diary, reports, About and Contact.
 - **Backend:** Vercel Node endpoints for email/social authentication and account-scoped diary; Neon PostgreSQL schema in `database/schema.sql`. Email credentials are checked server-side. New diary entries for verified email and social accounts use the server API; legacy email meals and some profile/report data remain device-local.
-- **Limitations:** Nutrition estimates cover only a subset of labels. See the evidence links below for separately verified real-photo, authentication, diary and telemetry behavior.
+- **Limitations:** PR #86 adds reference nutrition estimates for all 100 labels, but these are recipe/serving estimates, not measurements from an image or laboratory data. Main remains unchanged until the PR is reviewed and merged.
 
 ## Run the project locally
 
@@ -82,7 +82,7 @@ Browser (Next.js 14 / React)
 |---|---|
 | Food100 ONNX model | Model files and FastAPI inference integrated; production health returned HTTP 200 with 100 classes on 26 November 2026 |
 | Camera and photo upload | Production pizza upload, Top 1 pizza, selection and diary rendering passed ([real-photo test](https://github.com/Tl4826/Myproject/actions/runs/45799739417)); one photo is not an accuracy evaluation |
-| Nutrition estimates | Local lookup for a subset of labels, not all 100 |
+| Nutrition estimates | Main currently has a subset; PR #86 adds reference estimates for all 100 labels on its branch. Values remain serving-level estimates, not measured portions. |
 | Email authentication | Node API with password hashing and server-side session; registration, session validation and wrong/unregistered credentials tested on production ([AUTH evidence](https://github.com/Tl4826/Myproject/actions/runs/45799243828), [unregistered login](https://github.com/Tl4826/Myproject/actions/runs/45798437764)) |
 | Google/Facebook authentication | Server API present; provider configuration and live sign-in must be verified |
 | PostgreSQL | Neon PostgreSQL [schema and ERD](docs/database-schema.md); production authenticated diary CRUD passed in workflow 45799243828 |
@@ -99,8 +99,12 @@ Production GET checks on 26 November returned HTTP 200 and route-specific titles
 - Food100 training instructions and dataset sources: [ml/TRAIN_100.md](ml/TRAIN_100.md).
 - Exported model information and exact checksum: [ml/models_food100/README.md](ml/models_food100/README.md).
 - Real-world photo evaluation procedure: [ml/REAL_PHOTO_EVALUATION.md](ml/REAL_PHOTO_EVALUATION.md).
-- The training workflow reported a held-out test accuracy around **83.83%** (22,540 test images; macro-F1 around **0.839**). This comes from the recorded Colab run, **not a new verification performed by this README update**. Include the original saved metrics/artifacts when presenting it as an assessed result.
-- Accuracy on held-out dataset images does not guarantee accuracy on new phone photos; ask users to confirm uncertain predictions.
+- Colab runner notebook: [ml/colab_real_photo_evaluation.ipynb](ml/colab_real_photo_evaluation.ipynb).
+- Food100 evaluation limits and independent photo-test procedure: [ml/FOOD100_EVALUATION.md](ml/FOOD100_EVALUATION.md).
+- Nutrition estimates and source limitations for all 100 labels: [docs/NUTRITION_DATA.md](docs/NUTRITION_DATA.md).
+- The saved Colab run reports held-out test accuracy **83.8287%**, macro-F1 **0.83899**, across **22,540 images and 100 classes** ([recorded metrics](ml/models_food100/evaluation/test_metrics.json)). The ONNX artifact downloaded from Drive matched the documented SHA-256. These metrics were not independently recomputed in this update.
+- The current Drive photo set contains 124 images across 5/100 classes (Com tam, Pho, Bun thit nuong, Banh beo, Banh khot). It is useful for per-class real-photo checks but is not a full 100-class evaluation.
+- API softmax scores are not calibrated probabilities, and the closed-set model has no unknown-food detector; users should confirm the dish, especially for low scores or unsupported foods.
 
 ## Team responsibilities (original plan)
 
@@ -113,6 +117,6 @@ Production GET checks on 26 November returned HTTP 200 and route-specific titles
 
 ## Caveats and academic integrity
 
-Nutrition values are approximations per standard serving; a single image cannot provide reliably measured calories, portion weight or protein. Predictions can be wrong or uncertain. Do not use the prototype for medical advice. Cite all datasets, code and papers in the final report; see Food-101 and EfficientNet references in [ml/TRAIN_100.md](ml/TRAIN_100.md).
+Nutrition values are reference approximations per standard serving; a single image cannot provide reliably measured calories, portion weight or protein. The classifier returns an uncalibrated softmax score and always selects from its supported labels, so unsupported/non-food images may be mislabeled. Predictions can be wrong or uncertain. Do not use the prototype for medical advice. Cite all datasets, code and papers in the final report; see Food-101 and EfficientNet references in [ml/TRAIN_100.md](ml/TRAIN_100.md).
 
 No passwords, personal photos, API keys, database URLs or `.env` secrets should be committed to this public repository.
