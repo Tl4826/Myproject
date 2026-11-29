@@ -18,6 +18,9 @@ function parseOrigin(value) {
 }
 
 export function runtimeBackend(env = process.env) {
+    if (env.NUTRIVN_HOSTING === 'cloudflare') {
+        return { readOrigin: 'https://nutrivn-auth-api.onrender.com' };
+    }
     if (env.NUTRIVN_STAGING_API_ORIGIN) {
         const staging = parseOrigin(env.NUTRIVN_STAGING_API_ORIGIN);
         if (staging?.startsWith('https://') && !productionOrigins.has(staging)) {
