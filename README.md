@@ -2,6 +2,25 @@
 
 > VNUK course project: image-based food recognition, a nutrition-estimate interface, a daily meal diary, and an experimental AI model service.
 
+## Video Demo & Ảnh chụp sản phẩm (29/11/2026)
+
+- **Video giới thiệu sản phẩm:** [Xem video demo NutriVN (MP4, 16 MB)](NutriVN-demo.mp4)
+- **Website triển khai trực tiếp:** https://myproject.tl04082006.workers.dev
+
+| Trang chủ (`/`, Desktop 1440px) | Quét AI & Lộ trình (`/home`, Desktop 1440px) |
+| :---: | :---: |
+| ![Trang chủ NutriVN](docs/demo/screenshots/landing-desktop-1440.png) | ![Quét món ăn AI và lộ trình](docs/demo/screenshots/home-desktop-1440.png) |
+
+| Nhật ký từ PostgreSQL (`/diary`, Desktop 1440px) | Báo cáo 7 ngày (`/baocao`, Desktop 1440px) |
+| :---: | :---: |
+| ![Nhật ký bữa ăn từ Neon PostgreSQL](docs/demo/screenshots/diary-desktop-1440.png) | ![Báo cáo xu hướng calo 7 ngày](docs/demo/screenshots/baocao-desktop-1440.png) |
+
+| Giới thiệu (`/about`, Desktop 1440px) | Liên hệ (`/contact`, Mobile 375px) | Đăng ký (`/dangki`, Mobile 375px) |
+| :---: | :---: | :---: |
+| ![Giới thiệu NutriVN](docs/demo/screenshots/about-desktop-1440.png) | ![Liên hệ trên điện thoại 375px](docs/demo/screenshots/contact-mobile-375.png) | ![Đăng ký trên điện thoại 375px](docs/demo/screenshots/register-mobile-375.png) |
+
+Xem thêm toàn bộ 24 ảnh responsive (`375 / 768 / 1440px`) tại [docs/RESPONSIVE_REPORT.md](docs/RESPONSIVE_REPORT.md), ảnh GA4/Sentry tại [docs/evidence/TASK4_RESULTS.md](docs/evidence/TASK4_RESULTS.md) và ảnh trước/sau góp ý UI/UX tại [docs/PEER_FEEDBACK.md](docs/PEER_FEEDBACK.md).
+
 ## Final submission evidence (29 November 2026)
 
 - **Repository:** https://github.com/Tl4826/Myproject
