@@ -49,6 +49,10 @@ jobs:
       - name: Generate explicit major-upgrade candidate (not deployed)
         working-directory: web
         run: |
+          if npm audit --audit-level=high; then
+            echo 'Committed dependencies already pass audit; no upgrade candidate needed.'
+            exit 0
+          fi
           npm view next@16.4.6 peerDependencies engines --json
           npm install --package-lock-only --ignore-scripts --save-exact next@16.4.6 react@19 react-dom@19
           npm install --package-lock-only --ignore-scripts --save-dev --save-exact postcss@latest
@@ -78,3 +82,6 @@ jobs:
       - name: Gate candidate on remaining high or critical vulnerabilities
         working-directory: web
         run: npm audit --audit-level=high
+
+      - name: Require reviewed dependency changes to be committed
+        run: git diff --exit-code -- web/package.json web/package-lock.json
