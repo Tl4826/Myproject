@@ -43,6 +43,17 @@ class TestAmbiguityWarning(unittest.TestCase):
         self.assertEqual(len(result["top3"]), 3)
         self.assertIn("chac_chan", result)  # backwards-compatible field
 
+    def test_low_confidence_requests_confirmation(self):
+        logits = np.zeros((1, len(CLASSES)), dtype=np.float32)
+        logits[0, 0] = 2.5
+        with patch("app.sess.run", return_value=[logits]):
+            response = self.client.post("/predict", files={"file": ("sample.png", sample_image(), "image/png")})
+        self.assertEqual(response.status_code, 200)
+        result = response.json()
+        self.assertTrue(result["can_xac_nhan"])
+        self.assertFalse(result["chac_chan"])
+        self.assertFalse(result["unknown_class_detection"])
+
     def test_clear_winner_does_not_request_confirmation(self):
         result = self.predict_with_logits(4.0, 1.0)
         self.assertFalse(result["can_xac_nhan"])
