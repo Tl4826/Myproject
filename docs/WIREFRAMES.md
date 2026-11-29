@@ -6,10 +6,10 @@ Prepared on 28 November 2026 after the trial assessment, based on main at `5aa63
 
 | Route | Existing implementation | Existing responsive evidence |
 |---|---|---|
-| / | [Landing](../web/src/app/(guest)/page.jsx) | [375](responsive/landing-375.png) · [1440](responsive/landing-1440.png) |
-| /home | [Scan](../web/src/app/(protected)/home/page.jsx) | [375](responsive/home-375.png) · [1440](responsive/home-1440.png) |
-| /diary | [Diary](../web/src/app/(protected)/diary/page.jsx) | [375](responsive/diary-375.png) · [1440](responsive/diary-1440.png) |
-| /baocao | [Reports](../web/src/app/(protected)/baocao/page.jsx) | [375](responsive/baocao-375.png) · [1440](responsive/baocao-1440.png) |
+| / | [Landing](../web/src/app/%28guest%29/page.jsx) | [375](responsive/landing-375.png) · [1440](responsive/landing-1440.png) |
+| /home | [Scan](../web/src/app/%28protected%29/home/page.jsx) | [375](responsive/home-375.png) · [1440](responsive/home-1440.png) |
+| /diary | [Diary](../web/src/app/%28protected%29/diary/page.jsx) | [375](responsive/diary-375.png) · [1440](responsive/diary-1440.png) |
+| /baocao | [Reports](../web/src/app/%28protected%29/baocao/page.jsx) | [375](responsive/baocao-375.png) · [1440](responsive/baocao-1440.png) |
 | /about | [About](../web/src/app/about/page.jsx) | [375](responsive/about-375.png) · [1440](responsive/about-1440.png) |
 | /contact | [Contact](../web/src/app/contact/page.jsx) | [375](responsive/contact-375.png) · [1440](responsive/contact-1440.png) |
 

@@ -39,3 +39,12 @@ Chạy kiểm thử trực tiếp trên bản build production Next.js (`next bu
     2. Chỉnh nhãn đơn vị `(kcal)` ở thẻ tổng quan Desktop trong `web/src/app/(protected)/diary/page.jsx` để tránh trùng strict-mode locator `540 kcal` (`NV2-DIARY-004`, `NV2-DIARY-007` PASS).
 - **Security Tests (`web/tests-security/auth-security.spec.cjs`, 12 ca kiểm thử):** **11/12 PASS**.
   - Lưu ý ca `NV2-SEC-011` fail do file test hiện có gọi `login` trực tiếp trong `beforeEach` rỗng mà chưa gọi `register(page)` trước (mock `/api/email-auth` của chính file test trả về `401`); hành vi "không ghi nhớ chỉ dùng `sessionStorage`" đã được xác minh **PASS** ở `NV2-SESSION-002` trong `tests-v2` (không sửa file test của QA để giữ nguyên phạm vi công việc).
+
+---
+
+## 4. Góp ý nhóm NutriVN gửi sang nhóm khác (Task 5a)
+
+| Nhóm được góp ý | Repo & Liên kết Issue | Trạng thái |
+| :--- | :--- | :--- |
+| **Nhóm CaRảnh** | [letuanlocc/basic_web — Issue #83](https://github.com/letuanlocc/basic_web/issues/83) | ✅ Đã gửi và nhận phản hồi kèm sửa lỗi từ nhóm CaRảnh |
+| **Nhóm 2 — Remi** | [Kaiser-2504/Project_Remi — Issue #76](https://github.com/Kaiser-2504/Project_Remi/issues/76) · [Nội dung & ghi chú](./feedback/REMI_OUTGOING_REVIEW.md) | ✅ Đã mở Issue thật ngày 29/11/2026; đang chờ phản hồi từ nhóm Remi |
