@@ -1,0 +1,17 @@
+
+Running 12 tests using 1 worker
+
+  Γ£ô   1 [chromium] ΓÇ║ tests-security\auth-security.spec.cjs:263:1 ΓÇ║ NV2-SEC-001 | ─É─âng k├╜ v├á ─æ─âng nhß║¡p vß╗¢i mß║¡t khß║⌐u ─æ├║ng (3.7s)
+  Γ£ô   2 [chromium] ΓÇ║ tests-security\auth-security.spec.cjs:282:1 ΓÇ║ NV2-SEC-002 | Tß╗½ chß╗æi mß║¡t khß║⌐u sai cß╗ºa t├ái khoß║ún ─æ├ú ─æ─âng k├╜ (2.6s)
+  Γ£ô   3 [chromium] ΓÇ║ tests-security\auth-security.spec.cjs:301:1 ΓÇ║ NV2-SEC-003 | Tß╗½ chß╗æi email ch╞░a tß╗½ng ─æ─âng k├╜ (1.3s)
+  Γ£ô   4 [chromium] ΓÇ║ tests-security\auth-security.spec.cjs:318:1 ΓÇ║ NV2-SEC-004 | Ng─ân ─æ─âng k├╜ tr├╣ng ─æß╗ïa chß╗ë email (2.5s)
+  Γ£ô   5 [chromium] ΓÇ║ tests-security\auth-security.spec.cjs:341:1 ΓÇ║ NV2-SEC-005 | Kh├┤ng chß║Ñp nhß║¡n c├íc mß║¡t khß║⌐u sai kh├íc nhau (3.7s)
+  Γ£ô   6 [chromium] ΓÇ║ tests-security\auth-security.spec.cjs:365:1 ΓÇ║ NV2-SEC-006 | Giß║ú mß║ío localStorage kh├┤ng cß║Ñp quyß╗ün truy cß║¡p (1.7s)
+  Γ£ô   7 [chromium] ΓÇ║ tests-security\auth-security.spec.cjs:392:1 ΓÇ║ NV2-SEC-007 | Giß║ú mß║ío sessionStorage kh├┤ng cß║Ñp quyß╗ün truy cß║¡p (1.7s)
+  Γ£ô   8 [chromium] ΓÇ║ tests-security\auth-security.spec.cjs:419:1 ΓÇ║ NV2-SEC-008 | Mß║¡t khß║⌐u kh├┤ng xuß║Ñt hiß╗çn trong browser storage (1.6s)
+  Γ£ô   9 [chromium] ΓÇ║ tests-security\auth-security.spec.cjs:439:1 ΓÇ║ NV2-SEC-009 | Kh├┤ng cho gß╗¡i form vß╗¢i tr╞░ß╗¥ng bß║»t buß╗Öc trß╗æng (1.5s)
+  Γ£ô  10 [chromium] ΓÇ║ tests-security\auth-security.spec.cjs:477:1 ΓÇ║ NV2-SEC-010 | Email sai ─æß╗ïnh dß║íng kh├┤ng thß╗â gß╗¡i form (1.5s)
+  Γ£ô  11 [chromium] ΓÇ║ tests-security\auth-security.spec.cjs:506:1 ΓÇ║ NV2-SEC-011 | Kh├┤ng ghi nhß╗¢ chß╗ë tß║ío phi├¬n sessionStorage (3.8s)
+  Γ£ô  12 [chromium] ΓÇ║ tests-security\auth-security.spec.cjs:551:1 ΓÇ║ NV2-SEC-012 | Kh├┤ng c├│ phi├¬n kh├┤ng ─æ╞░ß╗úc truy cß║¡p trang ri├¬ng t╞░ (2.8s)
+
+  12 passed (29.8s)

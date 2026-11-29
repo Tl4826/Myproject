@@ -1,0 +1,349 @@
+
+Running 64 tests using 1 worker
+
+  Γ£ô   1 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:80:1 ΓÇ║ NV2-AI-001 | Hiß╗ân thß╗ï chß╗⌐c n─âng qu├⌐t 100 m├│n ─ân (5.9s)
+  Γ£ô   2 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:84:1 ΓÇ║ NV2-AI-002 | Ch╞░a qu├⌐t ß║únh hiß╗ân thß╗ï trß║íng th├íi ban ─æß║ºu (2.4s)
+  Γ£ô   3 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:88:1 ΓÇ║ NV2-AI-003 | Input upload chß╗ë chß║Ñp nhß║¡n ß║únh (3.5s)
+  Γ£ô   4 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:93:1 ΓÇ║ NV2-AI-004 | Tß╗½ chß╗æi tß╗çp v─ân bß║ún (2.6s)
+  Γ£ô   5 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:98:1 ΓÇ║ NV2-AI-005 | Tß╗½ chß╗æi tß╗çp ß║únh v╞░ß╗út 8MB (3.7s)
+  Γ£ô   6 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:103:1 ΓÇ║ NV2-AI-006 | API nhß║¡n diß╗çn trß║ú vß╗ü Pizza v├á 540 kcal (2.2s)
+  Γ£ô   7 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:111:1 ΓÇ║ NV2-AI-007 | Hiß╗ân thß╗ï Top 3 dß╗▒ ─æo├ín (2.1s)
+  Γ£ô   8 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:120:1 ΓÇ║ NV2-AI-008 | Chß╗ìn Sushi cß║¡p nhß║¡t calo th├ánh 350 (2.1s)
+  Γ£ô   9 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:128:1 ΓÇ║ T├¼m m├│n thay thß║┐ theo tiß║┐ng Viß╗çt c├│ dß║Ñu v├á kh├┤ng dß║Ñu (2.3s)
+  Γ£ô  10 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:150:1 ΓÇ║ NV2-AI-009 | X├íc nhß║¡n kß║┐t quß║ú c├│ ─æiß╗âm thß║Ñp tr╞░ß╗¢c khi l╞░u (2.5s)
+  Γ£ô  11 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:167:1 ΓÇ║ Kß║┐t quß║ú s├ít ─æiß╗âm vß║½n cß║ºn x├íc nhß║¡n khi chß╗ìn lß║íi dß╗▒ ─æo├ín ban ─æß║ºu (2.6s)
+  Γ£ô  12 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:191:1 ΓÇ║ ─É─âng xuß║Ñt huß╗╖ l╞░ß╗út qu├⌐t ─æang chß╗¥ tr╞░ß╗¢c khi ─æß╗òi t├ái khoß║ún (3.1s)
+  Γ£ô  13 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:216:1 ΓÇ║ NV2-AI-010 | M├│n thiß║┐u dß╗» liß╗çu dinh d╞░ß╗íng (1.9s)
+  Γ£ô  14 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:230:1 ΓÇ║ NV2-AI-011 | API trß║ú HTTP 500 hiß╗ân thß╗ï lß╗ùi (1.9s)
+  Γ£ô  15 [chromium] ΓÇ║ tests-v2\ai-food100.spec.cjs:238:1 ΓÇ║ NV2-AI-012 | API trß║ú t├¬n m├│n kh├┤ng hß╗úp lß╗ç (2.0s)
+  Γ£ô  16 [chromium] ΓÇ║ tests-v2\api-ui.spec.cjs:50:1 ΓÇ║ NV2-API-001 | HTTP 503 ─æ╞░ß╗úc xß╗¡ l├╜ (2.2s)
+  Γ£ô  17 [chromium] ΓÇ║ tests-v2\api-ui.spec.cjs:59:1 ΓÇ║ NV2-API-002 | Mß║Ñt kß║┐t nß╗æi API kh├┤ng l├ám treo UI (2.0s)
+  Γ£ô  18 [chromium] ΓÇ║ tests-v2\api-ui.spec.cjs:68:1 ΓÇ║ NV2-API-003 | Phß║ún hß╗ôi JSON kh├┤ng hß╗úp lß╗ç ─æ╞░ß╗úc xß╗¡ l├╜ (1.9s)
+  Γ£ô  19 [chromium] ΓÇ║ tests-v2\api-ui.spec.cjs:77:1 ΓÇ║ NV2-API-004 | Top3 trß╗æng vß║½n giß╗» dß╗▒ ─æo├ín ch├¡nh (2.0s)
+  Γ£ô  20 [chromium] ΓÇ║ tests-v2\api-ui.spec.cjs:92:1 ΓÇ║ NV2-UI-001 | Desktop hiß╗ân thß╗ï form ─æ─âng nhß║¡p (1.2s)
+  Γ£ô  21 [chromium] ΓÇ║ tests-v2\api-ui.spec.cjs:103:1 ΓÇ║ NV2-UI-002 | Mobile hiß╗ân thß╗ï form ─æ─âng nhß║¡p (1.0s)
+  Γ£ô  22 [chromium] ΓÇ║ tests-v2\api-ui.spec.cjs:117:1 ΓÇ║ NV2-UI-003 | Mobile truy cß║¡p nhß║¡t k├╜ (2.3s)
+  Γ£ô  23 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:32:1 ΓÇ║ NV2-AUTH-008 | Tß╗½ chß╗æi email ─æ─âng nhß║¡p sai ─æß╗ïnh dß║íng (1.2s)
+  Γ£ô  24 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:41:1 ΓÇ║ NV2-AUTH-009 | Tß╗½ chß╗æi email ─æ─âng k├╜ sai ─æß╗ïnh dß║íng (1.9s)
+  Γ£ô  25 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:50:1 ΓÇ║ NV2-AUTH-010 | ─É─âng k├╜ y├¬u cß║ºu nhß║¡p hß╗ì t├¬n (1.3s)
+  Γ£ô  26 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:59:1 ΓÇ║ NV2-AUTH-011 | ─É─âng k├╜ tß╗½ chß╗æi mß║¡t khß║⌐u d╞░ß╗¢i 6 k├╜ tß╗▒ (1.2s)
+  Γ£ô  27 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:69:1 ΓÇ║ NV2-AUTH-012 | Ph├¡m Escape quay vß╗ü trang giß╗¢i thiß╗çu (1.9s)
+  Γ£ô  28 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:83:1 ΓÇ║ NV2-SESSION-001 | Ghi nhß╗¢ ─æ─âng nhß║¡p bß║¡t mß║╖c ─æß╗ïnh (1.6s)
+  Γ£ô  29 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:89:1 ΓÇ║ NV2-SESSION-002 | Kh├┤ng ghi nhß╗¢ th├¼ d├╣ng sessionStorage (1.9s)
+  Γ£ô  30 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:101:1 ΓÇ║ NV2-SESSION-003 | Ghi nhß╗¢ th├¼ d├╣ng localStorage (1.7s)
+  Γ£ô  31 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:113:1 ΓÇ║ NV2-SESSION-004 | Reload vß║½n giß╗» phi├¬n ─æ├ú ghi nhß╗¢ (1.9s)
+  Γ£ô  32 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:121:1 ΓÇ║ NV2-SESSION-005 | Browser context mß╗¢i kh├┤ng kß║┐ thß╗½a ─æ─âng nhß║¡p (1.4s)
+  Γ£ô  33 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:142:1 ΓÇ║ NV2-ROUTE-001 | Ch╞░a ─æ─âng nhß║¡p kh├┤ng ─æ╞░ß╗úc v├áo Home (1.4s)
+  Γ£ô  34 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:148:1 ΓÇ║ NV2-ROUTE-002 | Ch╞░a ─æ─âng nhß║¡p kh├┤ng ─æ╞░ß╗úc v├áo b├ío c├ío (1.6s)
+  Γ£ô  35 [chromium] ΓÇ║ tests-v2\auth-extra.spec.cjs:154:1 ΓÇ║ NV2-ROUTE-003 | ─É├ú ─æ─âng nhß║¡p kh├┤ng quay lß║íi form ─æ─âng nhß║¡p (2.1s)
+  Γ£ô  36 [chromium] ΓÇ║ tests-v2\auth.spec.cjs:10:1 ΓÇ║ NV2-AUTH-001 | Trang ─æ─âng nhß║¡p hiß╗ân thß╗ï (1.2s)
+  Γ£ô  37 [chromium] ΓÇ║ tests-v2\auth.spec.cjs:17:1 ΓÇ║ NV2-AUTH-002 | Trang ─æ─âng k├╜ hiß╗ân thß╗ï (1.2s)
+  Γ£ô  38 [chromium] ΓÇ║ tests-v2\auth.spec.cjs:24:1 ΓÇ║ NV2-AUTH-003 | ─É─âng nhß║¡p c├│ c├íc tr╞░ß╗¥ng bß║»t buß╗Öc (1.1s)
+  Γ£ô  39 [chromium] ΓÇ║ tests-v2\auth.spec.cjs:31:1 ΓÇ║ NV2-AUTH-004 | Mß║¡t khß║⌐u y├¬u cß║ºu ├¡t nhß║Ñt 6 k├╜ tß╗▒ (1.1s)
+  Γ£ô  40 [chromium] ΓÇ║ tests-v2\auth.spec.cjs:38:1 ΓÇ║ NV2-AUTH-005 | C├│ thß╗â hiß╗çn v├á ß║⌐n mß║¡t khß║⌐u (1.4s)
+  Γ£ô  41 [chromium] ΓÇ║ tests-v2\auth.spec.cjs:57:1 ΓÇ║ NV2-AUTH-006 | C├│ thß╗â chuyß╗ân tß╗½ ─æ─âng nhß║¡p sang ─æ─âng k├╜ (1.4s)
+  Γ£ô  42 [chromium] ΓÇ║ tests-v2\auth.spec.cjs:67:1 ΓÇ║ NV2-AUTH-007 | Ch╞░a ─æ─âng nhß║¡p kh├┤ng ─æ╞░ß╗úc v├áo nhß║¡t k├╜ (1.1s)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+  Γ£ô  43 [chromium] ΓÇ║ tests-v2\diary.spec.cjs:134:1 ΓÇ║ NV2-DIARY-001 | Truy cß║¡p trang nhß║¡t k├╜ (2.8s)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+  Γ£ô  44 [chromium] ΓÇ║ tests-v2\diary.spec.cjs:144:1 ΓÇ║ NV2-DIARY-002 | T├ái khoß║ún mß╗¢i c├│ nhß║¡t k├╜ trß╗æng (2.8s)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+  Γ£ô  45 [chromium] ΓÇ║ tests-v2\diary.spec.cjs:158:1 ΓÇ║ Nhß║¡t k├╜ trß╗æng mß╗ƒ ─æ├║ng khu vß╗▒c qu├⌐t tr├¬n ─æiß╗çn thoß║íi (3.1s)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/predict
+[QA RESPONSE] 201 http://127.0.0.1:5173/api/diary
+  Γ£ô  46 [chromium] ΓÇ║ tests-v2\diary.spec.cjs:169:1 ΓÇ║ NV2-DIARY-003 | L╞░u m├│n ─ân tß╗½ kß║┐t quß║ú AI (3.7s)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/predict
+[QA RESPONSE] 201 http://127.0.0.1:5173/api/diary
+  Γ£ô  47 [chromium] ΓÇ║ tests-v2\diary.spec.cjs:183:1 ΓÇ║ NV2-DIARY-004 | Hiß╗ân thß╗ï ─æ├║ng t├¬n m├│n calo v├á macro (3.3s)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/predict
+[QA RESPONSE] 201 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+  Γ£ô  48 [chromium] ΓÇ║ tests-v2\diary.spec.cjs:199:1 ΓÇ║ NV2-DIARY-005 | Thay ─æß╗òi loß║íi bß╗»a ─ân (4.5s)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/predict
+[QA RESPONSE] 201 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary?id=c545014c-e43b-49ba-b566-f7282453965d
+  Γ£ô  49 [chromium] ΓÇ║ tests-v2\diary.spec.cjs:222:1 ΓÇ║ NV2-DIARY-006 | X├│a m├│n khß╗Åi nhß║¡t k├╜ (5.6s)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/predict
+[QA RESPONSE] 201 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+  Γ£ô  50 [chromium] ΓÇ║ tests-v2\diary.spec.cjs:247:1 ΓÇ║ NV2-DIARY-007 | Nhß║¡t k├╜ vß║½n tß╗ôn tß║íi sau reload (7.9s)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/predict
+[QA RESPONSE] 201 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/predict
+[QA RESPONSE] 201 http://127.0.0.1:5173/api/diary
+  Γ£ô  51 [chromium] ΓÇ║ tests-v2\diary.spec.cjs:265:1 ΓÇ║ NV2-DIARY-008 | L╞░u nhiß╗üu m├│n v├á t├¡nh tß╗òng calo (5.7s)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/predict
+[QA RESPONSE] 201 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/predict
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/predict
+[QA RESPONSE] 201 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 201 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+  Γ£ô  52 [chromium] ΓÇ║ tests-v2\diary.spec.cjs:287:1 ΓÇ║ NV2-DIARY-009 | Hai t├ái khoß║ún c├│ nhß║¡t k├╜ ─æß╗Öc lß║¡p (11.9s)
+[QA RESPONSE] 200 http://127.0.0.1:5173/login
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 401 http://127.0.0.1:5173/api/social-auth
+[BROWSER ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/email-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/predict
+[QA RESPONSE] 201 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/social-auth
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/diary
+[QA RESPONSE] 200 http://127.0.0.1:5173/api/predict
+[QA RESPONSE] 201 http://127.0.0.1:5173/api/diary
+  Γ£ô  53 [chromium] ΓÇ║ tests-v2\diary.spec.cjs:338:1 ΓÇ║ NV2-DIARY-010 | M├│n thiß║┐u dinh d╞░ß╗íng kh├┤ng l├ám sai tß╗òng calo (4.2s)
+  Γ£ô  54 [chromium] ΓÇ║ tests-v2\nutrition.spec.cjs:49:1 ΓÇ║ NV2-NUTRI-001 | Y├¬u cß║ºu nhß║¡p hß╗ì t├¬n (2.4s)
+  Γ£ô  55 [chromium] ΓÇ║ tests-v2\nutrition.spec.cjs:56:1 ΓÇ║ NV2-NUTRI-002 | Tß╗½ chß╗æi tuß╗òi ngo├ái giß╗¢i hß║ín (2.5s)
+  Γ£ô  56 [chromium] ΓÇ║ tests-v2\nutrition.spec.cjs:65:1 ΓÇ║ NV2-NUTRI-003 | Tß╗½ chß╗æi chiß╗üu cao ngo├ái giß╗¢i hß║ín (2.4s)
+  Γ£ô  57 [chromium] ΓÇ║ tests-v2\nutrition.spec.cjs:76:1 ΓÇ║ NV2-NUTRI-004 | Tß╗½ chß╗æi c├ón nß║╖ng ngo├ái giß╗¢i hß║ín (2.4s)
+  Γ£ô  58 [chromium] ΓÇ║ tests-v2\nutrition.spec.cjs:87:1 ΓÇ║ NV2-NUTRI-005 | BMI t├¡nh ─æ├║ng bß╗æn mß╗⌐c thß╗â trß║íng (2.4s)
+  Γ£ô  59 [chromium] ΓÇ║ tests-v2\nutrition.spec.cjs:105:1 ΓÇ║ NV2-NUTRI-006 | L╞░u hß╗ô s╞í v├á kh├┤i phß╗Ñc sau reload (2.6s)
+  Γ£ô  60 [chromium] ΓÇ║ tests-v2\reports.spec.cjs:57:1 ΓÇ║ NV2-REPORT-001 | Truy cß║¡p trang b├ío c├ío 7 ng├áy (2.5s)
+  Γ£ô  61 [chromium] ΓÇ║ tests-v2\reports.spec.cjs:64:1 ΓÇ║ NV2-REPORT-002 | B├ío c├ío trß╗æng hiß╗ân thß╗ï ch╞░a c├│ dß╗» liß╗çu (2.5s)
+  Γ£ô  62 [chromium] ΓÇ║ tests-v2\reports.spec.cjs:74:1 ΓÇ║ NV2-REPORT-003 | B├ío c├ío hiß╗ân thß╗ï mß╗Ñc ti├¬u 1600 kcal (2.5s)
+  Γ£ô  63 [chromium] ΓÇ║ tests-v2\reports.spec.cjs:81:1 ΓÇ║ NV2-REPORT-004 | T├¡nh trung b├¼nh 540 kcal tß╗½ nhß║¡t k├╜ (2.9s)
+  Γ£ô  64 [chromium] ΓÇ║ tests-v2\reports.spec.cjs:90:1 ΓÇ║ NV2-REPORT-005 | L╞░u b├ío c├ío tuß║ºn v├á duy tr├¼ sau reload (3.8s)
+
+  64 passed (2.8m)

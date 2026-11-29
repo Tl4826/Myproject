@@ -296,9 +296,11 @@ Nếu nhóm chấp thuận chuyển DATA-005 thành Out of Scope:
 
 Accepted-Scope Pass Rate:
 
-98 / 99 × 100 = **98,99%**
+99 / 99 × 100 = **100%**
 
-Chỉ số 98,99% là kết quả có điều kiện, không thay thế lịch sử thực thi ban đầu.
+Chỉ số 100% này chỉ áp dụng nếu DATA-005 được nhóm phê duyệt Out of Scope. Hiện tại DATA-005 vẫn Failed và được tính trong thống kê chính thức.
+
+Chỉ số 100% là kết quả giả định chỉ áp dụng khi DATA-005 được nhóm chính thức phê duyệt Out of Scope. Hiện tại DATA-005 vẫn Failed — Proposed Out of Scope — Pending Approval. Kết quả này không thay thế lịch sử thực thi ban đầu (98 Passed / 2 Failed) hoặc kết quả mới nhất sau retest REL-004 (99 Passed / 1 Failed).
 
 ---
 
@@ -369,23 +371,29 @@ Các giới hạn trên cần được xem xét khi đánh giá mức độ sẵ
 
 Hoạt động QA của NutriVN Next.js đã hoàn thành việc thực thi 100 Test Case theo các nhóm Functional, Quality và Security.
 
-**Kết quả thực thi:**
+**Kết quả thực thi 100 Test Case ban đầu:**
 - 98 Passed.
 - 2 Failed.
+- 0 Out of Scope.
 
-**Kết quả phân loại đề xuất:**
-- 98 Passed.
-- 1 Failed.
-- 1 Proposed Out of Scope.
+**Kết quả mới nhất sau retest riêng REL-004:**
+- 99 Passed.
+- 1 Failed (NV2-DATA-005).
+- 0 Out of Scope.
 
-Tỷ lệ Passed trong phạm vi được chấp nhận dự kiến là 98,99%, nếu đề xuất OOS được phê duyệt.
+**Trạng thái các lỗi:**
+- NV2-REL-004: Fixed — Retest Passed bằng Playwright với Stateful Mock API, sau bản sửa tại [PR #81](https://github.com/Tl4826/Myproject/pull/81).
+- NV2-DATA-005: Failed — Proposed Out of Scope — Pending Approval.
 
-Nhìn chung, các kịch bản đã kiểm tra cho thấy ứng dụng đáp ứng phần lớn các điều kiện được đặt ra trong bộ kiểm thử.
+**Kịch bản có điều kiện nếu DATA-005 được phê duyệt OOS:**
+- 99 Passed.
+- 0 Failed.
+- 1 Out of Scope.
+- Tỷ lệ Passed trong phạm vi được chấp thuận: 100%.
 
-Kết quả kiểm thử lại REL-004 được ghi riêng. Tỷ lệ của đợt 100 ca giữ theo kết quả thực thi ban đầu.
+Kết quả 99 Passed / 1 Failed được tổng hợp từ lịch sử thực thi ban đầu và lần retest riêng REL-004. Đây không phải kết quả của một lần chạy lại toàn bộ 100 Test Case.
 
-**Kết luận QA:** Hoàn thành đợt kiểm thử; chưa đề xuất xác nhận hệ thống hoàn toàn không có lỗi hoặc sẵn sàng production chỉ dựa trên kết quả hiện tại.
-
+**Kết luận QA:** Đã ghi nhận bản sửa REL-004 đạt kiểm thử lại trong phạm vi Mock API. DATA-005 vẫn Failed và đang chờ quyết định về phạm vi kiểm thử. Chưa thể kết luận hệ thống hoàn toàn không có lỗi hoặc sẵn sàng production chỉ dựa trên các kết quả này.
 ---
 
 ## 10. Tài liệu và bằng chứng liên quan

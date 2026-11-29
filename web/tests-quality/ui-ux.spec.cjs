@@ -1,5 +1,6 @@
 
 const { test, expect } = require('@playwright/test');
+const { mockAuth } = require('../tests-v2/mock-auth.cjs');
 
 const EMAIL = 'qa-ui-ux@example.com';
 
@@ -17,28 +18,33 @@ async function login(page) {
   await expect(page).toHaveURL(/\/home$/);
 
   const skip = page.getByRole('button', { name: 'Để sau' });
+
   if (await skip.isVisible()) {
     await skip.click();
   }
 }
 
-test.beforeEach(async ({ page }) => {
-  // Cô lập database API.
-  await page.route('**/api/**', route =>
-    route.fulfill({
-      status: 401,
-      contentType: 'application/json',
-      body: '{"error":"QA isolated"}'
-    })
-  );
+// ====================================================
+// UI/UX Test Setup
+// ====================================================
 
-  // Không gọi API nhận diện ảnh thật.
+test.beforeEach(async ({ page }) => {
+  // Mock Authentication and Diary API.
+  // No production authentication or Neon access.
+  await mockAuth(page);
+
+  // Do not invoke the real AI prediction endpoint.
   await page.route('**/predict', route =>
     route.abort()
   );
 });
 
-test('NV2-UI-007 | Giao diện nhật ký trên điện thoại',
+// ====================================================
+// NV2-UI-007: Mobile Diary
+// ====================================================
+
+test(
+  'NV2-UI-007 | Giao diện nhật ký trên điện thoại',
   async ({ page }) => {
     await page.setViewportSize({
       width: 375,
@@ -68,7 +74,12 @@ test('NV2-UI-007 | Giao diện nhật ký trên điện thoại',
   }
 );
 
-test('NV2-UI-008 | Giao diện nhận diện ảnh trên tablet',
+// ====================================================
+// NV2-UI-008: Tablet AI Upload
+// ====================================================
+
+test(
+  'NV2-UI-008 | Giao diện nhận diện ảnh trên tablet',
   async ({ page }) => {
     await page.setViewportSize({
       width: 768,
@@ -95,7 +106,12 @@ test('NV2-UI-008 | Giao diện nhận diện ảnh trên tablet',
   }
 );
 
-test('NV2-UI-009 | Không có tràn ngang trên màn hình nhỏ',
+// ====================================================
+// NV2-UI-009: Horizontal Overflow
+// ====================================================
+
+test(
+  'NV2-UI-009 | Không có tràn ngang trên màn hình nhỏ',
   async ({ page }) => {
     await page.setViewportSize({
       width: 375,
@@ -125,7 +141,12 @@ test('NV2-UI-009 | Không có tràn ngang trên màn hình nhỏ',
   }
 );
 
-test('NV2-UI-010 | Đăng nhập bằng bàn phím',
+// ====================================================
+// NV2-UI-010: Keyboard Login Accessibility
+// ====================================================
+
+test(
+  'NV2-UI-010 | Đăng nhập bằng bàn phím',
   async ({ page }) => {
     await page.goto('/login');
 
@@ -141,19 +162,21 @@ test('NV2-UI-010 | Đăng nhập bằng bàn phím',
     await expect(email).toBeFocused();
     await page.keyboard.type(EMAIL);
 
-    // Chuyển từ Email sang Password bằng Tab.
+    // Move from email to password using Tab.
     await page.keyboard.press('Tab');
 
     await expect(password).toBeFocused();
     await page.keyboard.type('Test123456');
 
-    // Tiếp tục Tab đến nút đăng nhập.
+    // Continue navigating until the login button is focused.
     let focusedSubmit = false;
 
     for (let i = 0; i < 8; i++) {
-      if (await submit.evaluate(
-        el => el === document.activeElement
-      )) {
+      if (
+        await submit.evaluate(
+          el => el === document.activeElement
+        )
+      ) {
         focusedSubmit = true;
         break;
       }
@@ -166,6 +189,7 @@ test('NV2-UI-010 | Đăng nhập bằng bàn phím',
       'Không thể đến nút Đăng nhập bằng Tab'
     ).toBe(true);
 
+    // Submit using keyboard only.
     await page.keyboard.press('Enter');
 
     await expect(page).toHaveURL(/\/home$/);

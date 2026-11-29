@@ -1,0 +1,218 @@
+
+Running 33 tests using 1 worker
+
+  Γ£ô   1 [chromium] ΓÇ║ tests-quality\application-security-api.spec.cjs:26:1 ΓÇ║ NV2-SEC-022 | API tß╗½ chß╗æi file v─ân bß║ún thay v├¼ ß║únh (257ms)
+  Γ£ô   2 [chromium] ΓÇ║ tests-quality\application-security-api.spec.cjs:35:1 ΓÇ║ NV2-SEC-023 | Ph├ít hiß╗çn file JPEG giß║ú mß║ío (592ms)
+  Γ£ô   3 [chromium] ΓÇ║ tests-quality\application-security-api.spec.cjs:44:1 ΓÇ║ NV2-SEC-024 | Tß╗½ chß╗æi file v╞░ß╗út qu├í 8MB (126ms)
+  Γ£ô   4 [chromium] ΓÇ║ tests-quality\application-security-api.spec.cjs:55:1 ΓÇ║ NV2-SEC-025 | API kiß╗âm tra tr╞░ß╗¥ng file bß║»t buß╗Öc (21ms)
+  Γ£ô   5 [chromium] ΓÇ║ tests-quality\application-security-api.spec.cjs:63:1 ΓÇ║ NV2-SEC-026 | Lß╗ùi xß╗¡ l├╜ ß║únh kh├┤ng tiß║┐t lß╗Ö stack trace (17ms)
+  Γ£ô   6 [chromium] ΓÇ║ tests-quality\application-security-api.spec.cjs:73:1 ΓÇ║ NV2-SEC-027 | CORS kh├┤ng cho ph├⌐p Origin kh├┤ng tin cß║¡y (10ms)
+  Γ£ô   7 [chromium] ΓÇ║ tests-quality\application-security-api.spec.cjs:88:1 ΓÇ║ NV2-SEC-028 | Health API kh├┤ng tiß║┐t lß╗Ö th├┤ng tin nhß║íy cß║úm (17ms)
+  Γ£ô   8 [chromium] ΓÇ║ tests-quality\application-security-xss.spec.cjs:137:1 ΓÇ║ NV2-SEC-019 | XSS trong t├¬n m├│n ─ân (4.0s)
+  Γ£ô   9 [chromium] ΓÇ║ tests-quality\application-security-xss.spec.cjs:175:1 ΓÇ║ NV2-SEC-020 | XSS trong th├┤ng tin hß╗ô s╞í (1.8s)
+  Γ£ô  10 [chromium] ΓÇ║ tests-quality\application-security-xss.spec.cjs:252:1 ΓÇ║ NV2-SEC-021 | HTML Injection trong t├¬n m├│n ─ân (2.6s)
+  Γ£ô  11 [chromium] ΓÇ║ tests-quality\data-integrity.spec.cjs:176:1 ΓÇ║ NV2-DATA-001 | Th├¬m c├╣ng mß╗Öt m├│n li├¬n tiß║┐p kh├┤ng mß║Ñt bß║ún ghi (3.5s)
+  Γ£ô  12 [chromium] ΓÇ║ tests-quality\data-integrity.spec.cjs:206:1 ΓÇ║ NV2-DATA-002 | X├│a mß╗Öt m├│n kh├┤ng x├│a nhß║ºm bß║ún ghi kh├íc (4.2s)
+  Γ£ô  13 [chromium] ΓÇ║ tests-quality\data-integrity.spec.cjs:253:1 ΓÇ║ NV2-DATA-003 | Tß╗òng calories bß╗Å qua m├│n thiß║┐u dß╗» liß╗çu (4.2s)
+  Γ£ô  14 [chromium] ΓÇ║ tests-quality\data-integrity.spec.cjs:296:1 ΓÇ║ NV2-DATA-004 | Calories thß║¡p ph├ón kh├┤ng bß╗ï mß║Ñt khi reload (3.1s)
+  Γ£ÿ  15 [chromium] ΓÇ║ tests-quality\data-integrity.spec.cjs:332:1 ΓÇ║ NV2-DATA-005 | Calories ├óm kh├┤ng l├ám t─âng n─âng l╞░ß╗úng c├▓n lß║íi (3.2s)
+DATA-006: Pizza giß╗» nguy├¬n category sau 3 lß║ºn reload
+  Γ£ô  16 [chromium] ΓÇ║ tests-quality\data-integrity.spec.cjs:373:1 ΓÇ║ NV2-DATA-006 | Dß╗» liß╗çu nhß║¡t k├╜ nhß║Ñt qu├ín qua nhiß╗üu lß║ºn reload (5.4s)
+PERF-001: Home ready = 384 ms
+  Γ£ô  17 [chromium] ΓÇ║ tests-quality\performance.spec.cjs:66:1 ΓÇ║ NV2-PERF-001 | Tß║úi trang Home trong 10 gi├óy (2.1s)
+PERF-002: 10 navigations = 4017 ms
+  Γ£ô  18 [chromium] ΓÇ║ tests-quality\performance.spec.cjs:91:1 ΓÇ║ NV2-PERF-002 | ─Éiß╗üu h╞░ß╗¢ng Home v├á Diary li├¬n tß╗Ñc (5.8s)
+PERF-003: 100 meals rendered = 488 ms
+  Γ£ô  19 [chromium] ΓÇ║ tests-quality\performance.spec.cjs:126:1 ΓÇ║ NV2-PERF-003 | Hiß╗ân thß╗ï nhß║¡t k├╜ vß╗¢i 100 m├│n ─ân (2.5s)
+REL-004 Retest Results: { postCount: 1, mealCount: 1, result: 'PASSED' }
+  Γ£ô  20 [chromium] ΓÇ║ tests-quality\rel004-retest.spec.cjs:12:1 ΓÇ║ NV2-REL-004 | Retest double-submit after PR #81 (2.7s)
+  Γ£ô  21 [chromium] ΓÇ║ tests-quality\reliability.spec.cjs:148:1 ΓÇ║ NV2-REL-001 | Xß╗¡ l├╜ API nhß║¡n diß╗çn phß║ún hß╗ôi chß║¡m (3.6s)
+  Γ£ô  22 [chromium] ΓÇ║ tests-quality\reliability.spec.cjs:171:1 ΓÇ║ NV2-REL-002 | Xß╗¡ l├╜ API trß║ú lß╗ùi HTTP 500 (1.8s)
+  Γ£ô  23 [chromium] ΓÇ║ tests-quality\reliability.spec.cjs:195:1 ΓÇ║ NV2-REL-003 | Phß╗Ñc hß╗ôi sau khi mß║Ñt kß║┐t nß╗æi API (2.1s)
+REL-004: POST /api/diary requests = 1
+REL-004: Diary records = 1
+  Γ£ô  24 [chromium] ΓÇ║ tests-quality\reliability.spec.cjs:232:1 ΓÇ║ NV2-REL-004 | Nhß║Ñn l╞░u li├¬n tiß║┐p kh├┤ng tß║ío bß║ún ghi tr├╣ng (2.1s)
+  Γ£ô  25 [chromium] ΓÇ║ tests-quality\reliability.spec.cjs:289:1 ΓÇ║ NV2-REL-005 | Tß╗½ chß╗æi response API sai cß║Ñu tr├║c (1.8s)
+  Γ£ô  26 [chromium] ΓÇ║ tests-quality\ui-ux.spec.cjs:46:1 ΓÇ║ NV2-UI-007 | Giao diß╗çn nhß║¡t k├╜ tr├¬n ─æiß╗çn thoß║íi (1.8s)
+  Γ£ô  27 [chromium] ΓÇ║ tests-quality\ui-ux.spec.cjs:81:1 ΓÇ║ NV2-UI-008 | Giao diß╗çn nhß║¡n diß╗çn ß║únh tr├¬n tablet (1.7s)
+  Γ£ô  28 [chromium] ΓÇ║ tests-quality\ui-ux.spec.cjs:113:1 ΓÇ║ NV2-UI-009 | Kh├┤ng c├│ tr├án ngang tr├¬n m├án h├¼nh nhß╗Å (2.3s)
+  Γ£ô  29 [chromium] ΓÇ║ tests-quality\ui-ux.spec.cjs:148:1 ΓÇ║ NV2-UI-010 | ─É─âng nhß║¡p bß║▒ng b├án ph├¡m (1.4s)
+  Γ£ÿ  30 [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:104:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004a | Double-click vß╗¢i POST /api/diary chß║¡m 250ms chß╗ë gß╗¡i 1 POST v├á tß║ío 1 bß║ún ghi (1.2s)
+  Γ£ÿ  31 [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:124:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004b | Double-click vß╗¢i POST /api/diary tß╗⌐c thß╗¥i 0ms chß╗ë gß╗¡i 1 POST v├á tß║ío 1 bß║ún ghi (1.1s)
+  Γ£ÿ  32 [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:144:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004c | Mß╗ƒ kh├│a sau lß╗ùi 503 v├á thß╗¡ lß║íi bß║▒ng double-click tß║ío ─æ├║ng 1 bß║ún ghi (1.1s)
+  Γ£ÿ  33 [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:174:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004d | N├║t + Th├¬m chß╗æng double-click v├á quay lß║íi /home vß║½n cho l╞░u thao t├íc hß╗úp lß╗ç tiß║┐p theo (1.1s)
+
+
+  1) [chromium] ΓÇ║ tests-quality\data-integrity.spec.cjs:332:1 ΓÇ║ NV2-DATA-005 | Calories ├óm kh├┤ng l├ám t─âng n─âng l╞░ß╗úng c├▓n lß║íi
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1600
+    Received:    1700
+
+      363 |     // Negative calories must not increase
+      364 |     // the remaining daily calorie allowance.
+    > 365 |     expect(remaining).toBeLessThanOrEqual(1600);
+          |                       ^
+      366 |   }
+      367 | );
+      368 |
+        at E:\hoc_tap\Artifical Intelligent -\Hong testing file\NutriVN_NextJS_Test\web\tests-quality\data-integrity.spec.cjs:365:23
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results-quality\data-integrity-NV2-DATA-00-cc533-l├ám-t─âng-n─âng-l╞░ß╗úng-c├▓n-lß║íi-chromium\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    attachment #2: video (video/webm) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results-quality\data-integrity-NV2-DATA-00-cc533-l├ám-t─âng-n─âng-l╞░ß╗úng-c├▓n-lß║íi-chromium\video.webm
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: test-results-quality\data-integrity-NV2-DATA-00-cc533-l├ám-t─âng-n─âng-l╞░ß╗úng-c├▓n-lß║íi-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results-quality\data-integrity-NV2-DATA-00-cc533-l├ám-t─âng-n─âng-l╞░ß╗úng-c├▓n-lß║íi-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-quality\data-integrity-NV2-DATA-00-cc533-l├ám-t─âng-n─âng-l╞░ß╗úng-c├▓n-lß║íi-chromium\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  2) [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:104:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004a | Double-click vß╗¢i POST /api/diary chß║¡m 250ms chß╗ë gß╗¡i 1 POST v├á tß║ío 1 bß║ún ghi
+
+    Error: Stateful mock registration must succeed
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+      41 |     return res.status;
+      42 |   }, email);
+    > 43 |   expect(status, 'Stateful mock registration must succeed').toBe(201);
+         |                                                             ^
+      44 |   return email;
+      45 | }
+      46 |
+        at registerFreshAccount (E:\hoc_tap\Artifical Intelligent -\Hong testing file\NutriVN_NextJS_Test\web\tests-quality\rel004-duplicate-save.spec.cjs:43:61)
+        at E:\hoc_tap\Artifical Intelligent -\Hong testing file\NutriVN_NextJS_Test\web\tests-quality\rel004-duplicate-save.spec.cjs:106:5
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results-quality\rel004-duplicate-save-NV2--c9bea-gß╗¡i-1-POST-v├á-tß║ío-1-bß║ún-ghi-chromium\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: test-results-quality\rel004-duplicate-save-NV2--c9bea-gß╗¡i-1-POST-v├á-tß║ío-1-bß║ún-ghi-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results-quality\rel004-duplicate-save-NV2--c9bea-gß╗¡i-1-POST-v├á-tß║ío-1-bß║ún-ghi-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-quality\rel004-duplicate-save-NV2--c9bea-gß╗¡i-1-POST-v├á-tß║ío-1-bß║ún-ghi-chromium\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  3) [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:124:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004b | Double-click vß╗¢i POST /api/diary tß╗⌐c thß╗¥i 0ms chß╗ë gß╗¡i 1 POST v├á tß║ío 1 bß║ún ghi
+
+    Error: Stateful mock registration must succeed
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+      41 |     return res.status;
+      42 |   }, email);
+    > 43 |   expect(status, 'Stateful mock registration must succeed').toBe(201);
+         |                                                             ^
+      44 |   return email;
+      45 | }
+      46 |
+        at registerFreshAccount (E:\hoc_tap\Artifical Intelligent -\Hong testing file\NutriVN_NextJS_Test\web\tests-quality\rel004-duplicate-save.spec.cjs:43:61)
+        at E:\hoc_tap\Artifical Intelligent -\Hong testing file\NutriVN_NextJS_Test\web\tests-quality\rel004-duplicate-save.spec.cjs:126:5
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results-quality\rel004-duplicate-save-NV2--858d9-gß╗¡i-1-POST-v├á-tß║ío-1-bß║ún-ghi-chromium\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: test-results-quality\rel004-duplicate-save-NV2--858d9-gß╗¡i-1-POST-v├á-tß║ío-1-bß║ún-ghi-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results-quality\rel004-duplicate-save-NV2--858d9-gß╗¡i-1-POST-v├á-tß║ío-1-bß║ún-ghi-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-quality\rel004-duplicate-save-NV2--858d9-gß╗¡i-1-POST-v├á-tß║ío-1-bß║ún-ghi-chromium\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  4) [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:144:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004c | Mß╗ƒ kh├│a sau lß╗ùi 503 v├á thß╗¡ lß║íi bß║▒ng double-click tß║ío ─æ├║ng 1 bß║ún ghi
+
+    Error: Stateful mock registration must succeed
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+      41 |     return res.status;
+      42 |   }, email);
+    > 43 |   expect(status, 'Stateful mock registration must succeed').toBe(201);
+         |                                                             ^
+      44 |   return email;
+      45 | }
+      46 |
+        at registerFreshAccount (E:\hoc_tap\Artifical Intelligent -\Hong testing file\NutriVN_NextJS_Test\web\tests-quality\rel004-duplicate-save.spec.cjs:43:61)
+        at E:\hoc_tap\Artifical Intelligent -\Hong testing file\NutriVN_NextJS_Test\web\tests-quality\rel004-duplicate-save.spec.cjs:146:5
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results-quality\rel004-duplicate-save-NV2--11e06-le-click-tß║ío-─æ├║ng-1-bß║ún-ghi-chromium\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: test-results-quality\rel004-duplicate-save-NV2--11e06-le-click-tß║ío-─æ├║ng-1-bß║ún-ghi-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results-quality\rel004-duplicate-save-NV2--11e06-le-click-tß║ío-─æ├║ng-1-bß║ún-ghi-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-quality\rel004-duplicate-save-NV2--11e06-le-click-tß║ío-─æ├║ng-1-bß║ún-ghi-chromium\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  5) [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:174:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004d | N├║t + Th├¬m chß╗æng double-click v├á quay lß║íi /home vß║½n cho l╞░u thao t├íc hß╗úp lß╗ç tiß║┐p theo
+
+    Error: Stateful mock registration must succeed
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+      41 |     return res.status;
+      42 |   }, email);
+    > 43 |   expect(status, 'Stateful mock registration must succeed').toBe(201);
+         |                                                             ^
+      44 |   return email;
+      45 | }
+      46 |
+        at registerFreshAccount (E:\hoc_tap\Artifical Intelligent -\Hong testing file\NutriVN_NextJS_Test\web\tests-quality\rel004-duplicate-save.spec.cjs:43:61)
+        at E:\hoc_tap\Artifical Intelligent -\Hong testing file\NutriVN_NextJS_Test\web\tests-quality\rel004-duplicate-save.spec.cjs:175:5
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results-quality\rel004-duplicate-save-NV2--4bea4-u-thao-t├íc-hß╗úp-lß╗ç-tiß║┐p-theo-chromium\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: test-results-quality\rel004-duplicate-save-NV2--4bea4-u-thao-t├íc-hß╗úp-lß╗ç-tiß║┐p-theo-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results-quality\rel004-duplicate-save-NV2--4bea4-u-thao-t├íc-hß╗úp-lß╗ç-tiß║┐p-theo-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-quality\rel004-duplicate-save-NV2--4bea4-u-thao-t├íc-hß╗úp-lß╗ç-tiß║┐p-theo-chromium\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  5 failed
+    [chromium] ΓÇ║ tests-quality\data-integrity.spec.cjs:332:1 ΓÇ║ NV2-DATA-005 | Calories ├óm kh├┤ng l├ám t─âng n─âng l╞░ß╗úng c├▓n lß║íi
+    [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:104:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004a | Double-click vß╗¢i POST /api/diary chß║¡m 250ms chß╗ë gß╗¡i 1 POST v├á tß║ío 1 bß║ún ghi
+    [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:124:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004b | Double-click vß╗¢i POST /api/diary tß╗⌐c thß╗¥i 0ms chß╗ë gß╗¡i 1 POST v├á tß║ío 1 bß║ún ghi
+    [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:144:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004c | Mß╗ƒ kh├│a sau lß╗ùi 503 v├á thß╗¡ lß║íi bß║▒ng double-click tß║ío ─æ├║ng 1 bß║ún ghi
+    [chromium] ΓÇ║ tests-quality\rel004-duplicate-save.spec.cjs:174:3 ΓÇ║ NV2-REL-004 | Chß╗æng l╞░u tr├╣ng ph├¡a frontend vß╗¢i stateful mock API ΓÇ║ NV2-REL-004d | N├║t + Th├¬m chß╗æng double-click v├á quay lß║íi /home vß║½n cho l╞░u thao t├íc hß╗úp lß╗ç tiß║┐p theo
+  28 passed (1.3m)

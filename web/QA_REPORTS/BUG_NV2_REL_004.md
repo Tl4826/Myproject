@@ -106,3 +106,25 @@ PR #81 đã merge bản sửa của Huy. Bộ kiểm thử Playwright dùng Stat
 **Kết quả ban đầu:** Failed. QA đã tái hiện hai request và hai bản ghi.
 
 **Kết quả kiểm thử lại:** Passed trên Stateful Mock API sau bản sửa frontend. Phạm vi kiểm thử này là thao tác lưu qua giao diện và API giả lập.
+
+### Kết quả retest độc lập của QA — 29/11/2026
+
+- PR sửa lỗi: https://github.com/Tl4826/Myproject/pull/81
+- Commit sửa lỗi: `c7afc30`
+- Công cụ: Playwright 1.65.1, Chromium
+- Phiên bản kiểm thử: `main` chứa commit sửa lỗi
+- Xác thực: Mock Authentication API
+- Nhật ký: Stateful Mock Diary API
+- Thao tác: Nhấn đúp nút lưu món ăn
+- Số request `POST /api/diary`: 1
+- Số bản ghi được tạo: 1
+- Kết quả: Passed
+
+Bằng chứng:
+- `web/tests-quality/rel004-retest.spec.cjs`
+- `web/QA_REPORTS/evidence/REL004_RETEST_PASSED.txt`
+
+Kết quả Failed ban đầu được giữ lại để truy vết.
+
+Retest xác nhận hành vi frontend trong môi trường Mock API,
+không thay thế kiểm thử trực tiếp Neon hoặc production.

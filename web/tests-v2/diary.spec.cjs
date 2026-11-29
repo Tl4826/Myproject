@@ -10,6 +10,19 @@ const ACCOUNT_A = 'diary-a@example.com';
 const ACCOUNT_B = 'diary-b@example.com';
 
 async function login(page, email = ACCOUNT_A) {
+  page.on('response', async response => {
+  const url = response.url();
+
+  if (url.includes('/api/') || url.includes('/login')) {
+    console.log('[QA RESPONSE]', response.status(), url);
+  }
+});
+
+page.on('console', message => {
+  if (message.type() === 'error') {
+    console.log('[BROWSER ERROR]', message.text());
+  }
+});
   await page.goto('/login');
 
   await page.getByPlaceholder('Email').fill(email);

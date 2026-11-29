@@ -1,6 +1,7 @@
 
 const { test, expect } = require('@playwright/test');
 const { performance } = require('node:perf_hooks');
+const { mockAuth } = require('../tests-v2/mock-auth.cjs');
 
 const EMAIL = 'qa-performance@example.com';
 
@@ -9,16 +10,16 @@ const PNG = Buffer.from(
   'base64'
 );
 
-test.beforeEach(async ({ page }) => {
-  // Cô lập backend/database thật.
-  await page.route('**/api/**', route =>
-    route.fulfill({
-      status: 401,
-      contentType: 'application/json',
-      body: '{"error":"QA isolated"}'
-    })
-  );
+// ====================================================
+// PERFORMANCE TEST SETUP
+// ====================================================
 
+test.beforeEach(async ({ page }) => {
+  // Use isolated Authentication and Diary fixtures.
+  // No production account or Neon database access.
+  await mockAuth(page);
+
+  // Mock AI prediction only.
   await page.route('**/predict', route =>
     route.fulfill({
       status: 200,
@@ -27,7 +28,12 @@ test.beforeEach(async ({ page }) => {
         mon: 'pizza',
         do_tin_cay: 0.92,
         chac_chan: true,
-        top3: [{ mon: 'pizza', do_tin_cay: 0.92 }]
+        top3: [
+          {
+            mon: 'pizza',
+            do_tin_cay: 0.92
+          }
+        ]
       })
     })
   );
@@ -53,8 +59,12 @@ test.beforeEach(async ({ page }) => {
   }
 });
 
-// PERF-001: Đo thời gian tải Home sau khi đăng nhập.
-test('NV2-PERF-001 | Tải trang Home trong 10 giây',
+// ====================================================
+// PERF-001: Home loading time
+// ====================================================
+
+test(
+  'NV2-PERF-001 | Tải trang Home trong 10 giây',
   async ({ page }) => {
     const start = performance.now();
 
@@ -74,8 +84,12 @@ test('NV2-PERF-001 | Tải trang Home trong 10 giây',
   }
 );
 
-// PERF-002: Điều hướng nhiều lần không lỗi.
-test('NV2-PERF-002 | Điều hướng Home và Diary liên tục',
+// ====================================================
+// PERF-002: Repeated navigation
+// ====================================================
+
+test(
+  'NV2-PERF-002 | Điều hướng Home và Diary liên tục',
   async ({ page }) => {
     const start = performance.now();
 
@@ -105,11 +119,16 @@ test('NV2-PERF-002 | Điều hướng Home và Diary liên tục',
   }
 );
 
-// PERF-003: Kiểm tra khả năng hiển thị nhật ký 100 món.
-test('NV2-PERF-003 | Hiển thị nhật ký với 100 món ăn',
+// ====================================================
+// PERF-003: Render 100 diary meals
+// ====================================================
+
+test(
+  'NV2-PERF-003 | Hiển thị nhật ký với 100 món ăn',
   async ({ page }) => {
-    // Tạo 1 món bằng luồng thực tế để lấy cấu trúc
-    // dữ liệu chính xác từ phiên bản NutriVN này.
+    // Create one meal via the real frontend interaction
+    // to obtain a meal structure from the current app.
+
     await page.getByLabel(
       'Chọn ảnh món ăn từ thư viện'
     ).setInputFiles({
@@ -118,72 +137,82 @@ test('NV2-PERF-003 | Hiển thị nhật ký với 100 món ăn',
       buffer: PNG
     });
 
+    const saveResponsePromise = page.waitForResponse(
+      response =>
+        /\/api\/diary(?:\?.*)?$/.test(response.url()) &&
+        response.request().method() === 'POST'
+    );
+
     await page.getByRole('button', {
       name: 'LƯU ƯỚC TÍNH VÀO NHẬT KÝ',
       exact: true
     }).click();
 
+    const saveResponse = await saveResponsePromise;
+
+    expect(saveResponse.status()).toBe(201);
+
+    const saved = await saveResponse.json();
+
+    expect(saved.meal).toBeTruthy();
+
     await expect(page).toHaveURL(/\/diary$/);
 
-    // Chỉ thay localStorage trong browser kiểm thử.
-    await page.evaluate(email => {
-      const key = 'nv_meals:' + email;
-      const raw = localStorage.getItem(key);
+    const template = saved.meal;
 
-      if (!raw) {
-        throw new Error('Không tìm thấy dữ liệu nhật ký');
+    // Prepare a deterministic 100-meal dataset.
+    // This measures frontend rendering with a
+    // controlled API response, not database performance.
+
+    const generated = Array.from(
+      { length: 100 },
+      (_, i) => ({
+        ...template,
+        id: `qa-perf-${i + 1}`,
+        name: `Pizza QA ${i + 1}`
+      })
+    );
+
+    // Override GET only. Other methods continue to
+    // the existing stateful Diary fixture.
+
+    await page.route(
+      /\/api\/diary(?:\?.*)?$/,
+      route => {
+        if (route.request().method() !== 'GET') {
+          return route.fallback();
+        }
+
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            meals: generated
+          })
+        });
       }
-
-      const stored = JSON.parse(raw);
-      const meals = Array.isArray(stored)
-        ? stored
-        : stored?.meals;
-
-      if (!Array.isArray(meals) || meals.length !== 1) {
-        throw new Error(
-          'Cấu trúc dữ liệu nhật ký khác dự kiến'
-        );
-      }
-
-      const template = meals[0];
-
-      const generated = Array.from(
-        { length: 100 },
-        (_, i) => ({
-          ...template,
-          id: `qa-perf-${i + 1}`,
-          name: `Pizza QA ${i + 1}`
-        })
-      );
-
-      if (Array.isArray(stored)) {
-        localStorage.setItem(
-          key,
-          JSON.stringify(generated)
-        );
-      } else {
-        stored.meals = generated;
-        localStorage.setItem(
-          key,
-          JSON.stringify(stored)
-        );
-      }
-    }, EMAIL);
+    );
 
     const start = performance.now();
 
     await page.reload();
 
     await expect(
-      page.getByText('100 món đã lưu', { exact: true })
+      page.getByText('100 món đã lưu', {
+        exact: true
+      })
     ).toBeVisible();
 
     await expect(
-      page.getByText('Pizza QA 1', { exact: true })
+      page.getByText('Pizza QA 1', {
+        exact: true
+      })
     ).toBeVisible();
 
     await expect(
-      page.getByText('Pizza QA 100', { exact: true })
+      page.getByText('Pizza QA 100', {
+        exact: true
+      })
     ).toBeVisible();
 
     const elapsed = performance.now() - start;
