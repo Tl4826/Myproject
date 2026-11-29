@@ -9,7 +9,7 @@ export default function LandingPage() {
     const { navigate } = useApp();
 
     return (
-        <section onMouseMove={tilt} className="relative min-h-screen overflow-hidden bg-gradient-to-r from-emerald-800 via-emerald-600 to-teal-400 text-white">
+        <main onMouseMove={tilt} className="relative min-h-screen overflow-hidden bg-gradient-to-r from-emerald-800 via-emerald-600 to-teal-400 text-white">
             <div className="landing-scene absolute inset-y-0 right-0 w-full md:w-3/5 opacity-50 md:opacity-100"><FruitScene /></div>
             <header className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-5">
                 <span className="text-xl font-black tracking-tight">NutriVN</span>
@@ -35,6 +35,6 @@ export default function LandingPage() {
                     <p className="text-xs text-white/80">Đã có tài khoản? <button onClick={() => navigate('/login')} className="font-black underline">Đăng nhập</button></p>
                 </div>
             </div>
-        </section>
+        </main>
     );
 }
