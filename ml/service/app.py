@@ -155,10 +155,11 @@ async def predict(file: UploadFile = File(...)):
     top2_prob = float(p[top[1]]) if len(top) > 1 else 0.0
     gap = top1_prob - top2_prob
     ambiguous = len(top) > 1 and gap < TOP2_GAP_THRESHOLD
+    low_confidence = top1_prob < MIN_CONF
     return {
-        "can_xac_nhan": bool(ambiguous),
+        "can_xac_nhan": bool(ambiguous or low_confidence),
         "chenh_lech_top2": round(gap, 3),
-        "ly_do_xac_nhan": "top_two_close" if ambiguous else None,
+        "ly_do_xac_nhan": "top_two_close" if ambiguous else ("low_confidence" if low_confidence else None),
         "mon": CLASSES[top[0]],
         "do_tin_cay": round(top1_prob, 3),
         "chac_chan": bool(top1_prob >= MIN_CONF and not ambiguous),
